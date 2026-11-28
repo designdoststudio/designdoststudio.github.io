@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#563bd1">
-<meta name="description" content="Create free professional Urdu and English posters online with Design Dost. Explore 25 unique templates for pharmacy, food, fashion, education and business. Customize and download PNG posters.">
+<meta name="description" content="Create professional Urdu and English posters online with Design Dost. Explore 25 editable templates for pharmacy, food, fashion, education and business. Customize and download PNG posters for free.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://designdoststudio.github.io/">
 <meta name="google-adsense-account" content="ca-pub-9432807820750105">
@@ -15,148 +16,514 @@
 
 <style>
 :root{
- --primary:#563bd1;--dark:#211a38;--ink:#211d35;
- --muted:#817c94;--bg:#f4f3f8;--line:#e8e5ef;
- --white:#fff;--soft:#f4f0ff;--shadow:0 8px 28px #211a3810
+ --purple:#5425bd;
+ --deep:#27105d;
+ --ink:#211936;
+ --muted:#77718b;
+ --bg:#f6f3fc;
+ --line:#e8e1f2;
+ --white:#fff;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
-.nav{max-width:1400px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-size:23px;font-weight:900;color:var(--primary);letter-spacing:-1px}
-.brand span{color:#222}
-.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-weight:800;color:#5e5872}
-.hero{padding:42px 16px;text-align:center;background:linear-gradient(125deg,#21144f,#563bd1 65%,#9275ed);color:#fff}
-.hero-tag{display:inline-block;padding:7px 13px;border:1px solid #ffffff55;border-radius:30px;font-size:10px;font-weight:900;letter-spacing:1px;margin-bottom:12px}
-.hero h1{font-size:clamp(27px,5vw,45px);font-weight:900;letter-spacing:-1.5px;margin:0 0 12px}
-.hero p{max-width:680px;margin:auto;color:#eeeaff;font-size:14px;line-height:1.8}
-.container{max-width:1450px;margin:28px auto;padding:0 17px}
-.section-title{font-size:22px;font-weight:900;margin:0 0 7px}
-.section-sub{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 18px}
+a{color:inherit;text-decoration:none}
 
-/* NEW COMBINED EDITOR */
-.editor-shell{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
-.editor-topbar{padding:13px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.editor-brand{font-size:14px;font-weight:900}
-.editor-brand span{color:var(--primary)}
-.editor-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.editor-body{display:grid;grid-template-columns:265px minmax(0,1fr) 285px;min-height:680px}
-.left-sidebar,.right-sidebar{background:#fff;padding:17px;min-width:0}
+header{
+ background:#fff;
+ position:sticky;
+ top:0;
+ z-index:50;
+ border-bottom:1px solid var(--line)
+}
+.nav{
+ max-width:1450px;
+ margin:auto;
+ padding:13px 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px
+}
+.brand{
+ font-size:25px;
+ font-weight:900;
+ color:var(--purple);
+ letter-spacing:-1px
+}
+.brand span{color:#211936}
+.navlinks{
+ display:flex;
+ align-items:center;
+ gap:22px;
+ flex-wrap:wrap;
+ font-size:12px;
+ font-weight:800;
+ color:#5f5873
+}
+.navlinks a:hover{color:var(--purple)}
+
+.hero{
+ padding:45px 16px 42px;
+ text-align:center;
+ color:white;
+ background:
+ radial-gradient(circle at 12% 15%,#a98bff55,transparent 28%),
+ radial-gradient(circle at 90% 80%,#9a72ff55,transparent 30%),
+ linear-gradient(115deg,#28105e,#5425bd 55%,#8057e9);
+ position:relative;
+ overflow:hidden
+}
+.hero:before,.hero:after{
+ content:"";
+ position:absolute;
+ width:350px;
+ height:350px;
+ border:35px solid #ffffff0b;
+ border-radius:50%;
+ pointer-events:none
+}
+.hero:before{left:-180px;top:-210px}
+.hero:after{right:-180px;bottom:-250px}
+.hero-inner{position:relative;z-index:1}
+.hero-tag{
+ display:inline-block;
+ border:1px solid #ffffff55;
+ border-radius:30px;
+ padding:7px 15px;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1.5px;
+ margin-bottom:13px
+}
+.hero h1{
+ font-size:clamp(29px,5vw,49px);
+ line-height:1.15;
+ letter-spacing:-1.5px;
+ margin:0 0 12px;
+ font-weight:900
+}
+.hero p{
+ max-width:730px;
+ margin:auto;
+ color:#eee8ff;
+ font-size:14px;
+ line-height:1.8
+}
+.hero-points{
+ display:flex;
+ justify-content:center;
+ gap:9px;
+ flex-wrap:wrap;
+ margin-top:20px
+}
+.hero-points span{
+ background:#ffffff18;
+ border:1px solid #ffffff38;
+ padding:8px 13px;
+ border-radius:30px;
+ font-size:10px;
+ font-weight:800
+}
+
+.container{max-width:1500px;margin:30px auto;padding:0 18px}
+.section-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-bottom:17px
+}
+.section-title{font-size:23px;font-weight:900;margin:0 0 6px}
+.section-sub{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
+.count-pill{
+ background:#eee7ff;
+ color:#5528b7;
+ border-radius:30px;
+ padding:8px 13px;
+ font-size:11px;
+ font-weight:900
+}
+
+/* CATEGORY TEMPLATE GALLERY */
+.gallery{display:flex;flex-direction:column;gap:25px}
+.category-block{
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:14px;
+ box-shadow:0 5px 22px #28105e08;
+ overflow:hidden
+}
+.category-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:13px 17px;
+ border-radius:12px;
+ color:white;
+ margin-bottom:13px
+}
+.category-heading h3{margin:0;font-size:16px;font-weight:900}
+.category-heading span{font-size:10px;font-weight:800;opacity:.9}
+.category-heading.pharmacy{background:linear-gradient(110deg,#07834c,#13b66d)}
+.category-heading.food{background:linear-gradient(110deg,#e66a08,#ff9c19)}
+.category-heading.fashion{background:linear-gradient(110deg,#db1678,#fa4aa0)}
+.category-heading.education{background:linear-gradient(110deg,#1265cf,#278cff)}
+.category-heading.business{background:linear-gradient(110deg,#4520a8,#7b3ce1)}
+
+.template-grid{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:12px
+}
+.template-card{
+ min-width:0;
+ background:#fff;
+ border:1px solid #e9e4ef;
+ border-radius:11px;
+ overflow:hidden;
+ cursor:pointer;
+ transition:transform .2s,box-shadow .2s,border-color .2s
+}
+.template-card:hover{
+ transform:translateY(-4px);
+ border-color:#b9a4ef;
+ box-shadow:0 9px 22px #39207818
+}
+.template-image{
+ position:relative;
+ aspect-ratio:4/5;
+ overflow:hidden;
+ background:#eee9f7
+}
+.template-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+ transition:transform .3s
+}
+.template-card:hover img{transform:scale(1.035)}
+.template-number{
+ position:absolute;
+ top:8px;
+ left:8px;
+ padding:5px 8px;
+ background:#211936c9;
+ color:white;
+ border-radius:20px;
+ font-size:9px;
+ font-weight:900
+}
+.template-info{padding:10px}
+.template-info strong{
+ display:block;
+ font-size:11px;
+ font-weight:900;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis
+}
+.template-info small{
+ display:block;
+ color:#888198;
+ font-size:9px;
+ margin-top:4px
+}
+.customize-btn{
+ width:100%;
+ border:0;
+ border-radius:7px;
+ margin-top:9px;
+ padding:9px 5px;
+ background:#eee8ff;
+ color:#5128b4;
+ font-size:10px;
+ font-weight:900
+}
+.customize-btn:hover{background:var(--purple);color:#fff}
+
+/* EDITOR */
+#editorSection{display:none;margin-top:34px;scroll-margin-top:85px}
+#editorSection.show{display:block}
+.editor-shell{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:16px;
+ overflow:hidden;
+ box-shadow:0 8px 30px #24134d12
+}
+.editor-topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ padding:13px 16px;
+ border-bottom:1px solid var(--line)
+}
+.editor-title{font-size:14px;font-weight:900}
+.editor-title span{color:var(--purple)}
+.editor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+ border:0;
+ border-radius:8px;
+ padding:10px 13px;
+ font-size:11px;
+ font-weight:900
+}
+.btn-primary{background:var(--purple);color:white}
+.btn-primary:hover{background:#3b188f}
+.btn-light{background:#eee9fa;color:#4e28a7}
+.btn-dark{background:#271b42;color:white}
+.btn-danger{background:#fff0f0;color:#b52e3c}
+.editor-body{
+ display:grid;
+ grid-template-columns:250px minmax(0,1fr) 250px;
+ min-height:640px
+}
+.sidebar{padding:16px;min-width:0;background:#fff}
 .left-sidebar{border-right:1px solid var(--line)}
 .right-sidebar{border-left:1px solid var(--line)}
-.sidebar-title{font-size:13px;font-weight:900;margin:0 0 14px}
-.tool-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:17px}
-.tool-tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 3px;font-size:10px;font-weight:800;color:#655e79}
-.tool-tab.active{background:var(--soft);border-color:#c8bafa;color:var(--primary)}
-.tool-section{padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid var(--line)}
-.tool-section:last-child{border:0}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:11px;font-weight:800;color:#57516b;margin-bottom:6px}
-.field input:not([type=color]):not([type=range]),.field select,.field textarea{
- width:100%;border:1px solid #ded9e9;border-radius:8px;padding:10px;
- outline:none;background:#fff;color:#29243c;font-size:12px;min-width:0
+.sidebar-title{font-size:12px;font-weight:900;margin:0 0 13px}
+.tool-tabs{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:5px;
+ margin-bottom:15px
 }
-.field textarea{min-height:72px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #563bd116}
-.field input[type=file]{width:100%;font-size:11px}
-.field input[type=color]{width:100%;height:38px;padding:3px;border:1px solid var(--line);border-radius:8px;background:white}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.color-row{display:flex;gap:8px;align-items:center}
-.range-line{display:flex;align-items:center;gap:8px}
+.tool-tab{
+ padding:9px 3px;
+ border:1px solid var(--line);
+ background:#fff;
+ border-radius:7px;
+ font-size:10px;
+ font-weight:900;
+ color:#655d78
+}
+.tool-tab.active{background:#eee8ff;color:var(--purple);border-color:#c9b8f2}
+.tool-section{
+ border-bottom:1px solid var(--line);
+ padding-bottom:13px;
+ margin-bottom:13px
+}
+.field{margin-bottom:11px}
+.field label{
+ display:block;
+ font-size:10px;
+ font-weight:900;
+ color:#5b536e;
+ margin-bottom:6px
+}
+.field input:not([type=color]):not([type=range]),
+.field select,.field textarea{
+ width:100%;
+ min-width:0;
+ border:1px solid #ded8e9;
+ border-radius:7px;
+ padding:9px;
+ font-size:11px;
+ outline:none;
+ background:#fff;
+ color:#28213d
+}
+.field textarea{min-height:65px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{
+ border-color:var(--purple);
+ box-shadow:0 0 0 2px #563bd119
+}
+.field input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-radius:7px;padding:2px}
+.field input[type=file]{width:100%;font-size:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.range-line{display:flex;gap:8px;align-items:center}
 .range-line input{width:100%;min-width:0}
-.range-line span{font-size:11px;color:var(--primary);font-weight:900;min-width:35px}
-.file-note,.hint{font-size:10px;color:var(--muted);line-height:1.6;margin-top:5px}
-.btn{border:0;border-radius:9px;padding:10px 13px;font-size:11px;font-weight:900}
-.btn-primary{background:var(--primary);color:white}
-.btn-primary:hover{background:#38219c}
-.btn-light{background:#f0edfb;color:var(--primary)}
-.btn-dark{background:var(--dark);color:white}
-.btn-danger{background:#fff0f0;color:#bd3434}
-.btn-full{width:100%}
+.range-line span{font-size:10px;color:var(--purple);font-weight:900}
+.hint,.file-note{font-size:9px;color:#888197;line-height:1.6;margin-top:5px}
 .button-row{display:flex;gap:7px;flex-wrap:wrap}
-.canvas-area{min-width:0;background:#f3f2f7;padding:18px;display:flex;flex-direction:column}
-.canvas-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.canvas-toolbar strong{font-size:13px}
-.canvas-toolbar small{font-size:10px;color:var(--muted)}
-.canvas-stage{flex:1;min-height:490px;display:flex;justify-content:center;align-items:center;padding:15px;background-color:#e9e7f0;background-image:radial-gradient(#c9c5d5 1px,transparent 1px);background-size:17px 17px;border-radius:13px;overflow:hidden}
-.canvas-holder{width:100%;max-width:490px;line-height:0}
-#posterCanvas{width:100%;height:auto;display:block;background:white;box-shadow:0 12px 35px #211a3840;touch-action:none}
-.canvas-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:var(--muted)}
-.layer-list{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto;margin:10px 0}
-.layer-item{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px;text-align:left;font-size:11px;font-weight:800}
-.layer-item.active{border:1.5px solid var(--primary);background:var(--soft);color:var(--primary)}
-.layer-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.layer-actions{display:flex;gap:5px;flex-wrap:wrap}
-.layer-actions button{border:0;border-radius:7px;padding:8px;background:#f0edfb;color:#4d36b7;font-size:10px;font-weight:900}
-.layer-actions button.danger{background:#fff0f0;color:#bd3434}
-.right-sidebar .field{margin-bottom:13px}
-.right-sidebar .field input,.right-sidebar .field textarea{padding:9px}
-.property-empty{background:#f7f6fa;border:1px dashed #dcd7e8;border-radius:10px;padding:17px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}
-.status{font-size:10px;color:#6b6680;margin-top:9px;min-height:16px}
+.button-row .btn{flex:1}
 .hidden{display:none!important}
+.layer-list{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow:auto;margin:10px 0}
+.layer-item{
+ width:100%;
+ display:flex;
+ gap:7px;
+ align-items:center;
+ padding:9px;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:7px;
+ text-align:left;
+ font-size:10px;
+ font-weight:800
+}
+.layer-item.active{border-color:var(--purple);background:#f1ecff;color:var(--purple)}
+.layer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.layer-actions{display:flex;gap:5px;flex-wrap:wrap}
+.layer-actions button{
+ border:0;
+ padding:8px;
+ border-radius:6px;
+ background:#eee9fa;
+ color:#4e28a7;
+ font-size:9px;
+ font-weight:900
+}
+.layer-actions .danger{background:#fff0f0;color:#b52e3c}
 
-/* TEMPLATE LIBRARY */
-.library{margin-top:32px}
-.category-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.tab{border:1px solid #e1ddec;background:#fff;padding:9px 13px;border-radius:30px;font-size:11px;font-weight:800;color:#625d75}
-.tab.active{color:#fff;background:var(--primary);border-color:var(--primary)}
-.template-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
-.template-card{border:2px solid transparent;background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 3px 12px #24164c0a;transition:.18s}
-.template-card:hover{transform:translateY(-3px)}
-.template-card.active{border-color:var(--primary);box-shadow:0 0 0 2px #563bd122}
-.template-card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#e9e5f5}
-.template-card div{padding:9px;font-size:11px;font-weight:800}
-.template-card small{display:block;color:#88849a;font-weight:500;margin-top:4px}
-.info-section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:22px}
-.info-section h2{font-size:20px;margin:0 0 12px}
-.info-section h3{font-size:15px;margin:20px 0 7px}
-.info-section p,.info-section li{color:#68647a;font-size:13px;line-height:1.8}
+.canvas-area{
+ min-width:0;
+ padding:16px;
+ background:#f2f0f7;
+ display:flex;
+ flex-direction:column
+}
+.canvas-toolbar{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+ margin-bottom:12px
+}
+.canvas-toolbar strong{font-size:12px}
+.canvas-toolbar small{font-size:9px;color:var(--muted)}
+.canvas-stage{
+ flex:1;
+ min-height:450px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:14px;
+ border-radius:11px;
+ overflow:hidden;
+ background-color:#e9e6f0;
+ background-image:radial-gradient(#c8c2d6 1px,transparent 1px);
+ background-size:16px 16px
+}
+.canvas-holder{width:100%;max-width:450px;line-height:0}
+#posterCanvas{
+ width:100%;
+ height:auto;
+ display:block;
+ background:white;
+ box-shadow:0 10px 30px #211a3840;
+ touch-action:none
+}
+.canvas-footer{
+ display:flex;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:10px;
+ color:#817a92;
+ font-size:9px
+}
+.status{font-size:10px;color:#625b78;min-height:17px;margin-top:8px}
+.property-empty{
+ padding:16px;
+ border:1px dashed #d8d0e7;
+ border-radius:8px;
+ background:#faf9fc;
+ color:#888197;
+ font-size:10px;
+ line-height:1.7;
+ text-align:center
+}
+
+/* INFORMATION AND FOOTER */
+.info-section{
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:22px;
+ margin-top:22px
+}
+.info-section h2{font-size:19px;margin:0 0 12px}
+.info-section h3{font-size:14px;margin:19px 0 7px}
+.info-section p,.info-section li{
+ color:#6d667d;
+ font-size:12px;
+ line-height:1.85
+}
 .guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
-.guide{padding:15px;border:1px solid var(--line);border-radius:12px;background:#faf9fd}
-.guide strong{font-size:13px}
+.guide{
+ padding:15px;
+ border:1px solid var(--line);
+ border-radius:10px;
+ background:#faf9fd
+}
+.guide strong{font-size:12px}
 .guide p{margin:6px 0}
-.guide a{color:var(--primary);font-size:12px;font-weight:800}
-footer{margin-top:35px;background:#211a38;color:#fff;padding:27px 16px;text-align:center}
-footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
-.footer-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12px;font-weight:700;margin-top:12px}
+.guide a{font-size:11px;font-weight:900;color:var(--purple)}
+footer{
+ margin-top:35px;
+ padding:28px 16px;
+ background:#211536;
+ color:#fff;
+ text-align:center
+}
+footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
+.footer-links{
+ display:flex;
+ justify-content:center;
+ gap:17px;
+ flex-wrap:wrap;
+ font-size:11px;
+ font-weight:700;
+ margin-top:12px
+}
+.footer-brand{font-size:23px;font-weight:900;color:#b9a2ff}
+.footer-brand span{color:white}
 
-/* RESPONSIVE */
 @media(max-width:1050px){
- .editor-body{grid-template-columns:225px minmax(0,1fr)}
+ .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .editor-body{grid-template-columns:220px minmax(0,1fr)}
  .right-sidebar{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
- .right-sidebar .properties-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}
- .template-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .right-sidebar .properties-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 }
 @media(max-width:650px){
- .nav{align-items:flex-start;flex-direction:column;padding:12px 14px}
- .navlinks{gap:12px}
- .hero{padding:32px 15px}
- .container{margin:20px auto;padding:0 10px}
+ .nav{align-items:flex-start;flex-direction:column;padding:11px 14px}
+ .brand{font-size:22px}
+ .navlinks{gap:12px;font-size:10px}
+ .hero{padding:35px 14px}
+ .hero h1{font-size:31px}
+ .hero p{font-size:12px}
+ .container{padding:0 10px;margin:20px auto}
+ .section-title{font-size:19px}
+ .category-block{padding:9px;border-radius:12px}
+ .category-heading{padding:12px;border-radius:9px}
+ .category-heading h3{font-size:13px}
+ .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .template-info{padding:8px}
+ .template-info strong{font-size:10px}
+ .customize-btn{font-size:9px;padding:8px 3px}
  .editor-body{display:flex;flex-direction:column}
- .left-sidebar{border-right:0;border-bottom:1px solid var(--line);padding:13px}
+ .left-sidebar{border-right:0;border-bottom:1px solid var(--line);padding:12px}
  .canvas-area{order:2;padding:10px}
- .right-sidebar{order:3;padding:13px;border-top:1px solid var(--line)}
- .canvas-stage{min-height:280px;padding:8px}
+ .right-sidebar{order:3;padding:12px;border-left:0;border-top:1px solid var(--line)}
+ .canvas-stage{min-height:290px;padding:8px}
  .canvas-holder{max-width:100%}
- .right-sidebar .properties-grid{grid-template-columns:1fr 1fr;gap:0 9px}
+ .right-sidebar .properties-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
  .editor-topbar{padding:11px}
- .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .guide-grid{grid-template-columns:1fr}
- .tool-tabs{max-width:340px}
+ .info-section{padding:16px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
 <nav class="nav">
 <a class="brand" href="/">Design <span>Dost</span></a>
 <div class="navlinks">
-<a href="#maker">Poster Maker</a>
 <a href="#templates">Templates</a>
+<a href="#editorSection">Poster Editor</a>
 <a href="#guides">Design Guides</a>
 <a href="about.html">About</a>
 <a href="contact.html">Contact</a>
@@ -165,20 +532,47 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 </header>
 
 <section class="hero">
+<div class="hero-inner">
 <div class="hero-tag">YOUR FREE ONLINE DESIGN STUDIO</div>
-<h1>Create Professional Posters Online</h1>
-<p>Design beautiful Urdu and English posters for your pharmacy, restaurant, fashion brand, academy or business. Customize your design and download it as a PNG image.</p>
+<h1>Design Dost – Create Beautiful Posters</h1>
+<p>Choose from 25 creative poster templates. Customize text, images and colors to create professional Urdu and English designs for your business, shop, academy or social media.</p>
+<div class="hero-points">
+<span>✦ 25 Unique Templates</span>
+<span>✦ Easy Customization</span>
+<span>✦ Urdu & English</span>
+<span>✦ Download PNG</span>
+</div>
+</div>
 </section>
 
 <main class="container">
-<section id="maker">
+
+<section id="templates">
+<div class="section-heading">
+<div>
+<h2 class="section-title">Explore Our Template Collection</h2>
+<p class="section-sub">Choose a category and select any design to start creating your poster.</p>
+</div>
+<div class="count-pill">25 PROFESSIONAL TEMPLATES</div>
+</div>
+
+<div class="gallery" id="gallery"></div>
+</section>
+
+<!-- EDITOR -->
+<section id="editorSection">
+<div class="section-heading">
+<div>
 <h2 class="section-title">Poster Design Studio</h2>
-<p class="section-sub">A modern creative workspace. Choose a template, edit individual layers and create your design.</p>
+<p class="section-sub">Customize your selected template and download your poster.</p>
+</div>
+<button class="btn btn-light" id="backToTemplates" type="button">← Back to Templates</button>
+</div>
 
 <div class="editor-shell">
 <div class="editor-topbar">
-<div class="editor-brand">Design <span>Dost</span> <span style="color:#999;font-weight:500">/ Creative Studio</span></div>
-<div class="editor-top-actions">
+<div class="editor-title">Design <span>Dost</span> / Creative Studio</div>
+<div class="editor-actions">
 <button class="btn btn-light" id="resetBtn" type="button">↺ Reset</button>
 <button class="btn btn-primary" id="downloadBtn" type="button">↓ Download PNG</button>
 </div>
@@ -186,29 +580,18 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 
 <div class="editor-body">
 
-<!-- LEFT: DESIGN TOOLS -->
-<aside class="left-sidebar">
+<aside class="sidebar left-sidebar">
 <div class="tool-tabs">
-<button class="tool-tab active" type="button" data-tool="design">Design</button>
-<button class="tool-tab" type="button" data-tool="text">Text</button>
-<button class="tool-tab" type="button" data-tool="layers">Layers</button>
+<button class="tool-tab active" data-tool="design" type="button">Design</button>
+<button class="tool-tab" data-tool="text" type="button">Text</button>
+<button class="tool-tab" data-tool="layers" type="button">Layers</button>
 </div>
 
 <div id="designTools">
 <div class="tool-section">
-<h3 class="sidebar-title">Canvas Setup</h3>
+<h3 class="sidebar-title">Poster Setup</h3>
 <div class="field">
-<label for="categorySelect">Poster Category</label>
-<select id="categorySelect">
-<option value="Pharmacy & Medical">Pharmacy & Medical</option>
-<option value="Food & Restaurant">Food & Restaurant</option>
-<option value="Clothing & Fashion">Clothing & Fashion</option>
-<option value="Education & Academy">Education & Academy</option>
-<option value="Business & Sale">Business & Sale</option>
-</select>
-</div>
-<div class="field">
-<label for="templateSelect">Choose Template</label>
+<label for="templateSelect">Selected Template</label>
 <select id="templateSelect"></select>
 </div>
 <div class="field">
@@ -230,7 +613,7 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 </div>
 
 <div class="tool-section">
-<h3 class="sidebar-title">Brand & Content</h3>
+<h3 class="sidebar-title">Your Business Details</h3>
 <div class="field"><label for="brandName">Business Name</label><input id="brandName" value="YOUR BRAND NAME" maxlength="45"></div>
 <div class="field"><label for="mainTitle">Main Heading</label><input id="mainTitle" value="SPECIAL OFFER" maxlength="55"></div>
 <div class="field"><label for="description">Description</label><textarea id="description" maxlength="150">Quality products and excellent service. Visit us today!</textarea></div>
@@ -241,20 +624,20 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 </div>
 
 <div class="tool-section">
-<h3 class="sidebar-title">Images & Branding</h3>
+<h3 class="sidebar-title">Upload Images</h3>
 <div class="field">
-<label for="photoUpload">Upload Main Photo</label>
+<label for="photoUpload">Main Photo</label>
 <input type="file" id="photoUpload" accept="image/*">
-<div class="file-note">Your photo stays in your browser. It is not uploaded.</div>
+<div class="file-note">Your selected photo stays in your browser.</div>
 </div>
 <div class="field">
-<label for="logoUpload">Upload Logo (Optional)</label>
+<label for="logoUpload">Business Logo (Optional)</label>
 <input type="file" id="logoUpload" accept="image/*">
 </div>
 </div>
 
 <div class="tool-section">
-<h3 class="sidebar-title">Design Colors</h3>
+<h3 class="sidebar-title">Colors & Fonts</h3>
 <div class="two">
 <div class="field"><label for="primaryColor">Main Color</label><input type="color" id="primaryColor" value="#563bd1"></div>
 <div class="field"><label for="accentColor">Accent Color</label><input type="color" id="accentColor" value="#f5b82e"></div>
@@ -273,33 +656,23 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 </div>
 
 <div id="textTools" class="hidden">
-<h3 class="sidebar-title">Add Elements</h3>
-<p class="hint">Add editable text or image layers to your poster.</p>
+<h3 class="sidebar-title">Add Design Elements</h3>
+<p class="hint">Add extra text or image elements to your poster.</p>
 <div class="button-row">
 <button class="btn btn-primary" id="addTextBtn" type="button">+ Add Text</button>
 <button class="btn btn-light" id="addImageBtn" type="button">+ Add Image</button>
 </div>
-<div class="tool-section" style="margin-top:18px">
-<h3 class="sidebar-title">Photo Position</h3>
-<div class="field">
-<label for="photoScale">Photo Zoom</label>
-<div class="range-line"><input type="range" id="photoScale" min="100" max="220" value="100"><span id="scaleValue">100%</span></div>
-</div>
-<div class="two">
-<div class="field"><label for="photoX">Photo Horizontal</label><input type="range" id="photoX" min="0" max="100" value="50"></div>
-<div class="field"><label for="photoY">Photo Vertical</label><input type="range" id="photoY" min="0" max="100" value="50"></div>
-</div>
-</div>
+<p class="hint">Select an element on the poster to move or edit it.</p>
 </div>
 
 <div id="layersTools" class="hidden">
-<h3 class="sidebar-title">Layers Panel</h3>
-<p class="hint">Select a layer to edit it. Use the arrows to change its order.</p>
+<h3 class="sidebar-title">Layers</h3>
+<p class="hint">Select a layer to edit, move forward or backward, or delete it.</p>
 <div class="layer-list" id="layerList"></div>
 <div class="layer-actions">
-<button type="button" id="moveUpBtn">↑ Forward</button>
-<button type="button" id="moveDownBtn">↓ Backward</button>
-<button type="button" id="deleteLayerBtn" class="danger">Delete</button>
+<button id="moveUpBtn" type="button">↑ Forward</button>
+<button id="moveDownBtn" type="button">↓ Backward</button>
+<button id="deleteLayerBtn" class="danger" type="button">Delete</button>
 </div>
 <div class="button-row" style="margin-top:12px">
 <button class="btn btn-light" id="addTextBtn2" type="button">+ Text</button>
@@ -308,11 +681,10 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 </div>
 </aside>
 
-<!-- CENTER: CANVAS -->
 <section class="canvas-area">
 <div class="canvas-toolbar">
-<div><strong>Poster Canvas</strong><br><small>Click an element to select · Drag to move</small></div>
-<div><small>LIVE PREVIEW</small></div>
+<div><strong>Poster Canvas</strong><br><small>Tap an element to select · Drag to move</small></div>
+<small>LIVE PREVIEW</small>
 </div>
 <div class="canvas-stage">
 <div class="canvas-holder">
@@ -326,11 +698,9 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 <div class="status" id="statusMessage" aria-live="polite"></div>
 </section>
 
-<!-- RIGHT: PROPERTIES -->
-<aside class="right-sidebar">
+<aside class="sidebar right-sidebar">
 <h3 class="sidebar-title">Element Properties</h3>
-<div id="noLayerSelected" class="property-empty">Select a text, image or shape layer from the canvas or layers panel to edit its properties.</div>
-
+<div id="noLayerSelected" class="property-empty">Select a text, image or shape layer on the canvas or from the Layers tab to edit its properties.</div>
 <div id="layerControls" class="hidden">
 <div class="field">
 <label for="layerText">Text Content</label>
@@ -354,7 +724,7 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 <input type="file" id="layerImageUpload" accept="image/*">
 </div>
 </div>
-<p class="hint">Tip: Drag the selected element on the canvas. Use the sliders to adjust its position and size.</p>
+<p class="hint">You can also drag the selected element directly on the poster.</p>
 </div>
 </aside>
 
@@ -362,22 +732,15 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 </div>
 </section>
 
-<section id="templates" class="library">
-<h2 class="section-title">Explore 25 Professional Templates</h2>
-<p class="section-sub">Choose from five creative designs in each category. Every template has its own photograph and visual style.</p>
-<div class="category-tabs" id="categoryTabs"></div>
-<div class="template-grid" id="templateGrid"></div>
-</section>
-
 <section class="info-section">
 <h2>How to Create a Poster with Design Dost</h2>
 <p>Design Dost is a free online poster maker that helps individuals, shop owners, students and small businesses create promotional graphics without complicated design software.</p>
 <ol>
-<li>Select a poster category such as pharmacy, food, fashion, education or business.</li>
-<li>Choose one of the available professional templates.</li>
+<li>Choose a category from the 25 professional templates.</li>
+<li>Click Customize on the design you like.</li>
 <li>Enter your business name, heading, description, offer and contact information.</li>
-<li>Upload your own product photograph or use the template's built-in photograph.</li>
-<li>Adjust the photo zoom and position, upload your logo and select your preferred colors.</li>
+<li>Upload your own product photograph or logo.</li>
+<li>Adjust the colors, text and individual design elements.</li>
 <li>Download your completed poster as a PNG image.</li>
 </ol>
 <h3>Poster Sizes Available</h3>
@@ -390,17 +753,29 @@ footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
 <h2>Poster Design Guides</h2>
 <p>Learn how to create better promotional designs with our practical guides.</p>
 <div class="guide-grid">
-<div class="guide"><strong>Business Poster Design Guide</strong><p>Learn the basics of creating clear and attractive business promotional posters.</p><a href="business-poster-guide.html">Read Business Poster Guide →</a></div>
-<div class="guide"><strong>Urdu Poster Design Guide</strong><p>Explore useful tips for readable and attractive Urdu poster layouts.</p><a href="urdu-poster-design-guide.html">Read Urdu Poster Guide →</a></div>
+<div class="guide">
+<strong>Business Poster Design Guide</strong>
+<p>Learn the basics of creating clear and attractive business promotional posters.</p>
+<a href="business-poster-guide.html">Read Business Poster Guide →</a>
+</div>
+<div class="guide">
+<strong>Urdu Poster Design Guide</strong>
+<p>Explore useful tips for readable and attractive Urdu poster layouts.</p>
+<a href="urdu-poster-design-guide.html">Read Urdu Poster Guide →</a>
+</div>
 </div>
 </section>
+
 </main>
 
 <footer>
-<div class="brand" style="color:#b9a8ff">Design <span style="color:white">Dost</span></div>
+<div class="footer-brand">Design <span>Dost</span></div>
 <p>Your free online design studio for Urdu and English promotional posters.</p>
 <div class="footer-links">
-<a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a>
+<a href="about.html">About Us</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
 </div>
 <p>© <span id="year"></span> Design Dost. All rights reserved.</p>
 </footer>
@@ -414,21 +789,25 @@ const templates=[
 {cat:"Pharmacy & Medical",name:"Health Plus",layout:"editorial",photo:"photo-1584982751601-97dcc096659c",primary:"#176b70",accent:"#d8f3ee",title:"LIVE HEALTHY",offer:"YOUR WELLNESS PARTNER"},
 {cat:"Pharmacy & Medical",name:"Pharmacy Offer",layout:"bold",photo:"photo-1471864190281-a93a3070b6de",primary:"#b62e43",accent:"#ffcf55",title:"SPECIAL HEALTH OFFER",offer:"SAVE MORE TODAY"},
 {cat:"Pharmacy & Medical",name:"Healthcare Premium",layout:"minimal",photo:"photo-1603398938378-e54eab446dde",primary:"#283c68",accent:"#d7c9a7",title:"PREMIUM HEALTHCARE",offer:"CARE THAT COUNTS"},
+
 {cat:"Food & Restaurant",name:"Food Special",layout:"hero",photo:"photo-1504674900247-0877df9cc836",primary:"#a62d1b",accent:"#ffc54d",title:"TASTE THE DIFFERENCE",offer:"MADE FRESH FOR YOU"},
 {cat:"Food & Restaurant",name:"Burger Promo",layout:"split",photo:"photo-1568901346375-23c9450c58cd",primary:"#b64320",accent:"#ffcf4b",title:"THE ULTIMATE BURGER",offer:"BIG TASTE. BIG DEAL."},
 {cat:"Food & Restaurant",name:"Restaurant Menu",layout:"editorial",photo:"photo-1546069901-ba9599a7e63c",primary:"#355b3b",accent:"#d8c38a",title:"FRESH & DELICIOUS",offer:"A MENU FULL OF FLAVOUR"},
 {cat:"Food & Restaurant",name:"Fresh & Tasty",layout:"minimal",photo:"photo-1555939594-58d7cb561ad1",primary:"#28714a",accent:"#f4c65e",title:"FRESH FROM OUR KITCHEN",offer:"GOOD FOOD. GOOD MOOD."},
 {cat:"Food & Restaurant",name:"Chef's Choice",layout:"bold",photo:"photo-1513104890138-7c749659a591",primary:"#7e2639",accent:"#ffcf62",title:"MADE TO MAKE YOU SMILE",offer:"TRY OUR SPECIALS"},
+
 {cat:"Clothing & Fashion",name:"Fashion Style",layout:"editorial",photo:"photo-1483985988355-763728e1935b",primary:"#33243d",accent:"#e8c9ad",title:"DEFINE YOUR STYLE",offer:"FASHION THAT SPEAKS"},
 {cat:"Clothing & Fashion",name:"New Collection",layout:"hero",photo:"photo-1490481651871-ab68de25d43d",primary:"#704b69",accent:"#f2d5dd",title:"NEW SEASON. NEW YOU.",offer:"EXPLORE THE COLLECTION"},
 {cat:"Clothing & Fashion",name:"Luxury Boutique",layout:"minimal",photo:"photo-1485230895905-ec40ba36b9bc",primary:"#292929",accent:"#d4b77b",title:"TIMELESS ELEGANCE",offer:"THE LUXURY EDIT"},
 {cat:"Clothing & Fashion",name:"Season Sale",layout:"bold",photo:"photo-1539109136881-3be0616acf4b",primary:"#a52c49",accent:"#f6cb4c",title:"SEASON SALE",offer:"FRESH LOOKS. GREAT DEALS."},
 {cat:"Clothing & Fashion",name:"Modern Fashion",layout:"split",photo:"photo-1529139574466-a303027c1d8b",primary:"#354e66",accent:"#d8e3eb",title:"BE BOLD. BE YOU.",offer:"YOUR STYLE DESTINATION"},
+
 {cat:"Education & Academy",name:"Academy Admission",layout:"split",photo:"photo-1503676260728-1c00da094a0b",primary:"#174d83",accent:"#ffd45a",title:"ADMISSIONS OPEN",offer:"BUILD A BRIGHT FUTURE"},
 {cat:"Education & Academy",name:"Learning Hub",layout:"editorial",photo:"photo-1456513080510-7bf3a84b82f8",primary:"#344f82",accent:"#d7e4ff",title:"LEARN. GROW. ACHIEVE.",offer:"YOUR JOURNEY STARTS HERE"},
 {cat:"Education & Academy",name:"Bright Future",layout:"hero",photo:"photo-1523050854058-8df90110c9f1",primary:"#245c91",accent:"#ffcf55",title:"YOUR FUTURE STARTS NOW",offer:"MAKE EVERY DAY COUNT"},
 {cat:"Education & Academy",name:"Knowledge First",layout:"minimal",photo:"photo-1497633762265-9d179a990aa6",primary:"#365b50",accent:"#e8d9ad",title:"KNOWLEDGE IS POWER",offer:"INSPIRE YOUR MIND"},
 {cat:"Education & Academy",name:"Success Academy",layout:"bold",photo:"photo-1509062522246-3755977927d7",primary:"#563bd1",accent:"#ffc94e",title:"UNLOCK YOUR POTENTIAL",offer:"ENROL TODAY"},
+
 {cat:"Business & Sale",name:"Special Sale",layout:"bold",photo:"photo-1472851294608-062f824d29cc",primary:"#c52c39",accent:"#ffda50",title:"MEGA SALE",offer:"LIMITED TIME OFFER"},
 {cat:"Business & Sale",name:"Bold Business",layout:"split",photo:"photo-1441986300917-64674bd600d8",primary:"#253d68",accent:"#e5c46c",title:"GROW YOUR BUSINESS",offer:"QUALITY YOU CAN TRUST"},
 {cat:"Business & Sale",name:"Minimal Offer",layout:"minimal",photo:"photo-1523275335684-37898b6baf30",primary:"#333333",accent:"#d7bd8a",title:"A BETTER CHOICE",offer:"SPECIAL PRICES INSIDE"},
@@ -437,18 +816,44 @@ const templates=[
 ];
 
 const $=id=>document.getElementById(id);
-const canvas=$("posterCanvas"),ctx=canvas.getContext("2d");
-const sizes={portrait:[1080,1350],square:[1080,1080],story:[1080,1920],landscape:[1200,628]};
-let selectedCategory="Pharmacy & Medical",selectedIndex=0;
-let builtImage=null,uploadedPhoto=null,logoImage=null;
-let layers=[],selectedLayerId=null,nextLayerId=1;
-let dragging=false,dragStart=null,imageCache={};
+const canvas=$("posterCanvas");
+const ctx=canvas.getContext("2d");
+const sizes={
+ portrait:[1080,1350],
+ square:[1080,1080],
+ story:[1080,1920],
+ landscape:[1200,628]
+};
 
-function imageUrl(id,width=900){return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+width+"&q=82"}
+let selectedIndex=0;
+let builtImage=null;
+let uploadedPhoto=null;
+let logoImage=null;
+let layers=[];
+let selectedLayerId=null;
+let nextLayerId=1;
+let imageCache={};
+let dragging=false;
+let dragStart=null;
+
+const categories=[
+ {name:"Pharmacy & Medical",className:"pharmacy"},
+ {name:"Food & Restaurant",className:"food"},
+ {name:"Clothing & Fashion",className:"fashion"},
+ {name:"Education & Academy",className:"education"},
+ {name:"Business & Sale",className:"business"}
+];
+
+function imageUrl(id,width=700){
+ return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+width+"&q=82";
+}
 function loadImage(url){
  return new Promise((resolve,reject)=>{
-  const img=new Image();img.crossOrigin="anonymous";
-  img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Image could not be loaded"));img.src=url;
+  const img=new Image();
+  img.crossOrigin="anonymous";
+  img.onload=()=>resolve(img);
+  img.onerror=()=>reject(new Error("Image could not be loaded"));
+  img.src=url;
  });
 }
 function getImage(id){
@@ -456,336 +861,660 @@ function getImage(id){
  return loadImage(imageUrl(id,1200)).then(img=>(imageCache[id]=img));
 }
 function currentTemplate(){return templates[selectedIndex]}
-function setStatus(s){$("statusMessage").textContent=s}
-function newLayer(type,name,props={}){
- return {id:nextLayerId++,type,name,x:10,y:10,w:80,h:15,text:"",color:"#ffffff",fontSize:48,align:"left",image:null,src:"",visible:true,...props};
+function setStatus(message){$("statusMessage").textContent=message}
+
+function renderGallery(){
+ const gallery=$("gallery");
+ gallery.innerHTML="";
+
+ categories.forEach((category,categoryIndex)=>{
+  const block=document.createElement("section");
+  block.className="category-block";
+
+  const heading=document.createElement("div");
+  heading.className="category-heading "+category.className;
+
+  const h=document.createElement("h3");
+  h.textContent=category.name;
+
+  const count=document.createElement("span");
+  count.textContent="5 PROFESSIONAL TEMPLATES";
+
+  heading.append(h,count);
+
+  const grid=document.createElement("div");
+  grid.className="template-grid";
+
+  templates.forEach((t,i)=>{
+   if(t.cat!==category.name)return;
+
+   const card=document.createElement("article");
+   card.className="template-card";
+
+   const imageBox=document.createElement("div");
+   imageBox.className="template-image";
+
+   const img=document.createElement("img");
+   img.src=imageUrl(t.photo,420);
+   img.alt=t.name+" poster template";
+   img.loading="lazy";
+
+   const number=document.createElement("span");
+   number.className="template-number";
+   number.textContent="DESIGN "+String((i%5)+1).padStart(2,"0");
+
+   imageBox.append(img,number);
+
+   const info=document.createElement("div");
+   info.className="template-info";
+
+   const title=document.createElement("strong");
+   title.textContent=t.name;
+
+   const layout=document.createElement("small");
+   layout.textContent=t.layout.charAt(0).toUpperCase()+t.layout.slice(1)+" Design";
+
+   const button=document.createElement("button");
+   button.className="customize-btn";
+   button.type="button";
+   button.textContent="Customize Design →";
+   button.addEventListener("click",()=>openEditor(i));
+
+   info.append(title,layout,button);
+   card.append(imageBox,info);
+   grid.appendChild(card);
+  });
+
+  block.append(heading,grid);
+  gallery.appendChild(block);
+ });
 }
+
+function newLayer(type,name,props={}){
+ return {
+  id:nextLayerId++,
+  type,
+  name,
+  x:10,y:10,w:80,h:15,
+  text:"",
+  color:"#ffffff",
+  fontSize:48,
+  align:"left",
+  image:null,
+  visible:true,
+  ...props
+ };
+}
+
 function addDefaultLayers(){
  const t=currentTemplate();
+
  layers=[
-  newLayer("image","Main Photograph",{x:45,y:0,w:55,h:78,image:builtImage,src:"template"}),
-  newLayer("image","Supporting Photograph",{x:5,y:5,w:24,h:20,image:null,src:"support"}),
-  newLayer("shape","Decorative Shape",{x:5,y:75,w:90,h:12,color:t.accent}),
-  newLayer("text","Business Name",{x:8,y:17,w:40,h:8,text:$("brandName").value,color:t.primary,fontSize:37}),
-  newLayer("text","Main Heading",{x:8,y:29,w:40,h:20,text:t.title,color:t.primary,fontSize:65}),
-  newLayer("text","Description",{x:8,y:52,w:40,h:17,text:$("description").value,color:"#514d5d",fontSize:27}),
-  newLayer("shape","Offer Badge",{x:10,y:81,w:80,h:9,color:t.accent}),
-  newLayer("text","Offer Text",{x:12,y:82,w:76,h:7,text:t.offer,color:t.primary,fontSize:40,align:"center"}),
-  newLayer("text","Contact Details",{x:10,y:92,w:80,h:6,text:$("contact").value,color:t.primary,fontSize:25,align:"center"})
+  newLayer("image","Main Photograph",{
+   x:48,y:0,w:52,h:76,image:builtImage
+  }),
+  newLayer("shape","Bottom Background",{
+   x:0,y:76,w:100,h:24,color:t.primary
+  }),
+  newLayer("text","Business Name",{
+   x:7,y:9,w:42,h:8,
+   text:$("brandName").value,
+   color:t.primary,fontSize:35
+  }),
+  newLayer("text","Main Heading",{
+   x:7,y:23,w:42,h:21,
+   text:t.title,color:t.primary,fontSize:63
+  }),
+  newLayer("text","Description",{
+   x:7,y:47,w:40,h:16,
+   text:$("description").value,
+   color:"#514d5d",fontSize:27
+  }),
+  newLayer("text","Offer Text",{
+   x:7,y:81,w:86,h:9,
+   text:t.offer,color:"#ffffff",
+   fontSize:48,align:"center"
+  }),
+  newLayer("text","Contact Details",{
+   x:7,y:92,w:86,h:6,
+   text:$("contact").value,
+   color:"#ffffff",fontSize:25,align:"center"
+  })
  ];
- selectedLayerId=layers[3].id;
- updateLayerList();selectLayer(selectedLayerId);
+
+ selectedLayerId=layers[2].id;
+ updateLayerList();
+ selectLayer(selectedLayerId);
 }
-function updateTabs(){
- $("categoryTabs").innerHTML="";
- [...new Set(templates.map(t=>t.cat))].forEach(cat=>{
-  const b=document.createElement("button");b.type="button";
-  b.className="tab"+(cat===selectedCategory?" active":"");
-  b.textContent=cat;b.onclick=()=>chooseCategory(cat);
-  $("categoryTabs").appendChild(b);
- });
-}
-function updateTemplateSelect(){
- const s=$("templateSelect");s.innerHTML="";
- templates.forEach((t,i)=>{
-  if(t.cat===selectedCategory){
-   const o=document.createElement("option");o.value=i;o.textContent=t.name;s.appendChild(o);
-  }
- });
- s.value=selectedIndex;
-}
-function renderCards(){
- const grid=$("templateGrid");grid.innerHTML="";
- templates.forEach((t,i)=>{
-  if(t.cat!==selectedCategory)return;
-  const card=document.createElement("div");
-  card.className="template-card"+(i===selectedIndex?" active":"");
-  const img=document.createElement("img");img.loading="lazy";
-  img.alt=t.name+" poster template";img.src=imageUrl(t.photo,360);
-  const title=document.createElement("div");title.textContent=t.name;
-  const small=document.createElement("small");
-  small.textContent=t.layout.charAt(0).toUpperCase()+t.layout.slice(1)+" layout";
-  title.appendChild(small);card.append(img,title);
-  card.onclick=()=>selectTemplate(i);grid.appendChild(card);
- });
-}
-function chooseCategory(cat){
- selectedCategory=cat;const i=templates.findIndex(t=>t.cat===cat);
- if(i>=0)selectTemplate(i);
-}
-async function selectTemplate(i){
- selectedIndex=i;selectedCategory=templates[i].cat;
- $("categorySelect").value=selectedCategory;
- $("photoUpload").value="";$("logoUpload").value="";
- uploadedPhoto=null;logoImage=null;
+
+function openEditor(index){
+ selectedIndex=index;
  const t=currentTemplate();
- $("primaryColor").value=t.primary;$("accentColor").value=t.accent;
- $("mainTitle").value=t.title;$("offer").value=t.offer;
+
+ $("templateSelect").value=String(index);
+ $("primaryColor").value=t.primary;
+ $("accentColor").value=t.accent;
+ $("mainTitle").value=t.title;
+ $("offer").value=t.offer;
  $("description").value="Quality products and excellent service. Visit us today!";
- updateTabs();updateTemplateSelect();renderCards();
- setStatus("Loading template photographs...");
- try{
-  builtImage=await getImage(t.photo);
-  setStatus("Template ready. Select any layer to edit.");
- }catch(e){builtImage=null;setStatus("Template photo could not load. Upload your own image.");}
- addDefaultLayers();drawPoster();
+ $("photoUpload").value="";
+ $("logoUpload").value="";
+ $("layerImageUpload").value="";
+ $("posterSize").value="portrait";
+ $("language").value="en";
+ $("fontSelect").value="Inter";
+
+ uploadedPhoto=null;
+ logoImage=null;
+
+ $("editorSection").classList.add("show");
+ $("editorSection").scrollIntoView({behavior:"smooth",block:"start"});
+ setStatus("Loading your selected template...");
+
+ getImage(t.photo).then(img=>{
+  builtImage=img;
+  addDefaultLayers();
+  drawPoster();
+  setStatus("Template ready. You can now customize your poster.");
+ }).catch(()=>{
+  builtImage=null;
+  addDefaultLayers();
+  drawPoster();
+  setStatus("Template photo could not load. You can upload your own image.");
+ });
 }
+
 function roundedRect(x,y,w,h,r,color){
- ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x+r,y);
- ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
- ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();ctx.fill();
+ ctx.fillStyle=color;
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);
+ ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);
+ ctx.arcTo(x,y,x+w,y,r);
+ ctx.closePath();
+ ctx.fill();
 }
+
 function drawCover(img,x,y,w,h){
  if(!img)return;
- const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale;
- ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
- ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);ctx.restore();
-}
-function wrapLines(text,maxWidth,font){
- ctx.font=font;const words=String(text||"").split(/\s+/);
- let line="",lines=[];
- words.forEach(word=>{
-  const test=line?line+" "+word:word;
-  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}
-  else line=test;
- });
- if(line)lines.push(line);return lines;
-}
-function drawTextLayer(l,x,y,w,h){
- if(!l.text)return;
- const size=Math.max(12,l.fontSize*(canvas.width/1080));
- const font=$("language").value==="ur"?
-  '"Noto Nastaliq Urdu","Noto Sans Arabic",serif':
-  $("fontSelect").value+",Arial,sans-serif";
- const weight="800 "+size+"px "+font;
- const lines=wrapLines(l.text,w,weight);
- ctx.save();ctx.fillStyle=l.color;ctx.font=weight;
- ctx.textAlign=l.align||"left";ctx.textBaseline="top";
- const tx=l.align==="center"?x+w/2:l.align==="right"?x+w:x;
- lines.slice(0,8).forEach((line,i)=>ctx.fillText(line,tx,y+i*size*1.35,w));
+ const scale=Math.max(w/img.width,h/img.height);
+ const sw=w/scale;
+ const sh=h/scale;
+ ctx.save();
+ ctx.beginPath();
+ ctx.rect(x,y,w,h);
+ ctx.clip();
+ ctx.drawImage(
+  img,
+  (img.width-sw)/2,
+  (img.height-sh)/2,
+  sw,sh,x,y,w,h
+ );
  ctx.restore();
 }
+
+function wrapLines(text,maxWidth,font){
+ ctx.font=font;
+ const words=String(text||"").split(/\s+/);
+ let line="";
+ const lines=[];
+
+ words.forEach(word=>{
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){
+   lines.push(line);
+   line=word;
+  }else{
+   line=test;
+  }
+ });
+
+ if(line)lines.push(line);
+ return lines;
+}
+
+function drawTextLayer(l,x,y,w,h){
+ if(!l.text)return;
+
+ const size=Math.max(12,l.fontSize*(canvas.width/1080));
+ const font=$("language").value==="ur"
+  ?'"Noto Nastaliq Urdu","Noto Sans Arabic",serif'
+  :$("fontSelect").value+",Arial,sans-serif";
+
+ ctx.save();
+ ctx.fillStyle=l.color;
+ ctx.font="800 "+size+"px "+font;
+ ctx.textAlign=l.align||"left";
+ ctx.textBaseline="top";
+
+ const lines=wrapLines(l.text,w,ctx.font);
+ const tx=l.align==="center"?x+w/2:l.align==="right"?x+w:x;
+
+ lines.slice(0,9).forEach((line,i)=>{
+  ctx.fillText(line,tx,y+i*size*1.35,w);
+ });
+
+ ctx.restore();
+}
+
 function drawLayer(l){
  if(!l.visible)return;
- const x=canvas.width*l.x/100,y=canvas.height*l.y/100;
- const w=canvas.width*l.w/100,h=canvas.height*l.h/100;
+
+ const x=canvas.width*l.x/100;
+ const y=canvas.height*l.y/100;
+ const w=canvas.width*l.w/100;
+ const h=canvas.height*l.h/100;
+
  if(l.type==="image"){
-  if(l.image)drawCover(l.image,x,y,w,h);
-  else{
-   ctx.fillStyle="#e6e2f0";ctx.fillRect(x,y,w,h);
-   ctx.fillStyle="#77718c";ctx.font="bold 20px Arial";
-   ctx.textAlign="center";ctx.fillText("ADD IMAGE",x+w/2,y+h/2);
+  if(l.image){
+   drawCover(l.image,x,y,w,h);
+  }else{
+   ctx.fillStyle="#e6e2f0";
+   ctx.fillRect(x,y,w,h);
+   ctx.fillStyle="#77718c";
+   ctx.font="bold 22px Arial";
+   ctx.textAlign="center";
+   ctx.fillText("ADD IMAGE",x+w/2,y+h/2);
   }
  }else if(l.type==="shape"){
   roundedRect(x,y,w,h,Math.min(25,h/5),l.color);
- }else if(l.type==="text")drawTextLayer(l,x,y,w,h);
+ }else if(l.type==="text"){
+  drawTextLayer(l,x,y,w,h);
+ }
 }
+
 function drawLogo(){
  if(!logoImage)return;
- const max=125,ratio=Math.min(max/logoImage.width,max/logoImage.height);
- const w=logoImage.width*ratio,h=logoImage.height*ratio;
- ctx.save();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(95,95,76,0,Math.PI*2);
- ctx.fill();ctx.drawImage(logoImage,95-w/2,95-h/2,w,h);ctx.restore();
+ const max=125;
+ const ratio=Math.min(max/logoImage.width,max/logoImage.height);
+ const w=logoImage.width*ratio;
+ const h=logoImage.height*ratio;
+
+ ctx.save();
+ ctx.fillStyle="#fff";
+ ctx.beginPath();
+ ctx.arc(95,95,76,0,Math.PI*2);
+ ctx.fill();
+ ctx.drawImage(logoImage,95-w/2,95-h/2,w,h);
+ ctx.restore();
 }
+
 function drawPoster(){
  const size=sizes[$("posterSize").value]||sizes.portrait;
- canvas.width=size[0];canvas.height=size[1];
- const W=canvas.width,H=canvas.height,t=currentTemplate();
- const primary=$("primaryColor").value,accent=$("accentColor").value;
- ctx.clearRect(0,0,W,H);ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
- const layout=t.layout,photo=uploadedPhoto||builtImage,rtl=$("language").value==="ur";
- if(layout==="split"){
-  ctx.fillStyle=primary;ctx.fillRect(0,0,W,H);
-  const pw=W*.53;ctx.fillStyle="#fff";ctx.fillRect(rtl?pw:0,0,W-pw,H*.82);
-  if(photo)drawCover(photo,rtl?0:W-pw,0,pw,H*.82);
-  ctx.fillStyle=accent;ctx.fillRect(0,H*.82,W,H*.18);
- }else if(layout==="hero"){
+ canvas.width=size[0];
+ canvas.height=size[1];
+
+ const W=canvas.width,H=canvas.height;
+ const t=currentTemplate();
+ const primary=$("primaryColor").value;
+ const accent=$("accentColor").value;
+ const photo=uploadedPhoto||builtImage;
+
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle="#fff";
+ ctx.fillRect(0,0,W,H);
+
+ if(t.layout==="split"){
+  ctx.fillStyle=primary;
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#fff";
+  ctx.fillRect(0,0,W*.52,H*.78);
+  if(photo)drawCover(photo,W*.48,0,W*.52,H*.78);
+  ctx.fillStyle=accent;
+  ctx.fillRect(0,H*.78,W,H*.22);
+ }else if(t.layout==="hero"){
   if(photo)drawCover(photo,0,0,W,H);
-  ctx.fillStyle="rgba(15,12,25,.55)";ctx.fillRect(0,0,W,H);
-  ctx.fillStyle=primary;ctx.globalAlpha=.82;ctx.fillRect(0,H*.76,W,H*.24);ctx.globalAlpha=1;
- }else if(layout==="editorial"){
-  ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(15,12,25,.50)";
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=primary;
+  ctx.globalAlpha=.88;
+  ctx.fillRect(0,H*.76,W,H*.24);
+  ctx.globalAlpha=1;
+ }else if(t.layout==="editorial"){
+  ctx.fillStyle="#fff";
+  ctx.fillRect(0,0,W,H);
   if(photo)drawCover(photo,0,0,W,H*.56);
-  ctx.fillStyle=primary;ctx.fillRect(0,H*.56-18,W,18);
-  ctx.fillStyle=accent;ctx.fillRect(0,H*.88,W,H*.12);
- }else if(layout==="bold"){
-  ctx.fillStyle=primary;ctx.fillRect(0,0,W,H);ctx.fillStyle=accent;
-  ctx.beginPath();ctx.moveTo(W*.56,0);ctx.lineTo(W,0);
-  ctx.lineTo(W,H*.75);ctx.lineTo(W*.28,H*.75);ctx.closePath();ctx.fill();
-  if(photo)drawCover(photo,rtl?0:W*.34,H*.19,W*.66,H*.51);
+  ctx.fillStyle=primary;
+  ctx.fillRect(0,H*.56-18,W,18);
+  ctx.fillStyle=accent;
+  ctx.fillRect(0,H*.88,W,H*.12);
+ }else if(t.layout==="bold"){
+  ctx.fillStyle=primary;
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=accent;
+  ctx.beginPath();
+  ctx.moveTo(W*.56,0);
+  ctx.lineTo(W,0);
+  ctx.lineTo(W,H*.75);
+  ctx.lineTo(W*.28,H*.75);
+  ctx.closePath();
+  ctx.fill();
+  if(photo)drawCover(photo,W*.34,H*.19,W*.66,H*.51);
  }else{
-  ctx.fillStyle="#f7f5f0";ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle=primary;ctx.lineWidth=Math.max(7,W*.012);
+  ctx.fillStyle="#f7f5f0";
+  ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=primary;
+  ctx.lineWidth=Math.max(7,W*.012);
   ctx.strokeRect(W*.045,H*.035,W*.91,H*.93);
   if(photo)drawCover(photo,W*.12,H*.23,W*.76,H*.43);
  }
- layers.forEach(drawLayer);drawLogo();
+
+ layers.forEach(drawLayer);
+ drawLogo();
+
  const l=layers.find(a=>a.id===selectedLayerId);
  if(l&&l.visible){
-  const x=W*l.x/100,y=H*l.y/100,w=W*l.w/100,h=H*l.h/100;
-  ctx.save();ctx.strokeStyle="#563bd1";ctx.lineWidth=Math.max(3,W*.004);
-  ctx.setLineDash([12,8]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);
-  ctx.fillStyle="#563bd1";ctx.fillRect(x+w-15,y+h-15,30,30);ctx.restore();
+  const x=W*l.x/100;
+  const y=H*l.y/100;
+  const w=W*l.w/100;
+  const h=H*l.h/100;
+
+  ctx.save();
+  ctx.strokeStyle="#563bd1";
+  ctx.lineWidth=Math.max(3,W*.004);
+  ctx.setLineDash([12,8]);
+  ctx.strokeRect(x,y,w,h);
+  ctx.setLineDash([]);
+  ctx.fillStyle="#563bd1";
+  ctx.fillRect(x+w-15,y+h-15,30,30);
+  ctx.restore();
  }
 }
+
 function updateLayerList(){
- const list=$("layerList");list.innerHTML="";
+ const list=$("layerList");
+ list.innerHTML="";
+
  layers.forEach(l=>{
-  const b=document.createElement("button");b.type="button";
+  const b=document.createElement("button");
+  b.type="button";
   b.className="layer-item"+(l.id===selectedLayerId?" active":"");
+
   const icon=document.createElement("span");
   icon.textContent=l.type==="image"?"🖼️":l.type==="shape"?"⬛":"T";
-  const name=document.createElement("span");name.className="layer-name";name.textContent=l.name;
-  const visibility=document.createElement("span");visibility.textContent=l.visible?"●":"○";
+
+  const name=document.createElement("span");
+  name.className="layer-name";
+  name.textContent=l.name;
+
+  const visibility=document.createElement("span");
+  visibility.textContent=l.visible?"●":"○";
+  visibility.title="Toggle visibility";
+  visibility.style.cursor="pointer";
+  visibility.addEventListener("click",e=>{
+   e.stopPropagation();
+   l.visible=!l.visible;
+   updateLayerList();
+   drawPoster();
+  });
+
   b.append(icon,name,visibility);
-  b.onclick=()=>selectLayer(l.id);list.appendChild(b);
+  b.addEventListener("click",()=>selectLayer(l.id));
+  list.appendChild(b);
  });
 }
-function validColor(c){return /^#[0-9a-f]{6}$/i.test(c||"")}
+
+function validColor(c){
+ return /^#[0-9a-f]{6}$/i.test(c||"");
+}
+
 function selectLayer(id){
  selectedLayerId=id;
  const l=layers.find(a=>a.id===id);
+
  if(!l){
   $("layerControls").classList.add("hidden");
   $("noLayerSelected").classList.remove("hidden");
-  updateLayerList();drawPoster();return;
+  updateLayerList();
+  drawPoster();
+  return;
  }
+
  $("layerControls").classList.remove("hidden");
  $("noLayerSelected").classList.add("hidden");
+
  $("layerText").value=l.text||"";
  $("layerColor").value=validColor(l.color)?l.color:"#ffffff";
  $("layerFontSize").value=l.fontSize||48;
- $("layerWidth").value=l.w;$("layerHeight").value=l.h;
- $("layerX").value=l.x;$("layerY").value=l.y;
+ $("layerWidth").value=l.w;
+ $("layerHeight").value=l.h;
+ $("layerX").value=l.x;
+ $("layerY").value=l.y;
+
  $("layerText").parentElement.classList.toggle("hidden",l.type!=="text");
  $("layerFontSize").parentElement.parentElement.classList.toggle("hidden",l.type!=="text");
  $("layerImageUpload").parentElement.classList.toggle("hidden",l.type!=="image");
- updateLayerList();drawPoster();
+ $("layerColor").parentElement.parentElement.classList.toggle("hidden",l.type==="image");
+
+ updateLayerList();
+ drawPoster();
 }
+
 function updateSelected(prop,value){
- const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
- l[prop]=value;drawPoster();updateLayerList();
+ const l=layers.find(a=>a.id===selectedLayerId);
+ if(!l)return;
+ l[prop]=value;
+ drawPoster();
+ updateLayerList();
 }
+
 function addText(){
- const l=newLayer("text","New Text",{x:15,y:40,w:70,h:12,text:"YOUR TEXT",color:"#222222",fontSize:55});
- layers.push(l);selectLayer(l.id);
+ const l=newLayer("text","New Text",{
+  x:15,y:40,w:70,h:12,
+  text:"YOUR TEXT",
+  color:"#222222",
+  fontSize:55
+ });
+ layers.push(l);
+ selectLayer(l.id);
 }
+
 function addImage(){
- const l=newLayer("image","New Image",{x:25,y:35,w:50,h:25,image:null,src:""});
- layers.push(l);selectLayer(l.id);
+ const l=newLayer("image","New Image",{
+  x:25,y:35,w:50,h:25,
+  image:null
+ });
+ layers.push(l);
+ selectLayer(l.id);
 }
+
 function moveLayer(direction){
  const i=layers.findIndex(l=>l.id===selectedLayerId);
- if(i<0)return;const j=i+direction;
+ if(i<0)return;
+
+ const j=i+direction;
  if(j<0||j>=layers.length)return;
+
  [layers[i],layers[j]]=[layers[j],layers[i]];
- updateLayerList();drawPoster();
+ updateLayerList();
+ drawPoster();
 }
+
 function deleteLayer(){
  const i=layers.findIndex(l=>l.id===selectedLayerId);
- if(i<0)return;layers.splice(i,1);
+ if(i<0)return;
+
+ layers.splice(i,1);
  selectedLayerId=layers.length?layers[layers.length-1].id:null;
  selectLayer(selectedLayerId);
 }
+
 function readFile(file,callback){
  if(!file)return;
- if(!file.type.startsWith("image/")){setStatus("Please select a valid image file.");return}
+
+ if(!file.type.startsWith("image/")){
+  setStatus("Please select a valid image file.");
+  return;
+ }
+
  const reader=new FileReader();
- reader.onload=()=>loadImage(reader.result).then(callback).catch(()=>setStatus("Unable to read this image."));
+ reader.onload=()=>{
+  loadImage(reader.result)
+   .then(callback)
+   .catch(()=>setStatus("Unable to read this image."));
+ };
  reader.readAsDataURL(file);
 }
+
 function readMainPhoto(file){
  readFile(file,img=>{
   uploadedPhoto=img;
   const l=layers.find(a=>a.name==="Main Photograph");
-  if(l){l.image=img;l.src="upload";selectLayer(l.id)}
+  if(l){
+   l.image=img;
+   selectLayer(l.id);
+  }else{
+   drawPoster();
+  }
   setStatus("Your photo has been added.");
  });
 }
+
 function resetDesign(){
+ const t=currentTemplate();
+
  $("brandName").value="YOUR BRAND NAME";
- $("mainTitle").value=currentTemplate().title;
+ $("mainTitle").value=t.title;
  $("description").value="Quality products and excellent service. Visit us today!";
- $("offer").value=currentTemplate().offer;$("contact").value="0300 0000000";
- $("photoScale").value=100;$("photoX").value=50;$("photoY").value=50;
- $("scaleValue").textContent="100%";$("posterSize").value="portrait";
- $("language").value="en";$("fontSelect").value="Inter";
- $("photoUpload").value="";$("logoUpload").value="";
+ $("offer").value=t.offer;
+ $("contact").value="0300 0000000";
+ $("posterSize").value="portrait";
+ $("language").value="en";
+ $("fontSelect").value="Inter";
+ $("photoUpload").value="";
+ $("logoUpload").value="";
  $("layerImageUpload").value="";
- uploadedPhoto=null;logoImage=null;
- $("primaryColor").value=currentTemplate().primary;
- $("accentColor").value=currentTemplate().accent;
- addDefaultLayers();drawPoster();setStatus("Design settings have been reset.");
-}
-async function downloadPoster(){
- setStatus("Preparing your PNG poster...");
- try{
-  await document.fonts.ready;
-  const old=selectedLayerId;selectedLayerId=null;drawPoster();
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
-  if(!blob)throw new Error("PNG creation failed");
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="design-dost-poster.png";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-  selectedLayerId=old;drawPoster();
-  setStatus("Your poster download has started.");
- }catch(e){drawPoster();setStatus("Download could not be completed. Check your internet connection or try another photo.")}
+ $("primaryColor").value=t.primary;
+ $("accentColor").value=t.accent;
+
+ uploadedPhoto=null;
+ logoImage=null;
+
+ addDefaultLayers();
+ drawPoster();
+ setStatus("Design has been reset.");
 }
 
-/* LEFT TOOL TABS */
+async function downloadPoster(){
+ setStatus("Preparing your PNG poster...");
+
+ try{
+  await document.fonts.ready;
+
+  const old=selectedLayerId;
+  selectedLayerId=null;
+  drawPoster();
+
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("PNG creation failed");
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="design-dost-poster.png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+
+  selectedLayerId=old;
+  drawPoster();
+  setStatus("Your poster download has started.");
+ }catch(e){
+  drawPoster();
+  setStatus("Download could not be completed. Try again or use another image.");
+ }
+}
+
+/* EDITOR TABS */
 document.querySelectorAll(".tool-tab").forEach(btn=>{
  btn.addEventListener("click",()=>{
   document.querySelectorAll(".tool-tab").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
+
   $("designTools").classList.toggle("hidden",btn.dataset.tool!=="design");
   $("textTools").classList.toggle("hidden",btn.dataset.tool!=="text");
   $("layersTools").classList.toggle("hidden",btn.dataset.tool!=="layers");
  });
 });
 
-/* GENERAL INPUTS */
-["brandName","mainTitle","description","offer","contact","posterSize","language","fontSelect","primaryColor","accentColor","photoScale","photoX","photoY"].forEach(id=>{
+/* GENERAL FIELDS */
+[
+ "brandName","mainTitle","description","offer","contact",
+ "posterSize","language","fontSelect","primaryColor","accentColor"
+].forEach(id=>{
  $(id).addEventListener("input",()=>{
-  if(id==="photoScale")$("scaleValue").textContent=$("photoScale").value+"%";
   const mapping={
-   brandName:"Business Name",mainTitle:"Main Heading",
-   description:"Description",offer:"Offer Text",contact:"Contact Details"
+   brandName:"Business Name",
+   mainTitle:"Main Heading",
+   description:"Description",
+   offer:"Offer Text",
+   contact:"Contact Details"
   };
+
   if(mapping[id]){
    const l=layers.find(a=>a.name===mapping[id]);
    if(l)l.text=$(id).value;
   }
+
   drawPoster();
  });
- $(id).addEventListener("change",drawPoster);
 });
-$("categorySelect").addEventListener("change",e=>chooseCategory(e.target.value));
-$("templateSelect").addEventListener("change",e=>selectTemplate(Number(e.target.value)));
+
+$("templateSelect").addEventListener("change",e=>{
+ const index=Number(e.target.value);
+ if(Number.isInteger(index)&&templates[index])openEditor(index);
+});
+
 $("photoUpload").addEventListener("change",e=>readMainPhoto(e.target.files[0]));
-$("logoUpload").addEventListener("change",e=>readFile(e.target.files[0],img=>{
- logoImage=img;drawPoster();setStatus("Your logo has been added.");
-}));
+
+$("logoUpload").addEventListener("change",e=>{
+ readFile(e.target.files[0],img=>{
+  logoImage=img;
+  drawPoster();
+  setStatus("Your logo has been added.");
+ });
+});
+
 $("resetBtn").addEventListener("click",resetDesign);
 $("downloadBtn").addEventListener("click",downloadPoster);
 
-/* LAYER PROPERTY CONTROLS */
+$("backToTemplates").addEventListener("click",()=>{
+ $("editorSection").classList.remove("show");
+ $("templates").scrollIntoView({behavior:"smooth"});
+});
+
+/* PROPERTY CONTROLS */
 $("layerText").addEventListener("input",e=>updateSelected("text",e.target.value));
 $("layerColor").addEventListener("input",e=>updateSelected("color",e.target.value));
-$("layerFontSize").addEventListener("input",e=>updateSelected("fontSize",Math.max(12,Math.min(180,Number(e.target.value)||12))));
-["Width:w","Height:h","X:x","Y:y"].forEach(pair=>{
- const [id,prop]=pair.split(":");
- $("layer"+id).addEventListener("input",e=>updateSelected(prop,Number(e.target.value)));
+$("layerFontSize").addEventListener("input",e=>{
+ updateSelected("fontSize",Math.max(12,Math.min(180,Number(e.target.value)||12)));
 });
+
+[
+ ["layerWidth","w"],
+ ["layerHeight","h"],
+ ["layerX","x"],
+ ["layerY","y"]
+].forEach(([id,prop])=>{
+ $(id).addEventListener("input",e=>{
+  updateSelected(prop,Number(e.target.value));
+ });
+});
+
 $("layerImageUpload").addEventListener("change",e=>{
  readFile(e.target.files[0],img=>{
   const l=layers.find(a=>a.id===selectedLayerId);
   if(l&&l.type==="image"){
-   l.image=img;l.src="upload";drawPoster();
-   setStatus("Selected image layer has been replaced.");
+   l.image=img;
+   drawPoster();
+   setStatus("Selected image has been replaced.");
   }
  });
 });
+
 $("addTextBtn").addEventListener("click",addText);
 $("addImageBtn").addEventListener("click",addImage);
 $("addTextBtn2").addEventListener("click",addText);
@@ -794,41 +1523,93 @@ $("moveUpBtn").addEventListener("click",()=>moveLayer(1));
 $("moveDownBtn").addEventListener("click",()=>moveLayer(-1));
 $("deleteLayerBtn").addEventListener("click",deleteLayer);
 
-/* CANVAS DRAGGING */
+/* DRAG ELEMENTS ON CANVAS */
 function pointerPosition(e){
  const rect=canvas.getBoundingClientRect();
- return{x:(e.clientX-rect.left)/rect.width*canvas.width,y:(e.clientY-rect.top)/rect.height*canvas.height};
+ return {
+  x:(e.clientX-rect.left)/rect.width*canvas.width,
+  y:(e.clientY-rect.top)/rect.height*canvas.height
+ };
 }
+
 function hitLayer(x,y){
  for(let i=layers.length-1;i>=0;i--){
-  const l=layers[i];if(!l.visible)continue;
-  const lx=canvas.width*l.x/100,ly=canvas.height*l.y/100;
-  const lw=canvas.width*l.w/100,lh=canvas.height*l.h/100;
+  const l=layers[i];
+  if(!l.visible)continue;
+
+  const lx=canvas.width*l.x/100;
+  const ly=canvas.height*l.y/100;
+  const lw=canvas.width*l.w/100;
+  const lh=canvas.height*l.h/100;
+
   if(x>=lx&&x<=lx+lw&&y>=ly&&y<=ly+lh)return l;
  }
  return null;
 }
+
 canvas.addEventListener("pointerdown",e=>{
- const p=pointerPosition(e),l=hitLayer(p.x,p.y);
- if(!l){selectLayer(null);return}
- selectLayer(l.id);dragging=true;
- dragStart={x:p.x,y:p.y,lx:l.x,ly:l.y};
+ const p=pointerPosition(e);
+ const l=hitLayer(p.x,p.y);
+
+ if(!l){
+  selectLayer(null);
+  return;
+ }
+
+ selectLayer(l.id);
+ dragging=true;
+
+ dragStart={
+  x:p.x,
+  y:p.y,
+  lx:l.x,
+  ly:l.y
+ };
+
  canvas.setPointerCapture(e.pointerId);
 });
+
 canvas.addEventListener("pointermove",e=>{
  if(!dragging||!dragStart)return;
- const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
+
+ const l=layers.find(a=>a.id===selectedLayerId);
+ if(!l)return;
+
  const p=pointerPosition(e);
- l.x=Math.max(0,Math.min(100-l.w,dragStart.lx+(p.x-dragStart.x)/canvas.width*100));
- l.y=Math.max(0,Math.min(100-l.h,dragStart.ly+(p.y-dragStart.y)/canvas.height*100));
- $("layerX").value=l.x;$("layerY").value=l.y;drawPoster();
+
+ l.x=Math.max(
+  0,
+  Math.min(100-l.w,dragStart.lx+(p.x-dragStart.x)/canvas.width*100)
+ );
+ l.y=Math.max(
+  0,
+  Math.min(100-l.h,dragStart.ly+(p.y-dragStart.y)/canvas.height*100)
+ );
+
+ $("layerX").value=l.x;
+ $("layerY").value=l.y;
+ drawPoster();
 });
-function stopDrag(){dragging=false;dragStart=null}
+
+function stopDrag(){
+ dragging=false;
+ dragStart=null;
+}
+
 canvas.addEventListener("pointerup",stopDrag);
 canvas.addEventListener("pointercancel",stopDrag);
 
+/* STARTUP */
 $("year").textContent=new Date().getFullYear();
-updateTabs();updateTemplateSelect();renderCards();selectTemplate(0);
+
+templates.forEach((t,i)=>{
+ const option=document.createElement("option");
+ option.value=i;
+ option.textContent=t.cat+" — "+t.name;
+ $("templateSelect").appendChild(option);
+});
+
+renderGallery();
 </script>
 </body>
 </html>
