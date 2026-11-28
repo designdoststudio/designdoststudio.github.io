@@ -1,1064 +1,1055 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#563bd1">
-<meta name="description" content="Create free Urdu and English professional posters online with Design Dost. Customize pharmacy, food, fashion, education and business posters. Download PNG designs.">
+<meta name="description" content="Create free professional Urdu and English posters online with Design Dost. Explore 25 unique templates for pharmacy, food, fashion, education and business. Customize and download PNG posters.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://designdoststudio.github.io/">
 <meta name="google-adsense-account" content="ca-pub-9432807820750105">
+
 <title>Design Dost - Free Online Poster Maker in Urdu & English</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans:wght@400;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--purple:#563bd1;--dark:#21164c;--light:#f5f3ff;--border:#e5e1f5}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f6fb;color:#211d32}
-header{background:linear-gradient(120deg,#39218f,#674ce2);color:white;padding:22px 14px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0;font-size:14px}
-nav{background:white;padding:12px;text-align:center;border-bottom:1px solid var(--border)}
-nav a{color:var(--purple);text-decoration:none;font-weight:bold;margin:5px 9px;font-size:14px}
-.container{max-width:1100px;margin:auto;padding:15px}
-.intro{text-align:center;padding:15px 5px}
-.intro h2{color:var(--dark)}
-.intro p{color:#625d70;line-height:1.8}
-.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:16px;margin:15px 0;box-shadow:0 3px 15px #21164c08}
-.panel h2,.panel h3{color:var(--dark);margin-top:0}
-label{display:block;font-weight:bold;font-size:14px;margin:12px 0 6px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #d9d4e8;border-radius:8px;font-size:15px;background:white;color:#29233d}
-input[type=color]{height:45px;padding:4px}
-input[type=range]{padding:0;accent-color:var(--purple)}
-textarea{min-height:75px;resize:vertical}
-button{border:0;border-radius:9px;padding:12px 16px;background:var(--purple);color:white;font-weight:bold;font-size:14px;cursor:pointer}
-button.secondary{background:#eeeafd;color:#39218f}
-button:disabled{opacity:.5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.full{grid-column:1/-1}
-.small{font-size:12px;color:#777;line-height:1.7}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.actions button{flex:1}
-#posterCanvas{width:100%;height:auto;display:block;border:1px solid #ddd;border-radius:8px;background:white}
-.preview-wrap{max-width:520px;margin:auto}
-.template-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.template-card{padding:7px;background:#fff;border:2px solid #e7e2f4;border-radius:10px;color:#30235e;text-align:left;min-width:0}
-.template-card.active{border-color:var(--purple);background:#f5f1ff;box-shadow:0 0 0 2px #563bd122}
-.template-card canvas{width:100%;height:auto;display:block;border-radius:6px;background:#eee}
-.template-card strong{display:block;font-size:12px;margin:7px 2px 2px}
-.template-card small{display:block;font-size:10px;color:#777;margin:2px}
-.template-card.active small{color:#563bd1}
-.template-section{margin-top:15px}
-.notice{background:#f1edff;border-left:4px solid var(--purple);padding:12px;border-radius:6px;font-size:13px;line-height:1.7}
-.font-note{background:#f7f4ff;border-radius:8px;padding:10px;font-size:12px;color:#625d70;line-height:1.7;margin-top:10px}
-.article{line-height:1.8;color:#4e495d}
-.article h2,.article h3{color:#30206e}
-.article a{color:var(--purple)}
-footer{text-align:center;padding:25px 12px;background:#21164c;color:white;margin-top:25px}
-footer a{color:white;margin:5px}
-.control-box{background:#faf9ff;border:1px solid #eee9fa;padding:12px;border-radius:10px;margin-top:12px}
-.status{font-size:12px;color:#625d70;margin-top:8px}
-@media(min-width:650px){
- .container{padding:22px}
- .template-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+:root{
+ --primary:#563bd1;
+ --primary-dark:#38219c;
+ --ink:#19172b;
+ --muted:#77748a;
+ --bg:#f5f4fa;
+ --border:#e8e5f0;
+ --white:#fff;
 }
-@media(min-width:950px){
- .template-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Inter,Arial,sans-serif;
+ color:var(--ink);
+ background:var(--bg);
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+header{
+ background:#fff;
+ border-bottom:1px solid var(--border);
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+.nav{
+ max-width:1200px;
+ margin:auto;
+ padding:14px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+}
+.brand{
+ font-size:23px;
+ font-weight:900;
+ color:var(--primary);
+ letter-spacing:-1px;
+}
+.brand span{color:#222}
+.navlinks{
+ display:flex;
+ gap:19px;
+ flex-wrap:wrap;
+ font-size:13px;
+ font-weight:700;
+ color:#55516a;
+}
+.hero{
+ padding:48px 18px 38px;
+ text-align:center;
+ background:linear-gradient(135deg,#21144f,#563bd1 60%,#9275ed);
+ color:#fff;
+}
+.hero h1{
+ font-size:clamp(28px,5vw,48px);
+ margin:0 0 12px;
+ font-weight:900;
+ letter-spacing:-1.5px;
+}
+.hero p{
+ max-width:680px;
+ margin:0 auto;
+ line-height:1.7;
+ color:#eeeaff;
+ font-size:15px;
+}
+.hero-tag{
+ display:inline-block;
+ padding:7px 13px;
+ border:1px solid #ffffff55;
+ border-radius:30px;
+ font-size:11px;
+ font-weight:800;
+ margin-bottom:14px;
+ letter-spacing:1px;
+}
+.container{
+ max-width:1200px;
+ margin:28px auto;
+ padding:0 16px;
+}
+.section-title{
+ font-size:22px;
+ font-weight:900;
+ margin:0 0 7px;
+}
+.section-sub{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+ margin:0 0 20px;
+}
+.workspace{
+ display:grid;
+ grid-template-columns:minmax(0,420px) minmax(0,1fr);
+ gap:20px;
+ align-items:start;
+}
+.panel,.preview-panel{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:18px;
+ box-shadow:0 8px 28px #24164c08;
+}
+.panel h2,.preview-panel h2{
+ font-size:17px;
+ margin:0 0 16px;
+}
+.field{margin-bottom:14px}
+.field label{
+ display:block;
+ font-size:12px;
+ font-weight:800;
+ margin-bottom:7px;
+ color:#514d65;
+}
+.field input,.field select,.field textarea{
+ width:100%;
+ border:1px solid #ddd9e9;
+ border-radius:9px;
+ padding:11px 12px;
+ outline:none;
+ background:#fff;
+ color:#242036;
+ font-size:13px;
+}
+.field textarea{min-height:75px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{
+ border-color:var(--primary);
+ box-shadow:0 0 0 3px #563bd11a;
+}
+.two{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.color-row{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.color-row input[type=color]{
+ width:48px;
+ height:38px;
+ padding:3px;
+}
+.range-row{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.range-row input{flex:1}
+.range-value{
+ min-width:38px;
+ font-size:12px;
+ font-weight:800;
+ color:var(--primary);
+}
+.file-note{
+ color:#88849a;
+ font-size:11px;
+ line-height:1.5;
+ margin-top:5px;
+}
+.btn{
+ border:0;
+ border-radius:10px;
+ padding:12px 15px;
+ font-weight:800;
+ font-size:13px;
+}
+.btn-primary{
+ background:var(--primary);
+ color:#fff;
+}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-light{
+ background:#f0edfb;
+ color:var(--primary);
+}
+.btn-dark{
+ background:#211a38;
+ color:#fff;
+}
+.btn-full{width:100%}
+.button-row{
+ display:flex;
+ gap:9px;
+ flex-wrap:wrap;
+}
+.category-tabs{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:18px 0;
+}
+.tab{
+ border:1px solid #e1ddec;
+ background:#fff;
+ padding:9px 13px;
+ border-radius:30px;
+ font-size:11px;
+ font-weight:800;
+ color:#625d75;
+}
+.tab.active{
+ color:#fff;
+ background:var(--primary);
+ border-color:var(--primary);
+}
+.template-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+}
+.template-card{
+ border:2px solid transparent;
+ background:#fff;
+ border-radius:12px;
+ overflow:hidden;
+ cursor:pointer;
+ box-shadow:0 3px 12px #24164c0a;
+ transition:.18s;
+}
+.template-card:hover{transform:translateY(-3px)}
+.template-card.active{
+ border-color:var(--primary);
+ box-shadow:0 0 0 2px #563bd122;
+}
+.template-card img{
+ width:100%;
+ aspect-ratio:4/5;
+ object-fit:cover;
+ display:block;
+ background:#e9e5f5;
+}
+.template-card div{
+ padding:9px;
+ font-size:11px;
+ font-weight:800;
+}
+.template-card small{
+ display:block;
+ color:#88849a;
+ font-weight:500;
+ margin-top:4px;
+}
+.preview-panel{
+ position:sticky;
+ top:85px;
+}
+.preview-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:13px;
+}
+.preview-top h2{margin:0}
+.preview-wrap{
+ background:#e9e7f0;
+ border-radius:13px;
+ padding:15px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ min-height:380px;
+ overflow:hidden;
+}
+#posterCanvas{
+ width:100%;
+ max-width:470px;
+ height:auto;
+ display:block;
+ background:#fff;
+ box-shadow:0 8px 25px #211a3830;
+}
+.preview-note{
+ font-size:11px;
+ color:#858197;
+ line-height:1.5;
+ margin:12px 0 0;
+}
+.info-section{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:22px;
+ margin-top:22px;
+}
+.info-section h2{font-size:20px;margin:0 0 12px}
+.info-section h3{font-size:15px;margin:20px 0 7px}
+.info-section p,.info-section li{
+ color:#68647a;
+ font-size:13px;
+ line-height:1.8;
+}
+.guide-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin-top:15px;
+}
+.guide{
+ padding:15px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:#faf9fd;
+}
+.guide strong{font-size:13px}
+.guide p{margin:6px 0}
+.guide a{color:var(--primary);font-size:12px;font-weight:800}
+footer{
+ margin-top:35px;
+ background:#211a38;
+ color:#fff;
+ padding:27px 16px;
+ text-align:center;
+}
+footer p{font-size:12px;color:#c9c3dd;line-height:1.8}
+.footer-links{
+ display:flex;
+ justify-content:center;
+ gap:16px;
+ flex-wrap:wrap;
+ font-size:12px;
+ font-weight:700;
+ margin-top:12px;
+}
+.status{
+ font-size:11px;
+ color:#6b6680;
+ margin-top:8px;
+ min-height:16px;
+}
+@media(max-width:850px){
+ .workspace{grid-template-columns:1fr}
+ .preview-panel{position:static}
+ .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:520px){
+ .nav{align-items:flex-start;flex-direction:column}
+ .navlinks{gap:12px}
+ .hero{padding:35px 15px}
+ .container{margin:20px auto;padding:0 11px}
+ .panel,.preview-panel{padding:13px}
+ .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .preview-wrap{padding:8px;min-height:260px}
+ .guide-grid{grid-template-columns:1fr}
+ .two{gap:8px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<h1>🎨 Design Dost</h1>
-<p>Your Free Online Design Studio</p>
+ <nav class="nav">
+  <a class="brand" href="/">Design <span>Dost</span></a>
+  <div class="navlinks">
+   <a href="#maker">Poster Maker</a>
+   <a href="#templates">Templates</a>
+   <a href="#guides">Design Guides</a>
+   <a href="about.html">About</a>
+   <a href="contact.html">Contact</a>
+  </div>
+ </nav>
 </header>
 
-<nav>
-<a href="#maker">Poster Maker</a>
-<a href="#templates">Templates</a>
-<a href="#how">How to Use</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-</nav>
+<section class="hero">
+ <div class="hero-tag">YOUR FREE ONLINE DESIGN STUDIO</div>
+ <h1>Create Professional Posters Online</h1>
+ <p>Design beautiful Urdu and English posters for your pharmacy, restaurant, fashion brand, academy or business. Customize your design and download it as a PNG image.</p>
+</section>
 
 <main class="container">
 
-<section class="intro">
-<h2>Free Online Poster Maker – Design Dost</h2>
-<p>Create professional Urdu and English posters for your pharmacy, restaurant, fashion store, academy and business. Select a ready-made design, customize your content and download your poster as a PNG image — free.</p>
+<section id="maker">
+ <h2 class="section-title">Poster Design Studio</h2>
+ <p class="section-sub">Choose a category and template, customize your content, and create your poster.</p>
+
+ <div class="workspace">
+
+  <div class="panel">
+   <h2>Customize Your Poster</h2>
+
+   <div class="field">
+    <label for="categorySelect">Poster Category</label>
+    <select id="categorySelect">
+     <option value="Pharmacy & Medical">Pharmacy & Medical</option>
+     <option value="Food & Restaurant">Food & Restaurant</option>
+     <option value="Clothing & Fashion">Clothing & Fashion</option>
+     <option value="Education & Academy">Education & Academy</option>
+     <option value="Business & Sale">Business & Sale</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="templateSelect">Choose Template</label>
+    <select id="templateSelect"></select>
+   </div>
+
+   <div class="field">
+    <label for="posterSize">Poster Size</label>
+    <select id="posterSize">
+     <option value="portrait">Instagram Portrait - 1080 × 1350</option>
+     <option value="square">Square Post - 1080 × 1080</option>
+     <option value="story">Story / Status - 1080 × 1920</option>
+     <option value="landscape">Landscape - 1200 × 628</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="language">Text Language</label>
+    <select id="language">
+     <option value="en">English</option>
+     <option value="ur">Urdu</option>
+    </select>
+   </div>
+
+   <div class="field">
+    <label for="brandName">Brand / Business Name</label>
+    <input id="brandName" value="YOUR BRAND NAME" maxlength="45">
+   </div>
+
+   <div class="field">
+    <label for="mainTitle">Main Heading</label>
+    <input id="mainTitle" value="SPECIAL OFFER" maxlength="55">
+   </div>
+
+   <div class="field">
+    <label for="description">Description</label>
+    <textarea id="description" maxlength="150">Quality products and excellent service. Visit us today!</textarea>
+   </div>
+
+   <div class="two">
+    <div class="field">
+     <label for="offer">Offer / Price</label>
+     <input id="offer" value="20% OFF" maxlength="25">
+    </div>
+    <div class="field">
+     <label for="contact">Contact</label>
+     <input id="contact" value="0300 0000000" maxlength="25">
+    </div>
+   </div>
+
+   <div class="field">
+    <label for="photoUpload">Upload Your Own Photo</label>
+    <input type="file" id="photoUpload" accept="image/*">
+    <div class="file-note">Your selected photo stays in your browser. It is not uploaded to our website.</div>
+   </div>
+
+   <div class="field">
+    <label for="photoScale">Photo Zoom</label>
+    <div class="range-row">
+     <input type="range" id="photoScale" min="100" max="220" value="100">
+     <span class="range-value" id="scaleValue">100%</span>
+    </div>
+   </div>
+
+   <div class="two">
+    <div class="field">
+     <label for="photoX">Photo Horizontal</label>
+     <input type="range" id="photoX" min="0" max="100" value="50">
+    </div>
+    <div class="field">
+     <label for="photoY">Photo Vertical</label>
+     <input type="range" id="photoY" min="0" max="100" value="50">
+    </div>
+   </div>
+
+   <div class="field">
+    <label for="logoUpload">Upload Your Logo (Optional)</label>
+    <input type="file" id="logoUpload" accept="image/*">
+   </div>
+
+   <div class="two">
+    <div class="field">
+     <label for="primaryColor">Main Color</label>
+     <div class="color-row">
+      <input type="color" id="primaryColor" value="#563bd1">
+     </div>
+    </div>
+    <div class="field">
+     <label for="accentColor">Accent Color</label>
+     <div class="color-row">
+      <input type="color" id="accentColor" value="#f5b82e">
+     </div>
+    </div>
+   </div>
+
+   <div class="field">
+    <label for="fontSelect">Font Style</label>
+    <select id="fontSelect">
+     <option value="Inter">Modern</option>
+     <option value="Arial">Classic</option>
+     <option value="Georgia">Elegant</option>
+     <option value="Noto Nastaliq Urdu">Urdu Nastaliq</option>
+     <option value="Noto Sans Arabic">Arabic / Urdu Sans</option>
+    </select>
+   </div>
+
+   <div class="button-row">
+    <button class="btn btn-light" id="resetBtn" type="button">Reset Design</button>
+    <button class="btn btn-primary" id="downloadBtn" type="button">Download PNG</button>
+   </div>
+   <div class="status" id="statusMessage" aria-live="polite"></div>
+  </div>
+
+  <div class="preview-panel">
+   <div class="preview-top">
+    <h2>Live Poster Preview</h2>
+    <span style="font-size:11px;color:#777">Live Editor</span>
+   </div>
+   <div class="preview-wrap">
+    <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+   </div>
+   <p class="preview-note">Your poster preview updates as you edit. Download the finished design as a high-resolution PNG image.</p>
+  </div>
+
+ </div>
 </section>
 
-<section class="panel" id="maker">
-<h2>🎨 Create Your Professional Poster</h2>
-<p class="small">Choose from 25 photo-based poster layouts. Each category has its own built-in photograph.</p>
-
-<div class="grid">
-<div>
-<label for="category">Poster Category</label>
-<select id="category">
-<option value="all">All Categories</option>
-<option value="pharmacy">Pharmacy & Medical</option>
-<option value="food">Food & Restaurant</option>
-<option value="fashion">Clothing & Fashion</option>
-<option value="education">Education & Academy</option>
-<option value="business">Business & Sale</option>
-</select>
-</div>
-<div>
-<label for="size">Poster Size</label>
-<select id="size">
-<option value="portrait">Portrait – 1080 × 1350</option>
-<option value="square">Square – 1080 × 1080</option>
-<option value="story">Story / Status – 1080 × 1920</option>
-<option value="landscape">Landscape – 1200 × 628</option>
-</select>
-</div>
-<div>
-<label for="language">Poster Language</label>
-<select id="language">
-<option value="en">English</option>
-<option value="ur">اردو (Urdu)</option>
-</select>
-</div>
-<div>
-<label for="template">Selected Template</label>
-<select id="template"></select>
-</div>
-</div>
-
-<div class="template-section" id="templates">
-<label>Choose Your Professional Design</label>
-<div class="template-grid" id="templateGrid"></div>
-</div>
-
-<div class="control-box">
-<h3>✏️ Poster Text</h3>
-<div class="grid">
-<div class="full">
-<label for="heading">Main Heading</label>
-<input id="heading" maxlength="100" placeholder="Your main heading">
-</div>
-<div class="full">
-<label for="subheading">Description</label>
-<textarea id="subheading" maxlength="220" placeholder="Write your poster description"></textarea>
-</div>
-<div>
-<label for="brand">Business / Brand Name</label>
-<input id="brand" maxlength="60" placeholder="Your business name">
-</div>
-<div>
-<label for="offer">Offer / Discount / Price</label>
-<input id="offer" maxlength="45" placeholder="e.g. 20% OFF">
-</div>
-<div class="full">
-<label for="phone">Contact / Phone Number</label>
-<input id="phone" maxlength="35" placeholder="Contact number">
-</div>
-</div>
-</div>
-
-<div class="control-box">
-<h3>🔤 Font Customization</h3>
-<div class="grid">
-<div>
-<label for="headingFont">Heading Font</label>
-<select id="headingFont">
-<option value="Arial">Arial - Clean</option>
-<option value="Georgia">Georgia - Elegant</option>
-<option value="Trebuchet MS">Trebuchet - Modern</option>
-<option value="Impact">Impact - Bold</option>
-<option value="Noto Sans">Noto Sans</option>
-<option value="Noto Serif">Noto Serif</option>
-<option value="Noto Nastaliq Urdu">Noto Nastaliq Urdu</option>
-</select>
-</div>
-<div>
-<label for="subheadingFont">Description Font</label>
-<select id="subheadingFont">
-<option value="Arial">Arial - Clean</option>
-<option value="Georgia">Georgia - Elegant</option>
-<option value="Trebuchet MS">Trebuchet - Modern</option>
-<option value="Noto Sans">Noto Sans</option>
-<option value="Noto Serif">Noto Serif</option>
-<option value="Noto Nastaliq Urdu" selected>Noto Nastaliq Urdu</option>
-</select>
-</div>
-</div>
-<div class="font-note">Urdu ke liye Noto Nastaliq Urdu aur English ke liye Arial ya Noto Sans try karein.</div>
-</div>
-
-<div class="control-box">
-<h3>🖼️ Pictures & Logo</h3>
-<p class="small">Har template mein category ki real photograph pehle se lagi hogi. Apni photo upload karne par woh built-in photograph ko replace kar degi.</p>
-<div class="grid">
-<div>
-<label for="photo">Upload Your Product Photo</label>
-<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
-</div>
-<div>
-<label for="logo">Upload Your Logo</label>
-<input id="logo" type="file" accept="image/jpeg,image/png,image/webp">
-</div>
-</div>
-
-<div id="photoControls">
-<label for="photoScale">Photo Size</label>
-<input id="photoScale" type="range" min="50" max="160" value="100">
-<label for="photoX">Photo Left / Right</label>
-<input id="photoX" type="range" min="-100" max="100" value="0">
-<label for="photoY">Photo Up / Down</label>
-<input id="photoY" type="range" min="-100" max="100" value="0">
-<button type="button" class="secondary" id="resetPhotoBtn" style="margin-top:10px">Reset Photo Position</button>
-</div>
-<p class="status" id="photoStatus">Built-in category photograph selected.</p>
-</div>
-
-<div class="control-box">
-<h3>🎨 Colours</h3>
-<div class="grid">
-<div>
-<label for="bgColor">Background Colour</label>
-<input id="bgColor" type="color" value="#e8fff5">
-</div>
-<div>
-<label for="textColor">Text Colour</label>
-<input id="textColor" type="color" value="#075c45">
-</div>
-</div>
-</div>
-
-<div class="notice">Your uploaded photos and logos are processed in your browser. They are not uploaded to the Design Dost server. Built-in photographs are loaded from Unsplash when you use the editor. Use your own images or images you have permission to use.</div>
-
-<div class="actions">
-<button type="button" id="previewBtn">Update Preview</button>
-<button type="button" class="secondary" id="resetBtn">Reset Design</button>
-</div>
+<section id="templates" style="margin-top:35px">
+ <h2 class="section-title">Explore 25 Professional Templates</h2>
+ <p class="section-sub">Choose from five creative designs in each category. Every template has its own photograph and visual style.</p>
+ <div class="category-tabs" id="categoryTabs"></div>
+ <div class="template-grid" id="templateGrid"></div>
 </section>
 
-<section class="panel">
-<h2>Poster Preview</h2>
-<div class="preview-wrap">
-<canvas id="posterCanvas" width="1080" height="1350"></canvas>
-</div>
-<div class="actions">
-<button type="button" id="downloadBtn">⬇ Download PNG Poster</button>
-</div>
-<p class="small">Download your poster in high resolution. Check the saved PNG image before sharing or printing.</p>
+<section class="info-section">
+ <h2>How to Create a Poster with Design Dost</h2>
+ <p>Design Dost is a free online poster maker that helps individuals, shop owners, students and small businesses create promotional graphics without complicated design software.</p>
+ <ol>
+  <li>Select a poster category such as pharmacy, food, fashion, education or business.</li>
+  <li>Choose one of the available professional templates.</li>
+  <li>Enter your business name, heading, description, offer and contact information.</li>
+  <li>Upload your own product photograph or use the template's built-in photograph.</li>
+  <li>Adjust the photo zoom and position, upload your logo and select your preferred colors.</li>
+  <li>Download your completed poster as a PNG image.</li>
+ </ol>
+
+ <h3>Poster Sizes Available</h3>
+ <p>Design Dost supports portrait, square, story and landscape poster formats for common social media and promotional uses.</p>
+
+ <h3>Privacy-Friendly Editing</h3>
+ <p>Photo and logo selections are processed in your browser for poster creation. Your selected personal images are not uploaded to our website through this editor. Built-in template photographs require an internet connection.</p>
 </section>
 
-<section class="panel" id="how">
-<h2>How to Use Design Dost</h2>
-<ol class="article">
-<li>Select a poster category.</li>
-<li>Choose one of the 25 professional photo-based templates.</li>
-<li>Enter your heading, description, brand name and offer.</li>
-<li>Choose your preferred fonts and colours.</li>
-<li>Keep the built-in photograph or upload your own product photo to replace it.</li>
-<li>Adjust your photo size and position if needed.</li>
-<li>Optionally upload your business logo.</li>
-<li>Preview your poster and download it as a PNG image.</li>
-</ol>
+<section class="info-section" id="guides">
+ <h2>Poster Design Guides</h2>
+ <p>Learn how to create better promotional designs with our practical guides.</p>
+ <div class="guide-grid">
+  <div class="guide">
+   <strong>Business Poster Design Guide</strong>
+   <p>Learn the basics of creating clear and attractive business promotional posters.</p>
+   <a href="business-poster-guide.html">Read Business Poster Guide →</a>
+  </div>
+  <div class="guide">
+   <strong>Urdu Poster Design Guide</strong>
+   <p>Explore useful tips for readable and attractive Urdu poster layouts.</p>
+   <a href="urdu-poster-design-guide.html">Read Urdu Poster Guide →</a>
+  </div>
+ </div>
 </section>
 
-<section class="panel article">
-<h2>Free Online Poster Maker – Design Dost</h2>
-<p>Design Dost is a free online poster maker for businesses, pharmacies, restaurants, clothing stores, educational institutions and creators. It provides ready-made poster layouts that can be customized in your browser without creating an account.</p>
-
-<h3>Professional Category-Based Templates</h3>
-<p>Choose from pharmacy and medical, food and restaurant, clothing and fashion, education and academy, and business and sale designs. Each category includes five different layouts with a relevant built-in photograph.</p>
-
-<h3>Urdu and English Poster Design</h3>
-<p>Create posters in English or Urdu. Enter your own text and choose a suitable font for your design.</p>
-
-<h3>Multiple Poster Sizes</h3>
-<ul>
-<li>Portrait: 1080 × 1350 pixels</li>
-<li>Square: 1080 × 1080 pixels</li>
-<li>Story / Status: 1080 × 1920 pixels</li>
-<li>Landscape: 1200 × 628 pixels</li>
-</ul>
-
-<h3>Photo and Logo Customization</h3>
-<p>Every category includes a built-in photograph. Upload your own product photo to replace it, adjust the photo size and position, and add your business logo.</p>
-
-<h3>Frequently Asked Questions</h3>
-<h4>Is Design Dost free?</h4>
-<p>Yes. You can use the poster maker without creating an account or paying a design fee.</p>
-<h4>Can I create Urdu posters?</h4>
-<p>Yes. Select Urdu and enter your Urdu text using your mobile keyboard.</p>
-<h4>Can I change the product picture?</h4>
-<p>Yes. Upload your own photo to replace the built-in category photograph.</p>
-<h4>Can I change the poster size?</h4>
-<p>Yes. Choose portrait, square, story or landscape dimensions.</p>
-<h4>Are uploaded photos sent to the website?</h4>
-<p>No. Your selected photos and logos are processed in your browser and are not uploaded to the Design Dost server.</p>
-<h4>How can I save my poster?</h4>
-<p>Use the Download PNG Poster button to save your design.</p>
-
-<h3>Free Design Guides</h3>
-<ul>
-<li><a href="business-poster-guide.html">Business Poster Design Guide</a></li>
-<li><a href="urdu-poster-design-guide.html">Urdu Poster Design Guide</a></li>
-</ul>
-</section>
 </main>
 
 <footer>
-<p><strong>Design Dost</strong> – Your Free Online Design Studio</p>
-<p>
-<a href="about.html">About</a> |
-<a href="contact.html">Contact</a> |
-<a href="privacy.html">Privacy Policy</a> |
-<a href="terms.html">Terms & Conditions</a>
-</p>
-<p class="small" style="color:#ddd">© 2026 Design Dost. All rights reserved.</p>
+ <div class="brand" style="color:#b9a8ff">Design <span style="color:white">Dost</span></div>
+ <p>Your free online design studio for Urdu and English promotional posters.</p>
+ <div class="footer-links">
+  <a href="about.html">About Us</a>
+  <a href="contact.html">Contact</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms & Conditions</a>
+ </div>
+ <p>© <span id="year"></span> Design Dost. All rights reserved.</p>
 </footer>
 
 <script>
-const $=id=>document.getElementById(id);
-const canvas=$("posterCanvas");
-const ctx=canvas.getContext("2d");
+"use strict";
 
-const categories={
-pharmacy:{
- label:"Pharmacy & Medical",
- names:["Medical Care","Medicine Showcase","Health Plus","Pharmacy Offer","Healthcare Premium"],
- colors:[["#e8fff5","#075c45","#13a477"],["#eaf5ff","#124a7a","#268de0"],["#ffffff","#164e63","#18a5a5"],["#063d35","#ffffff","#20b486"],["#f4f8f2","#254d38","#9bbd70"]],
- image:"https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1000&fit=crop&auto=format&q=85"
-},
-food:{
- label:"Food & Restaurant",
- names:["Food Special","Burger Promo","Restaurant Menu","Fresh & Tasty","Chef's Choice"],
- colors:[["#421b14","#fff4e7","#f2a32e"],["#fff0dc","#4a2116","#e35b28"],["#24140f","#fff2d9","#d5a044"],["#fff7e9","#572a1d","#e87c36"],["#372018","#fffaf0","#d6a44a"]],
- image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1000&fit=crop&auto=format&q=85"
-},
-fashion:{
- label:"Clothing & Fashion",
- names:["Fashion Style","New Collection","Luxury Boutique","Season Sale","Modern Fashion"],
- colors:[["#f6e8ee","#55283d","#c05a83"],["#f7f1e9","#372d2a","#b88c68"],["#151515","#f6e8c5","#c6a45a"],["#eadce8","#47284b","#a66a9c"],["#f1e9df","#42362e","#b37a50"]],
- image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&fit=crop&auto=format&q=85"
-},
-education:{
- label:"Education & Academy",
- names:["Academy Admission","Learning Hub","Bright Future","Knowledge First","Success Academy"],
- colors:[["#e8f1ff","#16366b","#f2a629"],["#f0f6ff","#183e5d","#49a5bc"],["#152d54","#ffffff","#f5bd32"],["#edf5ec","#244d35","#75a86b"],["#fff5e5","#45336d","#e5a33b"]],
- image:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1000&fit=crop&auto=format&q=85"
-},
-business:{
- label:"Business & Sale",
- names:["Special Sale","Bold Business","Minimal Offer","Premium Deal","Discount Blast"],
- colors:[["#563bd1","#ffffff","#ffcf35"],["#161616","#ffffff","#f5bd32"],["#f4f0e8","#252525","#d45a38"],["#142e42","#ffffff","#36d6c0"],["#b92335","#ffffff","#ffdf4c"]],
- image:"https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1000&fit=crop&auto=format&q=85"
-}
+const templates = [
+/* PHARMACY */
+{cat:"Pharmacy & Medical",name:"Medical Care",layout:"split",photo:"photo-1579684385127-1ef15d508118",primary:"#087c59",accent:"#d8f4e7",title:"YOUR HEALTH MATTERS",offer:"HEALTHCARE YOU TRUST"},
+{cat:"Pharmacy & Medical",name:"Medicine Showcase",layout:"hero",photo:"photo-1587854692152-cbe660dbde88",primary:"#124e86",accent:"#bce5ff",title:"CARE IN EVERY DOSE",offer:"QUALITY MEDICINES"},
+{cat:"Pharmacy & Medical",name:"Health Plus",layout:"editorial",photo:"photo-1584982751601-97dcc096659c",primary:"#176b70",accent:"#d8f3ee",title:"LIVE HEALTHY",offer:"YOUR WELLNESS PARTNER"},
+{cat:"Pharmacy & Medical",name:"Pharmacy Offer",layout:"bold",photo:"photo-1471864190281-a93a3070b6de",primary:"#b62e43",accent:"#ffcf55",title:"SPECIAL HEALTH OFFER",offer:"SAVE MORE TODAY"},
+{cat:"Pharmacy & Medical",name:"Healthcare Premium",layout:"minimal",photo:"photo-1603398938378-e54eab446dde",primary:"#283c68",accent:"#d7c9a7",title:"PREMIUM HEALTHCARE",offer:"CARE THAT COUNTS"},
+
+/* FOOD */
+{cat:"Food & Restaurant",name:"Food Special",layout:"hero",photo:"photo-1504674900247-0877df9cc836",primary:"#a62d1b",accent:"#ffc54d",title:"TASTE THE DIFFERENCE",offer:"MADE FRESH FOR YOU"},
+{cat:"Food & Restaurant",name:"Burger Promo",layout:"split",photo:"photo-1568901346375-23c9450c58cd",primary:"#b64320",accent:"#ffcf4b",title:"THE ULTIMATE BURGER",offer:"BIG TASTE. BIG DEAL."},
+{cat:"Food & Restaurant",name:"Restaurant Menu",layout:"editorial",photo:"photo-1546069901-ba9599a7e63c",primary:"#355b3b",accent:"#d8c38a",title:"FRESH & DELICIOUS",offer:"A MENU FULL OF FLAVOUR"},
+{cat:"Food & Restaurant",name:"Fresh & Tasty",layout:"minimal",photo:"photo-1555939594-58d7cb561ad1",primary:"#28714a",accent:"#f4c65e",title:"FRESH FROM OUR KITCHEN",offer:"GOOD FOOD. GOOD MOOD."},
+{cat:"Food & Restaurant",name:"Chef's Choice",layout:"bold",photo:"photo-1513104890138-7c749659a591",primary:"#7e2639",accent:"#ffcf62",title:"MADE TO MAKE YOU SMILE",offer:"TRY OUR SPECIALS"},
+
+/* FASHION */
+{cat:"Clothing & Fashion",name:"Fashion Style",layout:"editorial",photo:"photo-1483985988355-763728e1935b",primary:"#33243d",accent:"#e8c9ad",title:"DEFINE YOUR STYLE",offer:"FASHION THAT SPEAKS"},
+{cat:"Clothing & Fashion",name:"New Collection",layout:"hero",photo:"photo-1490481651871-ab68de25d43d",primary:"#704b69",accent:"#f2d5dd",title:"NEW SEASON. NEW YOU.",offer:"EXPLORE THE COLLECTION"},
+{cat:"Clothing & Fashion",name:"Luxury Boutique",layout:"minimal",photo:"photo-1485230895905-ec40ba36b9bc",primary:"#292929",accent:"#d4b77b",title:"TIMELESS ELEGANCE",offer:"THE LUXURY EDIT"},
+{cat:"Clothing & Fashion",name:"Season Sale",layout:"bold",photo:"photo-1539109136881-3be0616acf4b",primary:"#a52c49",accent:"#f6cb4c",title:"SEASON SALE",offer:"FRESH LOOKS. GREAT DEALS."},
+{cat:"Clothing & Fashion",name:"Modern Fashion",layout:"split",photo:"photo-1529139574466-a303027c1d8b",primary:"#354e66",accent:"#d8e3eb",title:"BE BOLD. BE YOU.",offer:"YOUR STYLE DESTINATION"},
+
+/* EDUCATION */
+{cat:"Education & Academy",name:"Academy Admission",layout:"split",photo:"photo-1503676260728-1c00da094a0b",primary:"#174d83",accent:"#ffd45a",title:"ADMISSIONS OPEN",offer:"BUILD A BRIGHT FUTURE"},
+{cat:"Education & Academy",name:"Learning Hub",layout:"editorial",photo:"photo-1456513080510-7bf3a84b82f8",primary:"#344f82",accent:"#d7e4ff",title:"LEARN. GROW. ACHIEVE.",offer:"YOUR JOURNEY STARTS HERE"},
+{cat:"Education & Academy",name:"Bright Future",layout:"hero",photo:"photo-1523050854058-8df90110c9f1",primary:"#245c91",accent:"#ffcf55",title:"YOUR FUTURE STARTS NOW",offer:"MAKE EVERY DAY COUNT"},
+{cat:"Education & Academy",name:"Knowledge First",layout:"minimal",photo:"photo-1497633762265-9d179a990aa6",primary:"#365b50",accent:"#e8d9ad",title:"KNOWLEDGE IS POWER",offer:"INSPIRE YOUR MIND"},
+{cat:"Education & Academy",name:"Success Academy",layout:"bold",photo:"photo-1509062522246-3755977927d7",primary:"#563bd1",accent:"#ffc94e",title:"UNLOCK YOUR POTENTIAL",offer:"ENROL TODAY"},
+
+/* BUSINESS */
+{cat:"Business & Sale",name:"Special Sale",layout:"bold",photo:"photo-1472851294608-062f824d29cc",primary:"#c52c39",accent:"#ffda50",title:"MEGA SALE",offer:"LIMITED TIME OFFER"},
+{cat:"Business & Sale",name:"Bold Business",layout:"split",photo:"photo-1441986300917-64674bd600d8",primary:"#253d68",accent:"#e5c46c",title:"GROW YOUR BUSINESS",offer:"QUALITY YOU CAN TRUST"},
+{cat:"Business & Sale",name:"Minimal Offer",layout:"minimal",photo:"photo-1523275335684-37898b6baf30",primary:"#333333",accent:"#d7bd8a",title:"A BETTER CHOICE",offer:"SPECIAL PRICES INSIDE"},
+{cat:"Business & Sale",name:"Premium Deal",layout:"editorial",photo:"photo-1556742049-0cfed4f6a45d",primary:"#4b3a75",accent:"#e6d3a3",title:"PREMIUM DEALS",offer:"EXCEPTIONAL VALUE"},
+{cat:"Business & Sale",name:"Discount Blast",layout:"hero",photo:"photo-1556740758-90de374c12ad",primary:"#a52d36",accent:"#ffcf4b",title:"DON'T MISS OUT",offer:"BIG SAVINGS FOR YOU"}
+];
+
+const $ = id => document.getElementById(id);
+const canvas = $("posterCanvas");
+const ctx = canvas.getContext("2d");
+
+let selectedCategory = "Pharmacy & Medical";
+let selectedIndex = 0;
+let activePhoto = null;
+let uploadedPhoto = null;
+let logoImage = null;
+let builtImage = null;
+let photoReady = false;
+
+const sizes = {
+ portrait:[1080,1350],
+ square:[1080,1080],
+ story:[1080,1920],
+ landscape:[1200,628]
 };
 
-const layouts=["split","showcase","editorial","bold","minimal"];
-const layoutNames=["Split Layout","Product Showcase","Editorial Layout","Bold Graphic","Minimal Layout"];
-const templates=[];
+function imageUrl(id,width=900){
+ return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+width+"&q=82";
+}
 
-Object.keys(categories).forEach(cat=>{
- categories[cat].names.forEach((name,i)=>{
-  const c=categories[cat].colors[i];
-  templates.push({
-   id:cat+i,cat,name,layout:layouts[i],
-   layoutName:layoutNames[i],bg:c[0],fg:c[1],accent:c[2]
-  });
- });
-});
-
-let photoImage=null;
-let logoImage=null;
-const categoryImages={};
-
-function loadBuiltInPhotos(){
- Object.keys(categories).forEach(cat=>{
-  const img=new Image();
+function loadImage(url){
+ return new Promise((resolve,reject)=>{
+  const img = new Image();
   img.crossOrigin="anonymous";
-  img.onload=()=>{
-   categoryImages[cat]=img;
-   renderTemplateCards();
-   drawPoster();
-  };
-  img.onerror=()=>{
-   categoryImages[cat]=null;
-   drawPoster();
-  };
-  img.src=categories[cat].image;
+  img.onload=()=>resolve(img);
+  img.onerror=()=>reject(new Error("Image could not be loaded"));
+  img.src=url;
  });
 }
 
-function currentTemplate(){
- return templates.find(t=>t.id===$("template").value)||templates[0];
-}
-function family(id){return $(id).value||"Arial"}
+function currentTemplate(){return templates[selectedIndex]}
 
-function rounded(x,y,w,h,r,color){
+function setStatus(message){$("statusMessage").textContent=message}
+
+function updateTabs(){
+ const cats=[...new Set(templates.map(t=>t.cat))];
+ $("categoryTabs").innerHTML="";
+ cats.forEach(cat=>{
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="tab"+(cat===selectedCategory?" active":"");
+  b.textContent=cat;
+  b.onclick=()=>chooseCategory(cat);
+  $("categoryTabs").appendChild(b);
+ });
+}
+
+function updateTemplateSelect(){
+ const select=$("templateSelect");
+ select.innerHTML="";
+ templates.forEach((t,i)=>{
+  if(t.cat!==selectedCategory)return;
+  const option=document.createElement("option");
+  option.value=i;
+  option.textContent=t.name;
+  select.appendChild(option);
+ });
+ select.value=selectedIndex;
+}
+
+function renderCards(){
+ const grid=$("templateGrid");
+ grid.innerHTML="";
+ templates.forEach((t,i)=>{
+  if(t.cat!==selectedCategory)return;
+  const card=document.createElement("div");
+  card.className="template-card"+(i===selectedIndex?" active":"");
+  card.innerHTML=
+   '<img loading="lazy" alt="'+t.name+' poster template" src="'+imageUrl(t.photo,360)+'">'+
+   '<div>'+t.name+'<small>'+t.layout.charAt(0).toUpperCase()+t.layout.slice(1)+' layout</small></div>';
+  card.onclick=()=>selectTemplate(i);
+  grid.appendChild(card);
+ });
+}
+
+function chooseCategory(cat){
+ selectedCategory=cat;
+ const index=templates.findIndex(t=>t.cat===cat);
+ if(index>=0)selectTemplate(index);
+}
+
+async function selectTemplate(index){
+ selectedIndex=index;
+ selectedCategory=templates[index].cat;
+ uploadedPhoto=null;
+ activePhoto=null;
+ $("photoUpload").value="";
+ const t=currentTemplate();
+ $("primaryColor").value=t.primary;
+ $("accentColor").value=t.accent;
+ $("mainTitle").value=t.title;
+ $("offer").value=t.offer;
+ $("description").value="Quality products and excellent service. Visit us today!";
+ updateTabs();
+ updateTemplateSelect();
+ renderCards();
+ setStatus("Loading template photograph...");
+ try{
+  builtImage=await loadImage(imageUrl(t.photo,1400));
+  activePhoto=builtImage;
+  photoReady=true;
+  setStatus("Template ready. Customize your poster.");
+ }catch(e){
+  builtImage=null;
+  activePhoto=null;
+  photoReady=false;
+  setStatus("Photo could not load. You can upload your own image.");
+ }
+ drawPoster();
+}
+
+function roundedRect(x,y,w,h,r,color){
  ctx.fillStyle=color;
  ctx.beginPath();
- ctx.roundRect(x,y,w,h,r);
+ ctx.moveTo(x+r,y);
+ ctx.arcTo(x+w,y,x+w,y+h,r);
+ ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);
+ ctx.arcTo(x,y,x+w,y,r);
+ ctx.closePath();
  ctx.fill();
 }
 
-function fit(text,max,font,min=22,fontName="Arial"){
- let s=font;
- ctx.font=`bold ${s}px "${fontName}"`;
- while(ctx.measureText(text).width>max&&s>min){
-  s-=2;
-  ctx.font=`bold ${s}px "${fontName}"`;
- }
- return s;
-}
-
-function wrap(text,x,y,max,lineH,maxLines,size,color,fontName="Arial"){
- ctx.fillStyle=color;
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- ctx.direction=$("language").value==="ur"?"rtl":"ltr";
- ctx.font=`bold ${size}px "${fontName}"`;
-
- const words=String(text||"").split(/\s+/);
- let lines=[],line="";
-
- words.forEach(word=>{
-  const test=line?line+" "+word:word;
-  if(ctx.measureText(test).width>max&&line){
-   lines.push(line);
-   line=word;
-  }else{
-   line=test;
-  }
- });
- if(line)lines.push(line);
-
- if(lines.length>maxLines){
-  lines=lines.slice(0,maxLines);
-  let last=lines[maxLines-1];
-  while(last.length>2&&ctx.measureText(last+"…").width>max){
-   last=last.slice(0,-1);
-  }
-  lines[maxLines-1]=last+"…";
- }
-
- lines.forEach((v,i)=>{
-  ctx.fillText(v,x,y+i*lineH,max);
- });
-}
-
-function drawProduct(cat,x,y,w,h){
- const cx=x+w/2,cy=y+h/2,s=Math.min(w,h);
- ctx.save();
- ctx.shadowColor="#00000022";
- ctx.shadowBlur=s*.035;
- ctx.shadowOffsetY=s*.025;
-
- if(cat==="pharmacy"){
-  rounded(cx-s*.31,cy-s*.28,s*.22,s*.56,s*.035,"#ffffff");
-  rounded(cx-s*.285,cy-s*.32,s*.17,s*.09,s*.02,"#d6e5e0");
-  rounded(cx-s*.285,cy-s*.12,s*.17,s*.23,s*.02,"#d7f4e8");
-  ctx.fillStyle="#16a477";
-  ctx.fillRect(cx-s*.25,cy-s*.055,s*.10,s*.035);
-  ctx.fillRect(cx-s*.215,cy-s*.09,s*.03,s*.105);
-  rounded(cx+s*.03,cy-s*.22,s*.25,s*.50,s*.035,"#ffffff");
-  rounded(cx+s*.065,cy-s*.28,s*.18,s*.09,s*.02,"#c5dce9");
-  rounded(cx+s*.06,cy-s*.08,s*.19,s*.18,s*.02,"#e3f2ff");
-  ctx.fillStyle="#268de0";
-  ctx.fillRect(cx+s*.12,cy-s*.015,s*.07,s*.025);
-  ctx.fillRect(cx+s*.142,cy-s*.04,s*.025,s*.075);
- }else if(cat==="food"){
-  ctx.fillStyle="#d78b35";
-  ctx.beginPath();
-  ctx.ellipse(cx,cy-s*.06,s*.36,s*.20,0,Math.PI,Math.PI*2);
-  ctx.fill();
-  rounded(cx-s*.34,cy-s*.055,s*.68,s*.09,s*.035,"#5b2c19");
-  ctx.fillStyle="#48a54a";
-  ctx.beginPath();
-  ctx.ellipse(cx,cy+s*.015,s*.36,s*.075,0,0,Math.PI*2);
-  ctx.fill();
-  rounded(cx-s*.34,cy+s*.04,s*.68,s*.09,s*.03,"#8b4521");
-  ctx.fillStyle="#efb75e";
-  ctx.beginPath();
-  ctx.ellipse(cx,cy+s*.14,s*.36,s*.12,0,0,Math.PI);
-  ctx.fill();
- }else if(cat==="fashion"){
-  ctx.fillStyle="#ffffff";
-  ctx.beginPath();
-  ctx.moveTo(cx-s*.16,cy-s*.28);
-  ctx.lineTo(cx-s*.34,cy-s*.16);
-  ctx.lineTo(cx-s*.25,cy-s*.02);
-  ctx.lineTo(cx-s*.18,cy-s*.07);
-  ctx.lineTo(cx-s*.18,cy+s*.28);
-  ctx.lineTo(cx+s*.18,cy+s*.28);
-  ctx.lineTo(cx+s*.18,cy-s*.07);
-  ctx.lineTo(cx+s*.25,cy-s*.02);
-  ctx.lineTo(cx+s*.34,cy-s*.16);
-  ctx.lineTo(cx+s*.16,cy-s*.28);
-  ctx.quadraticCurveTo(cx,cy-s*.10,cx-s*.16,cy-s*.28);
-  ctx.fill();
-  ctx.strokeStyle="#c05a83";
-  ctx.lineWidth=s*.018;
-  ctx.stroke();
- }else if(cat==="education"){
-  ctx.fillStyle="#ffffff";
-  ctx.beginPath();
-  ctx.moveTo(cx,cy-s*.2);
-  ctx.quadraticCurveTo(cx-s*.25,cy-s*.3,cx-s*.36,cy-s*.17);
-  ctx.lineTo(cx-s*.36,cy+s*.23);
-  ctx.quadraticCurveTo(cx-s*.15,cy+s*.12,cx,cy+s*.25);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle="#fff8e6";
-  ctx.beginPath();
-  ctx.moveTo(cx,cy-s*.2);
-  ctx.quadraticCurveTo(cx+s*.25,cy-s*.3,cx+s*.36,cy-s*.17);
-  ctx.lineTo(cx+s*.36,cy+s*.23);
-  ctx.quadraticCurveTo(cx+s*.15,cy+s*.12,cx,cy+s*.25);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle="#3977aa";
-  ctx.lineWidth=s*.018;
-  for(let i=0;i<3;i++){
-   ctx.beginPath();
-   ctx.moveTo(cx-s*.28,cy-s*.08+i*s*.09);
-   ctx.lineTo(cx-s*.07,cy-s*.08+i*s*.09);
-   ctx.stroke();
-   ctx.beginPath();
-   ctx.moveTo(cx+s*.07,cy-s*.08+i*s*.09);
-   ctx.lineTo(cx+s*.28,cy-s*.08+i*s*.09);
-   ctx.stroke();
-  }
- }else{
-  rounded(cx-s*.28,cy-s*.15,s*.56,s*.48,s*.04,"#ffffff");
-  ctx.strokeStyle="#ffffff";
-  ctx.lineWidth=s*.045;
-  ctx.beginPath();
-  ctx.arc(cx,cy-s*.13,s*.14,Math.PI,0);
-  ctx.stroke();
-  ctx.fillStyle="#f5bd32";
-  ctx.fillRect(cx-s*.035,cy-s*.15,s*.07,s*.48);
-  ctx.fillRect(cx-s*.28,cy+s*.015,s*.56,s*.06);
- }
- ctx.restore();
-}
-
-function drawPhoto(x,y,w,h){
- const t=currentTemplate();
- const activeImage=photoImage||categoryImages[t.cat];
-
- if(!activeImage){
-  drawProduct(t.cat,x,y,w,h);
-  return;
- }
-
- const scale=Number($("photoScale").value)/100;
- const ox=Number($("photoX").value)/100*w*.35;
- const oy=Number($("photoY").value)/100*h*.35;
- const dw=w*scale,dh=h*scale;
-
+function drawCover(img,x,y,w,h){
+ if(!img)return;
+ const scale=Math.max(w/img.width,h/img.height);
+ const zoom=Number($("photoScale").value)/100;
+ const sw=w/(scale*zoom);
+ const sh=h/(scale*zoom);
+ const maxX=Math.max(0,img.width-sw);
+ const maxY=Math.max(0,img.height-sh);
+ const sx=maxX*Number($("photoX").value)/100;
+ const sy=maxY*Number($("photoY").value)/100;
  ctx.save();
  ctx.beginPath();
- ctx.roundRect(x,y,w,h,18);
+ ctx.rect(x,y,w,h);
  ctx.clip();
-
- const ratio=Math.max(dw/activeImage.width,dh/activeImage.height);
- const rw=activeImage.width*ratio;
- const rh=activeImage.height*ratio;
-
- ctx.drawImage(
-  activeImage,
-  x+(w-rw)/2+ox,
-  y+(h-rh)/2+oy,
-  rw,rh
- );
+ ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
  ctx.restore();
+}
+
+function fontFamily(){
+ const lang=$("language").value;
+ if(lang==="ur"){
+  return $("fontSelect").value==="Inter" ?
+   '"Noto Nastaliq Urdu","Noto Sans Arabic",serif' :
+   '"Noto Nastaliq Urdu","Noto Sans Arabic",serif';
+ }
+ return $("fontSelect").value+",Arial,sans-serif";
+}
+
+function fitText(text,x,y,maxWidth,fontSize,color,weight=800,align="left",maxLines=3,lineHeight=1.25){
+ ctx.fillStyle=color;
+ ctx.textAlign=align;
+ ctx.textBaseline="top";
+ ctx.font=weight+" "+fontSize+"px "+fontFamily();
+ const words=String(text||"").split(/\s+/);
+ let line="",lines=[];
+ words.forEach(word=>{
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth && line){
+   lines.push(line);line=word;
+  }else line=test;
+ });
+ if(line)lines.push(line);
+ lines=lines.slice(0,maxLines);
+ lines.forEach((ln,i)=>ctx.fillText(ln,x,y+i*fontSize*lineHeight,maxWidth));
+ return y+lines.length*fontSize*lineHeight;
 }
 
 function drawLogo(){
  if(!logoImage)return;
- const max=canvas.width*.13;
- const scale=Math.min(max/logoImage.width,max/logoImage.height);
- const w=logoImage.width*scale;
- const h=logoImage.height*scale;
- ctx.drawImage(logoImage,canvas.width*.045,canvas.height*.035,w,h);
+ const max=125;
+ const ratio=Math.min(max/logoImage.width,max/logoImage.height);
+ const w=logoImage.width*ratio,h=logoImage.height*ratio;
+ ctx.save();
+ ctx.fillStyle="#ffffff";
+ ctx.beginPath();
+ ctx.arc(95,95,76,0,Math.PI*2);
+ ctx.fill();
+ ctx.drawImage(logoImage,95-w/2,95-h/2,w,h);
+ ctx.restore();
+}
+
+function drawPhotoFallback(x,y,w,h){
+ ctx.fillStyle="#e6e2f0";
+ ctx.fillRect(x,y,w,h);
+ ctx.fillStyle="#77718c";
+ ctx.font="bold 25px Arial";
+ ctx.textAlign="center";
+ ctx.fillText("UPLOAD YOUR PHOTO",x+w/2,y+h/2);
 }
 
 function drawPoster(){
- const sizes={
-  portrait:[1080,1350],
-  square:[1080,1080],
-  story:[1080,1920],
-  landscape:[1200,628]
- };
- const size=sizes[$("size").value]||sizes.portrait;
+ const size=sizes[$("posterSize").value]||sizes.portrait;
  canvas.width=size[0];
  canvas.height=size[1];
 
- const w=canvas.width,h=canvas.height,cx=w/2;
+ const W=canvas.width,H=canvas.height;
  const t=currentTemplate();
- const bg=$("bgColor").value||t.bg;
- const fg=$("textColor").value||t.fg;
- const a=t.accent;
+ const primary=$("primaryColor").value;
+ const accent=$("accentColor").value;
+ const title=$("mainTitle").value;
+ const brand=$("brandName").value;
+ const desc=$("description").value;
+ const offer=$("offer").value;
+ const contact=$("contact").value;
+ const rtl=$("language").value==="ur";
+ const align=rtl?"right":"left";
+ const margin=W*.075;
 
- const brand=$("brand").value.trim()||"YOUR BRAND";
- const heading=$("heading").value.trim()||"YOUR MAIN HEADING";
- const desc=$("subheading").value.trim()||"Add your description here";
- const offer=$("offer").value.trim()||"SPECIAL OFFER";
- const phone=$("phone").value.trim()||"CONTACT US";
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle="#fff";
+ ctx.fillRect(0,0,W,H);
 
- const landscape=$("size").value==="landscape";
- const scale=Math.min(w,h);
- const hf=family("headingFont");
- const sf=family("subheadingFont");
+ const photo=activePhoto;
+ const layout=t.layout;
+ const short=Math.min(W,H);
+ const footerH=H*.12;
 
- ctx.fillStyle=bg;
- ctx.fillRect(0,0,w,h);
+ if(layout==="split"){
+  ctx.fillStyle=primary;
+  ctx.fillRect(0,0,W,H);
+  const photoW=W*.53;
+  if(photo)drawCover(photo,rtl?0:W-photoW,0,photoW,H*.82);
+  else drawPhotoFallback(rtl?0:W-photoW,0,photoW,H*.82);
+  ctx.fillStyle="#fff";
+  ctx.fillRect(rtl?photoW:0,0,W-photoW,H*.82);
+  ctx.fillStyle=accent;
+  ctx.fillRect(0,H*.82,W,H*.18);
+  drawLogo();
+  const tx=rtl?W-margin:margin;
+  const top=H*.23;
+  fitText(brand,tx,top,W*.39,Math.round(W*.034),primary,800,align,2);
+  fitText(title,tx,top+H*.11,W*.39,Math.round(W*.065),primary,900,align,4,1.2);
+  fitText(desc,tx,top+H*.34,W*.38,Math.round(W*.026),"#514d5d",500,align,5,1.5);
+  fitText(offer,tx,H*.85,W*.8,Math.round(W*.04),primary,900,align,2);
+  fitText(contact,tx,H*.93,W*.8,Math.round(W*.024),primary,700,align,1);
 
- if(t.layout==="split"){
-  ctx.fillStyle=a;
-  ctx.fillRect(0,0,w*.12,h);
-  ctx.fillStyle=a;
-  ctx.globalAlpha=.13;
-  ctx.fillRect(w*.66,0,w*.34,h);
+ }else if(layout==="hero"){
+  if(photo)drawCover(photo,0,0,W,H);
+  else drawPhotoFallback(0,0,W,H);
+  ctx.fillStyle="rgba(15,12,25,.58)";
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=primary;
+  ctx.globalAlpha=.82;
+  ctx.fillRect(0,H*.76,W,H*.24);
   ctx.globalAlpha=1;
- }else if(t.layout==="showcase"){
-  ctx.fillStyle=a;
-  ctx.fillRect(0,0,w,h*.12);
-  ctx.fillStyle=a;
-  ctx.globalAlpha=.12;
+  drawLogo();
+  fitText(brand,margin,H*.43,W-margin*2,Math.round(W*.035),"#fff",800,align,2);
+  fitText(title,margin,H*.51,W-margin*2,Math.round(W*.085),"#fff",900,align,4,1.2);
+  roundedRect(margin,H*.76,W-margin*2,H*.09,18,accent);
+  fitText(offer,W/2,H*.785,W*.8,Math.round(W*.04),primary,900,"center",2);
+  fitText(contact,W/2,H*.91,W*.8,Math.round(W*.028),"#fff",700,"center",1);
+
+ }else if(layout==="editorial"){
+  ctx.fillStyle="#fff";
+  ctx.fillRect(0,0,W,H);
+  const photoH=H*.56;
+  if(photo)drawCover(photo,0,0,W,photoH);
+  else drawPhotoFallback(0,0,W,photoH);
+  ctx.fillStyle=primary;
+  ctx.fillRect(0,photoH-18,W,18);
+  drawLogo();
+  fitText(brand,margin,photoH+H*.055,W-margin*2,Math.round(W*.035),primary,800,align,2);
+  fitText(title,margin,photoH+H*.13,W-margin*2,Math.round(W*.072),primary,900,align,4,1.2);
+  fitText(desc,margin,photoH+H*.36,W-margin*2,Math.round(W*.027),"#555166",500,align,4,1.5);
+  ctx.fillStyle=accent;
+  ctx.fillRect(0,H*.88,W,H*.12);
+  fitText(offer,margin,H*.90,W-margin*2,Math.round(W*.037),primary,900,align,1);
+  fitText(contact,margin,H*.95,W-margin*2,Math.round(W*.023),primary,700,align,1);
+
+ }else if(layout==="bold"){
+  ctx.fillStyle=primary;
+  ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=accent;
   ctx.beginPath();
-  ctx.arc(w*.5,h*.52,scale*.40,0,Math.PI*2);
+  ctx.moveTo(W*.56,0);ctx.lineTo(W,0);ctx.lineTo(W,H*.75);ctx.lineTo(W*.28,H*.75);ctx.closePath();
   ctx.fill();
-  ctx.globalAlpha=1;
- }else if(t.layout==="editorial"){
-  ctx.strokeStyle=a;
-  ctx.lineWidth=8;
-  ctx.strokeRect(w*.055,h*.035,w*.89,h*.93);
-  ctx.fillStyle=a;
-  ctx.fillRect(w*.055,h*.035,w*.89,h*.012);
- }else if(t.layout==="bold"){
-  ctx.fillStyle=a;
-  ctx.beginPath();
-  ctx.moveTo(w*.62,0);
-  ctx.lineTo(w,0);
-  ctx.lineTo(w,h*.34);
-  ctx.lineTo(w*.80,h*.43);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle=a;
-  ctx.globalAlpha=.16;
-  ctx.fillRect(0,h*.77,w,h*.23);
-  ctx.globalAlpha=1;
+  const px=rtl?0:W*.34;
+  if(photo)drawCover(photo,px,H*.19,W*.66,H*.51);
+  else drawPhotoFallback(px,H*.19,W*.66,H*.51);
+  drawLogo();
+  fitText(brand,margin,H*.05,W*.85,Math.round(W*.035),"#fff",800,align,2);
+  fitText(title,margin,H*.75,W-margin*2,Math.round(W*.073),"#fff",900,align,4,1.2);
+  fitText(desc,margin,H*.86,W-margin*2,Math.round(W*.024),"#fff",500,align,2,1.4);
+  fitText(offer,margin,H*.93,W-margin*2,Math.round(W*.035),accent,900,align,1);
+  fitText(contact,W-margin,H*.97,W*.8,Math.round(W*.021),"#fff",700,"right",1);
+
  }else{
-  ctx.strokeStyle=a;
-  ctx.lineWidth=10;
-  ctx.strokeRect(w*.06,h*.045,w*.88,h*.91);
-  ctx.fillStyle=a;
-  ctx.fillRect(w*.06,h*.045,w*.88,h*.012);
+  ctx.fillStyle="#f7f5f0";
+  ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle=primary;
+  ctx.lineWidth=Math.max(7,W*.012);
+  ctx.strokeRect(W*.045,H*.035,W*.91,H*.93);
+  if(photo)drawCover(photo,W*.12,H*.23,W*.76,H*.43);
+  else drawPhotoFallback(W*.12,H*.23,W*.76,H*.43);
+  drawLogo();
+  fitText(brand,W/2,H*.10,W*.8,Math.round(W*.035),primary,800,"center",2);
+  fitText(title,W/2,H*.69,W*.8,Math.round(W*.065),primary,900,"center",3,1.2);
+  fitText(desc,W/2,H*.80,W*.76,Math.round(W*.023),"#565166",500,"center",3,1.4);
+  roundedRect(W*.15,H*.89,W*.7,H*.055,12,accent);
+  fitText(offer,W/2,H*.90,W*.64,Math.round(W*.027),primary,900,"center",1);
+  fitText(contact,W/2,H*.955,W*.8,Math.round(W*.022),primary,700,"center",1);
  }
 
- ctx.fillStyle=fg;
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- ctx.direction="ltr";
- ctx.font=`bold ${Math.round(scale*.034)}px Arial`;
- ctx.fillText(brand.toUpperCase(),cx,h*.075,w*.78);
-
- let imageBox;
- if(landscape){
-  imageBox={x:w*.59,y:h*.20,w:w*.32,h:h*.56};
- }else if(t.layout==="split"){
-  imageBox={x:w*.53,y:h*.28,w:w*.39,h:h*.34};
- }else if(t.layout==="showcase"){
-  imageBox={x:w*.20,y:h*.28,w:w*.60,h:h*.32};
- }else if(t.layout==="editorial"){
-  imageBox={x:w*.19,y:h*.30,w:w*.62,h:h*.29};
- }else if(t.layout==="bold"){
-  imageBox={x:w*.53,y:h*.29,w:w*.39,h:h*.32};
- }else{
-  imageBox={x:w*.25,y:h*.27,w:w*.50,h:h*.29};
+ if(rtl){
+  /* Urdu text uses right alignment in all layouts. */
  }
-
- rounded(imageBox.x-10,imageBox.y-10,imageBox.w+20,imageBox.h+20,20,"#ffffff22");
- drawPhoto(imageBox.x,imageBox.y,imageBox.w,imageBox.h);
-
- const textX=landscape?w*.29:cx;
- const headingY=landscape?h*.25:(t.layout==="split"||t.layout==="bold"?h*.24:h*.67);
- const headingWidth=landscape?w*.50:(t.layout==="split"||t.layout==="bold"?w*.48:w*.84);
- const headingSize=fit(heading,headingWidth,Math.round(scale*.078),25,hf);
-
- wrap(heading,textX,headingY,headingWidth,headingSize*1.22,3,headingSize,fg,hf);
-
- const descY=landscape?h*.49:(t.layout==="split"||t.layout==="bold"?h*.49:h*.76);
- const descWidth=landscape?w*.49:(t.layout==="split"||t.layout==="bold"?w*.47:w*.78);
- const descSize=Math.round(scale*.032);
-
- wrap(desc,textX,descY,descWidth,descSize*(sf.includes("Nastaliq")?2:1.5),3,descSize,fg,sf);
-
- const offerY=landscape?h*.78:h*.88;
- const offerW=landscape?w*.43:w*.70;
- const offerH=landscape?h*.17:h*.105;
-
- rounded(
-  landscape?w*.06:cx-offerW/2,
-  offerY-offerH/2,
-  offerW,offerH,20,a
- );
-
- ctx.fillStyle=(fg.toLowerCase()==="#ffffff"||fg.toLowerCase()==="#fff")?"#21164c":"#ffffff";
- ctx.textAlign="center";
- ctx.direction=$("language").value==="ur"?"rtl":"ltr";
- ctx.font=`bold ${fit(offer,offerW*.87,Math.round(scale*.062),22)}px Arial`;
- ctx.fillText(offer,landscape?w*.28:cx,offerY,offerW*.87);
-
- ctx.fillStyle=fg;
- ctx.direction="ltr";
- ctx.font=`bold ${Math.round(scale*.027)}px Arial`;
- ctx.fillText(phone,landscape?w*.28:cx,h*.965,w*.82);
-
- drawLogo();
 }
 
-function loadImage(file,callback){
- if(!file){
-  callback(null);
+function readUpload(file,type){
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  setStatus("Please select a valid image file.");
   return;
  }
- if(!/^image\/(jpeg|png|webp)$/.test(file.type)){
-  alert("Please choose JPG, PNG or WEBP.");
-  return;
- }
- if(file.size>8*1024*1024){
-  alert("Please choose an image smaller than 8 MB.");
-  return;
- }
-
  const reader=new FileReader();
  reader.onload=()=>{
-  const img=new Image();
-  img.onload=()=>callback(img);
-  img.onerror=()=>alert("Could not open this image.");
-  img.src=reader.result;
+  loadImage(reader.result).then(img=>{
+   if(type==="photo"){
+    uploadedPhoto=img;
+    activePhoto=img;
+    photoReady=true;
+    setStatus("Your photo has been added to the poster.");
+   }else{
+    logoImage=img;
+    setStatus("Your logo has been added.");
+   }
+   drawPoster();
+  }).catch(()=>setStatus("Unable to read this image. Please try another."));
  };
  reader.readAsDataURL(file);
 }
 
-function updatePhotoStatus(){
- $("photoStatus").textContent=photoImage
-  ?"Your uploaded photo is replacing the built-in photograph."
-  :"Built-in category photograph selected.";
-}
-
-function setTemplate(id){
- const t=templates.find(v=>v.id===id);
- if(!t)return;
-
- $("template").value=t.id;
- $("category").value=t.cat;
- $("bgColor").value=t.bg;
- $("textColor").value=t.fg;
-
- $("heading").value=
-  t.cat==="pharmacy"?"HEALTH & CARE":
-  t.cat==="food"?"FRESH & DELICIOUS":
-  t.cat==="fashion"?"NEW COLLECTION":
-  t.cat==="education"?"ADMISSIONS OPEN":"SPECIAL OFFER";
-
- $("subheading").value=
-  t.cat==="pharmacy"?"Your trusted healthcare partner.":
-  t.cat==="food"?"Fresh taste and delicious moments.":
-  t.cat==="fashion"?"Explore our latest collection.":
-  t.cat==="education"?"Learn, grow and achieve your goals.":
-  "Discover our latest deals and offers.";
-
- $("brand").value="YOUR BUSINESS";
-
- $("offer").value=
-  t.cat==="pharmacy"?"HEALTH FIRST":
-  t.cat==="food"?"TODAY'S SPECIAL":
-  t.cat==="fashion"?"NEW ARRIVALS":
-  t.cat==="education"?"ENROLL TODAY":"SPECIAL DISCOUNT";
-
- $("phone").value="";
- $("photo").value="";
- photoImage=null;
- $("logo").value="";
- logoImage=null;
-
+function resetDesign(){
+ $("brandName").value="YOUR BRAND NAME";
+ $("mainTitle").value=currentTemplate().title;
+ $("description").value="Quality products and excellent service. Visit us today!";
+ $("offer").value=currentTemplate().offer;
+ $("contact").value="0300 0000000";
  $("photoScale").value=100;
- $("photoX").value=0;
- $("photoY").value=0;
-
- updatePhotoStatus();
- renderTemplateCards();
+ $("photoX").value=50;
+ $("photoY").value=50;
+ $("scaleValue").textContent="100%";
+ $("posterSize").value="portrait";
+ $("language").value="en";
+ $("fontSelect").value="Inter";
+ $("photoUpload").value="";
+ $("logoUpload").value="";
+ uploadedPhoto=null;
+ logoImage=null;
+ activePhoto=builtImage;
+ $("primaryColor").value=currentTemplate().primary;
+ $("accentColor").value=currentTemplate().accent;
  drawPoster();
+ setStatus("Design settings have been reset.");
 }
 
-function renderTemplateCards(){
- const cat=$("category").value;
- const selected=$("template").value;
- const visible=templates.filter(t=>cat==="all"||t.cat===cat);
-
- const holder=$("templateGrid");
- const select=$("template");
-
- holder.innerHTML="";
- select.innerHTML="";
-
- visible.forEach(t=>{
-  const option=document.createElement("option");
-  option.value=t.id;
-  option.textContent=t.name+" – "+categories[t.cat].label;
-  select.appendChild(option);
-
-  const card=document.createElement("button");
-  card.type="button";
-  card.className="template-card"+(selected===t.id?" active":"");
-
-  const mini=document.createElement("canvas");
-  mini.width=180;
-  mini.height=225;
-
-  const mc=mini.getContext("2d");
-  mc.fillStyle=t.bg;
-  mc.fillRect(0,0,180,225);
-
-  mc.fillStyle=t.accent;
-  if(t.layout==="split")mc.fillRect(0,0,25,225);
-  if(t.layout==="showcase")mc.fillRect(0,0,180,25);
-
-  if(t.layout==="editorial"){
-   mc.strokeStyle=t.accent;
-   mc.lineWidth=4;
-   mc.strokeRect(10,8,160,209);
-  }
-
-  if(t.layout==="bold"){
-   mc.beginPath();
-   mc.moveTo(110,0);
-   mc.lineTo(180,0);
-   mc.lineTo(180,75);
-   mc.fill();
-  }
-
-  if(t.layout==="minimal"){
-   mc.strokeStyle=t.accent;
-   mc.lineWidth=4;
-   mc.strokeRect(10,10,160,205);
-  }
-
-  const thumb=categoryImages[t.cat];
-  if(thumb){
-   mc.save();
-   mc.beginPath();
-   mc.roundRect(35,65,110,90,7);
-   mc.clip();
-
-   const ratio=Math.max(110/thumb.width,90/thumb.height);
-   const rw=thumb.width*ratio;
-   const rh=thumb.height*ratio;
-
-   mc.drawImage(thumb,35+(110-rw)/2,65+(90-rh)/2,rw,rh);
-   mc.restore();
-  }else{
-   mc.fillStyle="#ffffff";
-   mc.beginPath();
-   mc.roundRect(35,65,110,90,7);
-   mc.fill();
-   mc.fillStyle=t.accent;
-   mc.beginPath();
-   mc.arc(90,110,28,0,Math.PI*2);
-   mc.fill();
-  }
-
-  mc.fillStyle=t.fg;
-  mc.font="bold 10px Arial";
-  mc.textAlign="center";
-  mc.fillText(t.name.toUpperCase(),90,45,155);
-
-  mc.fillStyle=t.accent;
-  mc.fillRect(40,178,100,20);
-
-  card.appendChild(mini);
-
-  const strong=document.createElement("strong");
-  strong.textContent=t.name;
-  card.appendChild(strong);
-
-  const small=document.createElement("small");
-  small.textContent=t.layoutName;
-  card.appendChild(small);
-
-  card.addEventListener("click",()=>setTemplate(t.id));
-  holder.appendChild(card);
- });
-
- if(visible.some(t=>t.id===selected)){
-  select.value=selected;
- }else if(visible.length){
-  select.value=visible[0].id;
+async function downloadPoster(){
+ setStatus("Preparing your PNG poster...");
+ await document.fonts.ready;
+ drawPoster();
+ try{
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("PNG creation failed");
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="design-dost-poster.png";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  setStatus("Your poster download has started.");
+ }catch(e){
+  setStatus("Download could not be completed. Please check your internet connection or try uploading your own photo.");
  }
 }
 
-$("category").addEventListener("change",()=>{
- const cat=$("category").value;
- const first=templates.find(t=>cat==="all"||t.cat===cat);
- if(first)setTemplate(first.id);
-});
-
-$("template").addEventListener("change",()=>{
- const t=currentTemplate();
- if(!t)return;
- $("bgColor").value=t.bg;
- $("textColor").value=t.fg;
- $("photo").value="";
- photoImage=null;
- $("logo").value="";
- logoImage=null;
- $("photoScale").value=100;
- $("photoX").value=0;
- $("photoY").value=0;
- updatePhotoStatus();
- renderTemplateCards();
- drawPoster();
-});
-
-$("photo").addEventListener("change",e=>{
- loadImage(e.target.files[0],img=>{
-  photoImage=img;
-  updatePhotoStatus();
+const fields=[
+ "brandName","mainTitle","description","offer","contact",
+ "posterSize","language","fontSelect","primaryColor","accentColor",
+ "photoScale","photoX","photoY"
+];
+fields.forEach(id=>{
+ $(id).addEventListener("input",()=>{
+  if(id==="photoScale")$("scaleValue").textContent=$("photoScale").value+"%";
   drawPoster();
  });
-});
-
-$("logo").addEventListener("change",e=>{
- loadImage(e.target.files[0],img=>{
-  logoImage=img;
-  drawPoster();
- });
-});
-
-$("resetPhotoBtn").addEventListener("click",()=>{
- $("photo").value="";
- photoImage=null;
- $("photoScale").value=100;
- $("photoX").value=0;
- $("photoY").value=0;
- updatePhotoStatus();
- drawPoster();
-});
-
-[
- "heading","subheading","brand","offer","phone",
- "bgColor","textColor","headingFont","subheadingFont",
- "language","size","photoScale","photoX","photoY"
-].forEach(id=>{
- $(id).addEventListener("input",drawPoster);
  $(id).addEventListener("change",drawPoster);
 });
 
-$("previewBtn").addEventListener("click",drawPoster);
+$("categorySelect").addEventListener("change",e=>chooseCategory(e.target.value));
+$("templateSelect").addEventListener("change",e=>selectTemplate(Number(e.target.value)));
+$("photoUpload").addEventListener("change",e=>readUpload(e.target.files[0],"photo"));
+$("logoUpload").addEventListener("change",e=>readUpload(e.target.files[0],"logo"));
+$("resetBtn").addEventListener("click",resetDesign);
+$("downloadBtn").addEventListener("click",downloadPoster);
 
-$("resetBtn").addEventListener("click",()=>{
- $("category").value="all";
- $("size").value="portrait";
- $("language").value="en";
- $("heading").value="";
- $("subheading").value="";
- $("brand").value="";
- $("offer").value="";
- $("phone").value="";
- $("headingFont").value="Arial";
- $("subheadingFont").value="Noto Nastaliq Urdu";
+$("year").textContent=new Date().getFullYear();
 
- photoImage=null;
- logoImage=null;
- $("photo").value="";
- $("logo").value="";
- $("photoScale").value=100;
- $("photoX").value=0;
- $("photoY").value=0;
-
- setTemplate(templates[0].id);
-});
-
-function fontReady(){
- if(!document.fonts)return Promise.resolve();
- return Promise.all([
-  document.fonts.load('700 40px "Noto Nastaliq Urdu"'),
-  document.fonts.load('700 40px "Noto Sans"'),
-  document.fonts.load('700 40px "Noto Serif"')
- ]).catch(()=>{});
-}
-
-$("downloadBtn").addEventListener("click",async()=>{
- const btn=$("downloadBtn");
- btn.disabled=true;
- btn.textContent="Preparing PNG...";
-
- try{
-  await fontReady();
-
-  // Wait for the selected category photo to load.
-  const cat=currentTemplate().cat;
-  if(!photoImage&&!categoryImages[cat]){
-   await new Promise(resolve=>setTimeout(resolve,1200));
-  }
-
-  drawPoster();
-
-  canvas.toBlob(blob=>{
-   btn.disabled=false;
-   btn.textContent="⬇ Download PNG Poster";
-
-   if(!blob){
-    alert("Poster could not be created. Please check your internet connection or try another photo.");
-    return;
-   }
-
-   const url=URL.createObjectURL(blob);
-   const a=document.createElement("a");
-   a.href=url;
-   a.download="design-dost-poster.png";
-   document.body.appendChild(a);
-   a.click();
-   a.remove();
-   setTimeout(()=>URL.revokeObjectURL(url),3000);
-  },"image/png");
-
- }catch(e){
-  btn.disabled=false;
-  btn.textContent="⬇ Download PNG Poster";
-  alert("Download failed. Please try again or use your own uploaded photo.");
- }
-});
-
-if(!CanvasRenderingContext2D.prototype.roundRect){
- CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
-  this.beginPath();
-  this.moveTo(x+r,y);
-  this.lineTo(x+w-r,y);
-  this.quadraticCurveTo(x+w,y,x+w,y+r);
-  this.lineTo(x+w,y+h-r);
-  this.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-  this.lineTo(x+r,y+h);
-  this.quadraticCurveTo(x,y+h,x,y+h-r);
-  this.lineTo(x,y+r);
-  this.quadraticCurveTo(x,y,x+r,y);
-  this.closePath();
-  return this;
- };
-}
-
-// Initial setup
-renderTemplateCards();
-setTemplate(templates[0].id);
-loadBuiltInPhotos();
-fontReady().then(drawPoster);
+updateTabs();
+updateTemplateSelect();
+renderCards();
+selectTemplate(0);
 </script>
+
 </body>
 </html>
