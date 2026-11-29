@@ -13,28 +13,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root{--purple:#563bd1;--deep:#27105d;--ink:#211936;--muted:#77718b;--bg:#f6f3fc;--line:#e8e1f2}
+:root{--purple:#563bd1;--deep:#24104f;--ink:#211936;--muted:#77718b;--bg:#f6f3fc;--line:#e8e1f2;--white:#fff}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
-.nav{max-width:1450px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.nav{max-width:1500px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
 .brand{font-size:25px;font-weight:900;color:var(--purple);letter-spacing:-1px}
-.brand span{color:#211936}
+.brand span{color:var(--ink)}
 .navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:12px;font-weight:800;color:#5f5873}
 .navlinks a:hover{color:var(--purple)}
-.hero{padding:45px 16px 42px;text-align:center;color:white;background:radial-gradient(circle at 12% 15%,#a98bff55,transparent 28%),radial-gradient(circle at 90% 80%,#9a72ff55,transparent 30%),linear-gradient(115deg,#28105e,#5425bd 55%,#8057e9);position:relative;overflow:hidden}
-.hero-inner{position:relative;z-index:1}
-.hero-tag{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:7px 15px;font-size:10px;font-weight:900;letter-spacing:1.5px;margin-bottom:13px}
-.hero h1{font-size:clamp(29px,5vw,49px);line-height:1.15;letter-spacing:-1.5px;margin:0 0 12px;font-weight:900}
+.hero{padding:55px 16px 48px;text-align:center;color:white;background:radial-gradient(circle at 12% 15%,#a98bff55,transparent 28%),radial-gradient(circle at 90% 80%,#9a72ff55,transparent 30%),linear-gradient(115deg,#28105e,#5425bd 55%,#8057e9)}
+.hero-inner{max-width:850px;margin:auto}
+.hero-tag{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:8px 15px;font-size:10px;font-weight:900;letter-spacing:1.5px;margin-bottom:15px}
+.hero h1{font-size:clamp(29px,5vw,49px);line-height:1.15;letter-spacing:-1.5px;margin:0 0 14px;font-weight:900}
 .hero p{max-width:730px;margin:auto;color:#eee8ff;font-size:14px;line-height:1.8}
-.hero-points{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:20px}
-.hero-points span{background:#ffffff18;border:1px solid #ffffff38;padding:8px 13px;border-radius:30px;font-size:10px;font-weight:800}
+.hero-points{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:22px}
+.hero-points span{background:#ffffff18;border:1px solid #ffffff38;padding:9px 13px;border-radius:30px;font-size:10px;font-weight:800}
 .container{max-width:1500px;margin:30px auto;padding:0 18px}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:17px}
 .section-title{font-size:23px;font-weight:900;margin:0 0 6px}
@@ -45,13 +44,13 @@ header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid 
 .category-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px;border-radius:12px;color:white;margin-bottom:13px}
 .category-heading h3{margin:0;font-size:16px;font-weight:900}
 .category-heading span{font-size:10px;font-weight:800;opacity:.9}
-.category-heading.pharmacy{background:linear-gradient(110deg,#07834c,#13b66d)}
-.category-heading.food{background:linear-gradient(110deg,#e66a08,#ff9c19)}
-.category-heading.fashion{background:linear-gradient(110deg,#db1678,#fa4aa0)}
-.category-heading.education{background:linear-gradient(110deg,#1265cf,#278cff)}
-.category-heading.business{background:linear-gradient(110deg,#4520a8,#7b3ce1)}
+.pharmacy{background:linear-gradient(110deg,#07834c,#13b66d)}
+.food{background:linear-gradient(110deg,#e66a08,#ff9c19)}
+.fashion{background:linear-gradient(110deg,#db1678,#fa4aa0)}
+.education{background:linear-gradient(110deg,#1265cf,#278cff)}
+.business{background:linear-gradient(110deg,#4520a8,#7b3ce1)}
 .template-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.template-card{min-width:0;background:#fff;border:1px solid #e9e4ef;border-radius:11px;overflow:hidden;cursor:pointer;transition:.2s}
+.template-card{min-width:0;background:#fff;border:1px solid #e9e4ef;border-radius:11px;overflow:hidden;transition:.2s}
 .template-card:hover{transform:translateY(-4px);border-color:#b9a4ef;box-shadow:0 9px 22px #39207818}
 .template-image{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee9f7}
 .template-image canvas{width:100%;height:100%;display:block}
@@ -59,70 +58,35 @@ header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid 
 .template-info{padding:10px}
 .template-info strong{display:block;font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .template-info small{display:block;color:#888198;font-size:9px;margin-top:4px}
-.customize-btn{width:100%;border:0;border-radius:7px;margin-top:9px;padding:9px 5px;background:#eee8ff;color:#5128b4;font-size:10px;font-weight:900}
+.customize-btn{width:100%;border:0;border-radius:7px;margin-top:9px;padding:10px 5px;background:#eee8ff;color:#5128b4;font-size:10px;font-weight:900}
 .customize-btn:hover{background:var(--purple);color:#fff}
-
 #editorSection{display:none;margin-top:34px;scroll-margin-top:85px}
 #editorSection.show{display:block}
 .editor-shell{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px #24134d12}
 .editor-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line)}
 .editor-title{font-size:14px;font-weight:900}
 .editor-title span{color:var(--purple)}
-.editor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.editor-actions{display:flex;gap:7px;flex-wrap:wrap}
 .btn{border:0;border-radius:8px;padding:10px 13px;font-size:11px;font-weight:900}
 .btn-primary{background:var(--purple);color:white}
 .btn-primary:hover{background:#3b188f}
 .btn-light{background:#eee9fa;color:#4e28a7}
 .btn-danger{background:#fff0f0;color:#b52e3c}
 .hidden{display:none!important}
-
-/* NEW CANVA-STYLE WORKSPACE */
-.editor-body{
- display:grid;
- grid-template-columns:62px 220px minmax(0,1fr) 245px;
- min-height:700px;
- background:#eeecf4;
-}
-.tool-rail{
- background:#211936;
- padding:13px 7px;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:9px;
-}
-.rail-btn{
- width:47px;height:48px;
- border:0;border-radius:10px;
- background:transparent;color:#d9d0ed;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- gap:3px;font-size:19px;
-}
+.editor-body{display:grid;grid-template-columns:62px 225px minmax(0,1fr) 250px;min-height:720px;background:#eeecf4}
+.tool-rail{background:#211936;padding:13px 7px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.rail-btn{width:47px;height:48px;border:0;border-radius:10px;background:transparent;color:#d9d0ed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:19px}
 .rail-btn span{font-size:8px;font-weight:800}
 .rail-btn.active,.rail-btn:hover{background:#563bd1;color:#fff}
-.left-sidebar{
- min-width:0;background:#fff;
- border-right:1px solid var(--line);
- padding:17px 13px;
- overflow-y:auto;
-}
-.right-sidebar{
- min-width:0;background:#fff;
- border-left:1px solid var(--line);
- padding:17px 13px;
- overflow-y:auto;
-}
+.left-sidebar,.right-sidebar{min-width:0;background:#fff;padding:17px 13px;overflow-y:auto}
+.left-sidebar{border-right:1px solid var(--line)}
+.right-sidebar{border-left:1px solid var(--line)}
 .sidebar-title{font-size:12px;font-weight:900;margin:0 0 13px}
 .tool-panel-title{font-size:15px;font-weight:900;margin:0 0 5px}
 .tool-panel-sub{font-size:10px;color:var(--muted);line-height:1.6;margin:0 0 17px}
-.field{margin-bottom:11px}
+.field{margin-bottom:11px;min-width:0}
 .field label{display:block;font-size:10px;font-weight:900;color:#5b536e;margin-bottom:6px}
-.field input:not([type=color]):not([type=range]),.field select,.field textarea{
- width:100%;min-width:0;border:1px solid #ded8e9;
- border-radius:7px;padding:9px;font-size:11px;
- outline:none;background:#fff;color:#28213d
-}
+.field input:not([type=color]):not([type=range]),.field select,.field textarea{width:100%;min-width:0;border:1px solid #ded8e9;border-radius:7px;padding:9px;font-size:11px;outline:none;background:#fff;color:#28213d}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}
 .field textarea{min-height:65px;resize:vertical}
 .field input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-radius:7px;padding:2px}
@@ -133,34 +97,20 @@ header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid 
 .button-row{display:flex;gap:7px;flex-wrap:wrap}
 .button-row .btn{flex:1}
 .tool-section{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:13px}
-.layer-list{display:flex;flex-direction:column;gap:5px;max-height:250px;overflow:auto;margin:10px 0}
+.layer-list{display:flex;flex-direction:column;gap:5px;max-height:260px;overflow:auto;margin:10px 0}
 .layer-item{width:100%;display:flex;gap:7px;align-items:center;padding:9px;background:white;border:1px solid var(--line);border-radius:7px;text-align:left;font-size:10px;font-weight:800}
 .layer-item.active{border-color:var(--purple);background:#f1ecff;color:var(--purple)}
 .layer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .layer-actions{display:flex;gap:5px;flex-wrap:wrap}
 .layer-actions button{border:0;padding:8px;border-radius:6px;background:#eee9fa;color:#4e28a7;font-size:9px;font-weight:900}
 .layer-actions .danger{background:#fff0f0;color:#b52e3c}
-.canvas-area{
- min-width:0;padding:18px;
- display:flex;flex-direction:column;
- background:#eeecf4;
-}
+.canvas-area{min-width:0;padding:18px;display:flex;flex-direction:column;background:#eeecf4}
 .canvas-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
 .canvas-toolbar strong{font-size:13px}
 .canvas-toolbar small{font-size:9px;color:var(--muted)}
-.canvas-stage{
- flex:1;min-height:520px;
- display:flex;justify-content:center;align-items:center;
- padding:20px;border-radius:11px;overflow:auto;
- background-color:#e9e6f0;
- background-image:radial-gradient(#c8c2d6 1px,transparent 1px);
- background-size:16px 16px
-}
+.canvas-stage{flex:1;min-height:520px;display:flex;justify-content:center;align-items:center;padding:20px;border-radius:11px;overflow:auto;background-color:#e9e6f0;background-image:radial-gradient(#c8c2d6 1px,transparent 1px);background-size:16px 16px}
 .canvas-holder{width:100%;max-width:490px;line-height:0;position:relative}
-#posterCanvas{
- width:100%;height:auto;display:block;background:white;
- box-shadow:0 10px 35px #211a3840;touch-action:none;
-}
+#posterCanvas{width:100%;height:auto;display:block;background:white;box-shadow:0 10px 35px #211a3840;touch-action:none}
 .canvas-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;color:#817a92;font-size:9px}
 .status{font-size:10px;color:#625b78;min-height:17px;margin-top:8px}
 .property-empty{padding:16px;border:1px dashed #d8d0e7;border-radius:8px;background:#faf9fc;color:#888197;font-size:10px;line-height:1.7;text-align:center}
@@ -178,64 +128,42 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 .footer-links{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;font-size:11px;font-weight:700;margin-top:12px}
 .footer-brand{font-size:23px;font-weight:900;color:#b9a2ff}
 .footer-brand span{color:white}
-
-@media(max-width:1100px){
- .editor-body{grid-template-columns:55px 190px minmax(0,1fr)}
- .right-sidebar{grid-column:2/4;border-left:0;border-top:1px solid var(--line)}
- .right-sidebar .properties-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
- .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
+@media(max-width:1150px){.editor-body{grid-template-columns:55px 200px minmax(0,1fr)}.right-sidebar{grid-column:2/4;border-left:0;border-top:1px solid var(--line)}.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){
- .nav{align-items:flex-start;flex-direction:column;padding:11px 14px}
- .brand{font-size:22px}.navlinks{gap:12px;font-size:10px}
- .hero{padding:35px 14px}.hero h1{font-size:31px}.hero p{font-size:12px}
- .container{padding:0 10px;margin:20px auto}.section-title{font-size:19px}
- .category-block{padding:9px;border-radius:12px}.category-heading{padding:12px;border-radius:9px}
- .category-heading h3{font-size:13px}
- .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .template-info{padding:8px}.template-info strong{font-size:10px}
- .customize-btn{font-size:9px;padding:8px 3px}
- .editor-body{grid-template-columns:48px minmax(0,1fr);min-height:0}
- .tool-rail{grid-column:1;grid-row:1/4;padding:9px 4px;gap:7px}
- .rail-btn{width:39px;height:45px;font-size:17px}
- .left-sidebar{grid-column:2;grid-row:1;border-right:0;border-bottom:1px solid var(--line);padding:13px}
- .canvas-area{grid-column:2;grid-row:2;padding:10px}
- .right-sidebar{grid-column:2;grid-row:3;padding:13px;border-top:1px solid var(--line)}
- .canvas-stage{min-height:340px;padding:8px}
- .canvas-holder{max-width:100%}
- .right-sidebar .properties-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
- .editor-topbar{padding:11px}
- .guide-grid{grid-template-columns:1fr}
- .info-section{padding:16px}
+.nav{align-items:flex-start;flex-direction:column;padding:11px 14px}.brand{font-size:22px}.navlinks{gap:12px;font-size:10px}
+.hero{padding:35px 14px}.hero h1{font-size:31px}.hero p{font-size:12px}
+.container{padding:0 10px;margin:20px auto}.section-title{font-size:19px}
+.category-block{padding:9px;border-radius:12px}.category-heading{padding:12px;border-radius:9px}.category-heading h3{font-size:13px}
+.template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.template-info{padding:8px}.template-info strong{font-size:10px}.customize-btn{font-size:9px;padding:8px 3px}
+.editor-body{grid-template-columns:48px minmax(0,1fr);min-height:0}
+.tool-rail{grid-column:1;grid-row:1/4;padding:9px 4px;gap:7px}
+.rail-btn{width:39px;height:45px;font-size:17px}
+.left-sidebar{grid-column:2;grid-row:1;border-right:0;border-bottom:1px solid var(--line);padding:13px}
+.canvas-area{grid-column:2;grid-row:2;padding:10px}
+.right-sidebar{grid-column:2;grid-row:3;padding:13px;border-top:1px solid var(--line)}
+.canvas-stage{min-height:340px;padding:8px}.canvas-holder{max-width:100%}
+.right-sidebar .properties-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.editor-topbar{padding:11px}.guide-grid{grid-template-columns:1fr}.info-section{padding:16px}
 }
 </style>
 </head>
 <body>
-
 <header>
 <nav class="nav">
 <a class="brand" href="/">Design <span>Dost</span></a>
 <div class="navlinks">
-<a href="#templates">Templates</a>
-<a href="#editorSection">Poster Editor</a>
-<a href="#guides">Design Guides</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
+<a href="#templates">Templates</a><a href="#editorSection">Poster Editor</a><a href="#guides">Design Guides</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 </div>
 </nav>
 </header>
-
 <section class="hero">
 <div class="hero-inner">
 <div class="hero-tag">YOUR FREE ONLINE DESIGN STUDIO</div>
 <h1>Design Dost – Create Beautiful Posters</h1>
 <p>Choose from 25 creative poster templates. Customize text, images and colors to create professional Urdu and English designs for your business, shop, academy or social media.</p>
-<div class="hero-points">
-<span>✦ 25 Unique Templates</span><span>✦ Easy Customization</span><span>✦ Urdu & English</span><span>✦ Download PNG</span>
-</div>
+<div class="hero-points"><span>✦ 25 Unique Templates</span><span>✦ Easy Customization</span><span>✦ Urdu & English</span><span>✦ Download PNG</span></div>
 </div>
 </section>
-
 <main class="container">
 <section id="templates">
 <div class="section-heading">
@@ -244,7 +172,6 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 </div>
 <div class="gallery" id="gallery"></div>
 </section>
-
 <section id="editorSection">
 <div class="section-heading">
 <div><h2 class="section-title">Poster Design Studio</h2><p class="section-sub">Customize your selected template and download your poster.</p></div>
@@ -254,33 +181,26 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 <div class="editor-topbar">
 <div class="editor-title">Design <span>Dost</span> / Creative Studio</div>
 <div class="editor-actions">
+<button class="btn btn-light" id="undoBtn" type="button">↶ Undo</button>
+<button class="btn btn-light" id="redoBtn" type="button">↷ Redo</button>
 <button class="btn btn-light" id="resetBtn" type="button">↺ Reset</button>
 <button class="btn btn-primary" id="downloadBtn" type="button">↓ Download PNG</button>
 </div>
 </div>
-
 <div class="editor-body">
-
-<!-- LEFT TOOL RAIL -->
 <div class="tool-rail">
 <button class="rail-btn active" data-tool="design" type="button">🎨<span>Design</span></button>
 <button class="rail-btn" data-tool="text" type="button">T<span>Text</span></button>
 <button class="rail-btn" data-tool="layers" type="button">▤<span>Layers</span></button>
 <button class="rail-btn" data-tool="uploads" type="button">▧<span>Uploads</span></button>
 </div>
-
-<!-- CONTEXTUAL TOOL PANEL -->
 <aside class="left-sidebar">
-
 <div id="designTools">
-<h3 class="tool-panel-title">Design</h3>
-<p class="tool-panel-sub">Choose your layout, size, language and brand colors.</p>
+<h3 class="tool-panel-title">Design</h3><p class="tool-panel-sub">Choose your layout, size, language and brand colors.</p>
 <div class="tool-section">
 <h3 class="sidebar-title">Poster Setup</h3>
 <div class="field"><label for="templateSelect">Selected Template</label><select id="templateSelect"></select></div>
-<div class="field"><label for="posterSize">Poster Size</label><select id="posterSize">
-<option value="portrait">Portrait - 1080 × 1350</option><option value="square">Square - 1080 × 1080</option><option value="story">Story - 1080 × 1920</option><option value="landscape">Landscape - 1200 × 628</option>
-</select></div>
+<div class="field"><label for="posterSize">Poster Size</label><select id="posterSize"><option value="portrait">Portrait - 1080 × 1350</option><option value="square">Square - 1080 × 1080</option><option value="story">Story - 1080 × 1920</option><option value="landscape">Landscape - 1200 × 628</option></select></div>
 <div class="field"><label for="language">Text Language</label><select id="language"><option value="en">English</option><option value="ur">Urdu</option></select></div>
 </div>
 <div class="tool-section">
@@ -288,105 +208,62 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 <div class="field"><label for="brandName">Business Name</label><input id="brandName" value="YOUR BRAND NAME" maxlength="45"></div>
 <div class="field"><label for="mainTitle">Main Heading</label><input id="mainTitle" value="SPECIAL OFFER" maxlength="55"></div>
 <div class="field"><label for="description">Description</label><textarea id="description" maxlength="150">Quality products and excellent service. Visit us today!</textarea></div>
-<div class="two">
-<div class="field"><label for="offer">Offer / Price</label><input id="offer" value="20% OFF" maxlength="25"></div>
-<div class="field"><label for="contact">Contact</label><input id="contact" value="0300 0000000" maxlength="25"></div>
-</div>
+<div class="two"><div class="field"><label for="offer">Offer / Price</label><input id="offer" value="20% OFF" maxlength="25"></div><div class="field"><label for="contact">Contact</label><input id="contact" value="0300 0000000" maxlength="25"></div></div>
 </div>
 <div class="tool-section">
 <h3 class="sidebar-title">Colors & Fonts</h3>
-<div class="two">
-<div class="field"><label for="primaryColor">Main Color</label><input type="color" id="primaryColor" value="#087c59"></div>
-<div class="field"><label for="accentColor">Accent Color</label><input type="color" id="accentColor" value="#d8f4e7"></div>
-</div>
-<div class="field"><label for="fontSelect">Font Style</label><select id="fontSelect">
-<option value="Inter">Modern</option><option value="Arial">Classic</option><option value="Georgia">Elegant</option><option value="Noto Nastaliq Urdu">Urdu Nastaliq</option><option value="Noto Sans Arabic">Arabic / Urdu Sans</option>
-</select></div>
+<div class="two"><div class="field"><label for="primaryColor">Main Color</label><input type="color" id="primaryColor" value="#087c59"></div><div class="field"><label for="accentColor">Accent Color</label><input type="color" id="accentColor" value="#d8f4e7"></div></div>
+<div class="field"><label for="fontSelect">Font Style</label><select id="fontSelect"><option value="Inter">Modern</option><option value="Arial">Classic</option><option value="Georgia">Elegant</option><option value="Noto Nastaliq Urdu">Urdu Nastaliq</option><option value="Noto Sans Arabic">Arabic / Urdu Sans</option></select></div>
 </div>
 </div>
-
 <div id="textTools" class="hidden">
-<h3 class="tool-panel-title">Text & Elements</h3>
-<p class="tool-panel-sub">Add new text or image elements to your design.</p>
+<h3 class="tool-panel-title">Text & Elements</h3><p class="tool-panel-sub">Add text, shapes and images to your design.</p>
 <div class="button-row"><button class="btn btn-primary" id="addTextBtn" type="button">+ Add Text</button></div>
-<div class="button-row" style="margin-top:8px"><button class="btn btn-light" id="addImageBtn" type="button">+ Add Image</button></div>
-<p class="hint">Select an element on the poster to edit it. Drag it to move it.</p>
+<div class="button-row" style="margin-top:8px"><button class="btn btn-light" id="addImageBtn" type="button">+ Add Image</button><button class="btn btn-light" id="addShapeBtn" type="button">+ Add Shape</button></div>
+<p class="hint">Select an element on the poster to edit it. Drag to move it and use the corner handle to resize.</p>
 </div>
-
 <div id="layersTools" class="hidden">
-<h3 class="tool-panel-title">Layers</h3>
-<p class="tool-panel-sub">Manage the elements in your poster.</p>
+<h3 class="tool-panel-title">Layers</h3><p class="tool-panel-sub">Manage the elements in your poster.</p>
 <div class="layer-list" id="layerList"></div>
-<div class="layer-actions">
-<button id="moveUpBtn" type="button">↑ Forward</button>
-<button id="moveDownBtn" type="button">↓ Backward</button>
-<button id="deleteLayerBtn" class="danger" type="button">Delete</button>
+<div class="layer-actions"><button id="moveUpBtn" type="button">↑ Forward</button><button id="moveDownBtn" type="button">↓ Backward</button><button id="deleteLayerBtn" class="danger" type="button">Delete</button></div>
 </div>
-</div>
-
 <div id="uploadsTools" class="hidden">
-<h3 class="tool-panel-title">Uploads</h3>
-<p class="tool-panel-sub">Add your own photos and business logo.</p>
+<h3 class="tool-panel-title">Uploads</h3><p class="tool-panel-sub">Add your own photos and business logo. Files stay in your browser.</p>
 <div class="field"><label for="photoUpload">Main Photo</label><input type="file" id="photoUpload" accept="image/*"><div class="file-note">Your selected photo stays in your browser.</div></div>
 <div class="field"><label for="logoUpload">Business Logo</label><input type="file" id="logoUpload" accept="image/*"></div>
 </div>
-
 </aside>
-
-<!-- MAIN CANVAS -->
 <section class="canvas-area">
-<div class="canvas-toolbar">
-<div><strong>Poster Canvas</strong><br><small>Tap an element to select · Drag to move · Use properties to resize</small></div>
-<small>LIVE PREVIEW</small>
-</div>
-<div class="canvas-stage">
-<div class="canvas-holder"><canvas id="posterCanvas" width="1080" height="1350"></canvas></div>
-</div>
+<div class="canvas-toolbar"><div><strong>Poster Canvas</strong><br><small>Tap an element to select · Drag to move · Use properties to resize</small></div><small>LIVE PREVIEW</small></div>
+<div class="canvas-stage"><div class="canvas-holder"><canvas id="posterCanvas" width="1080" height="1350"></canvas></div></div>
 <div class="canvas-footer"><span>Design Dost Creative Workspace</span><span>PNG Export Ready</span></div>
 <div class="status" id="statusMessage" aria-live="polite"></div>
 </section>
-
-<!-- RIGHT PROPERTIES PANEL -->
 <aside class="right-sidebar">
 <h3 class="sidebar-title">Element Properties</h3>
 <div id="noLayerSelected" class="property-empty">Select a text, image or shape layer on the canvas or from the Layers tab to edit its properties.</div>
 <div id="layerControls" class="hidden">
 <div class="field"><label for="layerText">Text Content</label><textarea id="layerText"></textarea></div>
 <div class="properties-grid">
-<div class="two">
-<div class="field"><label for="layerColor">Element Color</label><input type="color" id="layerColor" value="#ffffff"></div>
-<div class="field"><label for="layerFontSize">Font Size</label><input type="number" id="layerFontSize" min="12" max="180" value="50"></div>
-</div>
-<div class="two">
-<div class="field"><label for="layerWidth">Width (%)</label><input type="range" id="layerWidth" min="5" max="100" value="50"></div>
-<div class="field"><label for="layerHeight">Height (%)</label><input type="range" id="layerHeight" min="3" max="100" value="15"></div>
-</div>
-<div class="two">
-<div class="field"><label for="layerX">Horizontal (%)</label><input type="range" id="layerX" min="0" max="100" value="50"></div>
-<div class="field"><label for="layerY">Vertical (%)</label><input type="range" id="layerY" min="0" max="100" value="50"></div>
-</div>
+<div class="two"><div class="field"><label for="layerColor">Element Color</label><input type="color" id="layerColor" value="#ffffff"></div><div class="field"><label for="layerFontSize">Font Size</label><input type="number" id="layerFontSize" min="12" max="180" value="50"></div></div>
+<div class="two"><div class="field"><label for="layerWidth">Width (%)</label><input type="range" id="layerWidth" min="5" max="100" value="50"></div><div class="field"><label for="layerHeight">Height (%)</label><input type="range" id="layerHeight" min="3" max="100" value="15"></div></div>
+<div class="two"><div class="field"><label for="layerX">Horizontal (%)</label><input type="range" id="layerX" min="0" max="100" value="50"></div><div class="field"><label for="layerY">Vertical (%)</label><input type="range" id="layerY" min="0" max="100" value="50"></div></div>
 <div class="field"><label for="layerImageUpload">Replace Selected Image</label><input type="file" id="layerImageUpload" accept="image/*"></div>
+<div class="field"><label for="layerAlign">Text Alignment</label><select id="layerAlign"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div>
 </div>
 <p class="hint">Use the sliders to adjust position and size precisely.</p>
 </div>
 </aside>
-
 </div>
 </div>
 </section>
-
 <section class="info-section">
 <h2>How to Create a Poster with Design Dost</h2>
 <p>Design Dost is a free online poster maker that helps individuals, shop owners, students and small businesses create promotional graphics without complicated design software.</p>
-<ol>
-<li>Choose a category from the 25 professional templates.</li><li>Click Customize on the design you like.</li><li>Enter your business name, heading, description, offer and contact information.</li><li>Upload your own product photograph or logo.</li><li>Adjust the colors, text and individual design elements.</li><li>Download your completed poster as a PNG image.</li>
-</ol>
-<h3>Poster Sizes Available</h3>
-<p>Design Dost supports portrait, square, story and landscape poster formats for common social media and promotional uses.</p>
-<h3>Privacy-Friendly Editing</h3>
-<p>Photo and logo selections are processed in your browser for poster creation. Your selected personal images are not uploaded to our website through this editor. Built-in template photographs require an internet connection.</p>
+<ol><li>Choose a category from the 25 professional templates.</li><li>Click Customize on the design you like.</li><li>Enter your business name, heading, description, offer and contact information.</li><li>Upload your own product photograph or logo.</li><li>Adjust the colors, text and individual design elements.</li><li>Download your completed poster as a PNG image.</li></ol>
+<h3>Poster Sizes Available</h3><p>Design Dost supports portrait, square, story and landscape poster formats for common social media and promotional uses.</p>
+<h3>Privacy-Friendly Editing</h3><p>Photo and logo selections are processed in your browser for poster creation. Your selected personal images are not uploaded to our website through this editor. Built-in template photographs require an internet connection.</p>
 </section>
-
 <section class="info-section" id="guides">
 <h2>Poster Design Guides</h2><p>Learn how to create better promotional designs with our practical guides.</p>
 <div class="guide-grid">
@@ -395,14 +272,12 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 </div>
 </section>
 </main>
-
 <footer>
 <div class="footer-brand">Design <span>Dost</span></div>
 <p>Your free online design studio for Urdu and English promotional posters.</p>
 <div class="footer-links"><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms & Conditions</a></div>
 <p>© <span id="year"></span> Design Dost. All rights reserved.</p>
 </footer>
-
 <script>
 "use strict";
 const templates=[
@@ -432,25 +307,18 @@ const templates=[
 {cat:"Business & Sale",name:"Premium Deal",layout:"business4",photo:"photo-1556742049-0cfed4f6a45d",primary:"#252c79",accent:"#ffe05c",title:"PREMIUM DEAL",offer:"BUY NOW",sub:"Best Quality • Best Price",tag:"PREMIUM"},
 {cat:"Business & Sale",name:"Big Discount Sale",layout:"business5",photo:"photo-1556740758-90de374c12ad",primary:"#5420bd",accent:"#ffdf4d",title:"BIG DISCOUNT SALE",offer:"FLAT 60% OFF",sub:"Don't Miss Out",tag:"DISCOUNT"}
 ];
-
 const $=id=>document.getElementById(id);
 const canvas=$("posterCanvas"),ctx=canvas.getContext("2d");
 const sizes={portrait:[1080,1350],square:[1080,1080],story:[1080,1920],landscape:[1200,628]};
-const categories=[
-{name:"Pharmacy & Medical",className:"pharmacy"},
-{name:"Food & Restaurant",className:"food"},
-{name:"Clothing & Fashion",className:"fashion"},
-{name:"Education & Academy",className:"education"},
-{name:"Business & Sale",className:"business"}
-];
-let selectedIndex=0,builtImage=null,uploadedPhoto=null,logoImage=null,layers=[],selectedLayerId=null,nextLayerId=1,imageCache={},dragging=false,dragStart=null;
-
+const categories=[{name:"Pharmacy & Medical",className:"pharmacy"},{name:"Food & Restaurant",className:"food"},{name:"Clothing & Fashion",className:"fashion"},{name:"Education & Academy",className:"education"},{name:"Business & Sale",className:"business"}];
+let selectedIndex=0,builtImage=null,uploadedPhoto=null,logoImage=null,layers=[],selectedLayerId=null,nextLayerId=1,imageCache={},dragging=false,dragStart=null,undoStack=[],redoStack=[],historyLock=false;
 function imageUrl(id,width=700){return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+width+"&q=82"}
 function loadImage(url){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Image could not be loaded"));img.src=url})}
 function getImage(id){if(imageCache[id])return Promise.resolve(imageCache[id]);return loadImage(imageUrl(id,1200)).then(img=>(imageCache[id]=img))}
-function currentTemplate(){return templates[selectedIndex]}
+function currentTemplate(){const t=templates[selectedIndex];return {...t,primary:$("primaryColor").value||t.primary,accent:$("accentColor").value||t.accent}}
 function setStatus(s){$("statusMessage").textContent=s}
-
+function snapshot(){if(historyLock)return;undoStack.push(JSON.stringify({layers:layers.map(l=>({...l,image:null})),selectedLayerId}));if(undoStack.length>30)undoStack.shift();redoStack=[];updateHistoryButtons()}
+function updateHistoryButtons(){$("undoBtn").disabled=!undoStack.length;$("redoBtn").disabled=!redoStack.length}
 function renderGallery(){
  const gallery=$("gallery");gallery.innerHTML="";
  categories.forEach(cat=>{
@@ -465,7 +333,7 @@ function renderGallery(){
    const card=document.createElement("article");card.className="template-card";
    const imageBox=document.createElement("div");imageBox.className="template-image";
    const preview=document.createElement("canvas");preview.width=480;preview.height=600;
-   drawTemplate(preview.getContext("2d"),preview.width,preview.height,t,null);
+   drawTemplate(preview.getContext("2d"),480,600,t,null);
    const number=document.createElement("span");number.className="template-number";number.textContent="DESIGN "+String((i%5)+1).padStart(2,"0");
    imageBox.append(preview,number);
    const info=document.createElement("div");info.className="template-info";
@@ -477,12 +345,10 @@ function renderGallery(){
   block.append(heading,grid);gallery.appendChild(block);
  });
 }
-
 function drawCover(c,img,x,y,w,h){
  if(!img)return;
  const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale;
- c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
- c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);c.restore();
+ c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);c.restore();
 }
 function round(c,x,y,w,h,r,color){
  c.fillStyle=color;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();c.fill();
@@ -491,454 +357,267 @@ function drawText(c,text,x,y,max,font,color,align="left"){
  c.save();c.fillStyle=color;c.font=font;c.textAlign=align;c.textBaseline="top";
  const words=String(text||"").split(/\s+/);let line="",yy=y;
  const size=parseFloat(font.match(/\d+/)?.[0]||30);
- words.forEach(word=>{
-  const test=line?line+" "+word:word;
-  if(c.measureText(test).width>max&&line){c.fillText(line,x,yy,max);line=word;yy+=size*1.2}else line=test;
- });
+ words.forEach(word=>{const test=line?line+" "+word:word;if(c.measureText(test).width>max&&line){c.fillText(line,x,yy,max);line=word;yy+=size*1.2}else line=test});
  if(line)c.fillText(line,x,yy,max);c.restore();
 }
 function drawTemplate(c,W,H,t,photo){
- const p=t.primary,a=t.accent;
- c.clearRect(0,0,W,H);c.fillStyle="#fff";c.fillRect(0,0,W,H);
- const scale=W/480;
- const photoBox=(x,y,w,h)=>{if(photo)drawCover(c,photo,x*scale,y*scale,w*scale,h*scale)};
+ const p=t.primary,a=t.accent;c.clearRect(0,0,W,H);c.fillStyle="#fff";c.fillRect(0,0,W,H);
+ const scale=W/480,photoBox=(x,y,w,h)=>{if(photo)drawCover(c,photo,x*scale,y*scale,w*scale,h*scale)};
  const text=(s,x,y,max,size,color,align="left",weight=900)=>drawText(c,s,x*scale,y*scale,max*scale,weight+" "+(size*scale)+"px Inter,Arial,sans-serif",color,align);
  c.save();
  if(t.layout==="medical"){
-  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(230,0,250,420);
-  round(c,0,0,255,600,0,"#f2fff8");c.fillStyle=p;c.fillRect(0,0,480,14);
-  text("YOUR HEALTH",24,65,210,34,p);text("IS OUR",24,105,210,34,p);text("PRIORITY",24,145,210,34,p);
-  round(c,25,255,165,92,18,a);text("20% OFF",107,279,150,34,"#18251e","center");
-  round(c,0,480,480,120,0,p);text("TRUSTED CARE • BETTER LIFE",240,520,420,18,"#fff","center");
+  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(230,0,250,420);round(c,0,0,255,600,0,"#f2fff8");c.fillStyle=p;c.fillRect(0,0,480,14);text("YOUR HEALTH",24,65,210,34,p);text("IS OUR",24,105,210,34,p);text("PRIORITY",24,145,210,34,p);round(c,25,255,165,92,18,a);text("20% OFF",107,279,150,34,"#18251e","center");round(c,0,480,480,120,0,p);text("TRUSTED CARE • BETTER LIFE",240,520,420,18,"#fff","center");
  }else if(t.layout==="medical2"){
-  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(0,255,480,230);
-  text("STAY HEALTHY",24,45,430,37,p);text("STAY HAPPY",24,88,430,37,p);
-  ["✓ Expert Doctors","✓ Quality Medicine","✓ Affordable Prices"].forEach((s,i)=>text(s,35,155+i*30,420,17,"#245d45"));
-  round(c,80,510,320,55,25,p);text("GET WELL SOON",240,526,300,19,"#fff","center");
+  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(0,255,480,230);text("STAY HEALTHY",24,45,430,37,p);text("STAY HAPPY",24,88,430,37,p);["✓ Expert Doctors","✓ Quality Medicine","✓ Affordable Prices"].forEach((s,i)=>text(s,35,155+i*30,420,17,"#245d45"));round(c,80,510,320,55,25,p);text("GET WELL SOON",240,526,300,19,"#fff","center");
  }else if(t.layout==="medical3"){
-  c.fillStyle="#eaf7f3";c.fillRect(0,0,W,H);photoBox(0,0,480,345);
-  c.fillStyle=p;c.fillRect(0,345,480,255);text("MEDICAL CARE",240,390,440,38,"#fff","center");
-  text("FOR A BETTER LIFE",240,445,440,23,a,"center");round(c,150,510,180,55,25,"#fff");text("BOOK NOW",240,526,170,19,p,"center");
+  c.fillStyle="#eaf7f3";c.fillRect(0,0,W,H);photoBox(0,0,480,345);c.fillStyle=p;c.fillRect(0,345,480,255);text("MEDICAL CARE",240,390,440,38,"#fff","center");text("FOR A BETTER LIFE",240,445,440,23,a,"center");round(c,150,510,180,55,25,"#fff");text("BOOK NOW",240,526,170,19,p,"center");
  }else if(t.layout==="medical4"){
-  c.fillStyle=p;c.fillRect(0,0,W,H);photoBox(0,300,480,230);
-  text("PHARMACY",24,48,430,32,"#fff");text("SPECIAL OFFER",24,88,430,36,"#fff");
-  round(c,25,165,245,100,15,a);text("30% OFF",147,193,220,40,p,"center");
-  text("QUALITY MEDICINES",240,550,440,20,"#fff","center");
+  c.fillStyle=p;c.fillRect(0,0,W,H);photoBox(0,300,480,230);text("PHARMACY",24,48,430,32,"#fff");text("SPECIAL OFFER",24,88,430,36,"#fff");round(c,25,165,245,100,15,a);text("30% OFF",147,193,220,40,p,"center");text("QUALITY MEDICINES",240,550,440,20,"#fff","center");
  }else if(t.layout==="medical5"){
-  c.fillStyle="#e5f8ee";c.fillRect(0,0,W,H);photoBox(210,0,270,420);
-  c.fillStyle=p;c.fillRect(0,420,480,180);
-  text("HEALTH FIRST",22,65,420,39,p);text("ALWAYS",22,110,420,39,p);
-  text("YOUR HEALTH IS OUR MISSION",240,475,440,18,"#fff","center");
-  round(c,85,520,310,48,22,a);text("HEALTHCARE YOU TRUST",240,534,290,16,p,"center");
+  c.fillStyle="#e5f8ee";c.fillRect(0,0,W,H);photoBox(210,0,270,420);c.fillStyle=p;c.fillRect(0,420,480,180);text("HEALTH FIRST",22,65,420,39,p);text("ALWAYS",22,110,420,39,p);text("YOUR HEALTH IS OUR MISSION",240,475,440,18,"#fff","center");round(c,85,520,310,48,22,a);text("HEALTHCARE YOU TRUST",240,534,290,16,p,"center");
  }else if(t.layout==="food"){
-  c.fillStyle="#fff0d4";c.fillRect(0,0,W,H);photoBox(0,185,480,310);
-  text("DELICIOUS",22,40,430,43,"#321a10");text("FOOD",22,88,430,43,"#321a10");
-  round(c,20,135,245,55,25,"#d52220");text("UP TO 40% OFF",142,151,225,20,"#fff","center");
-  c.fillStyle=p;c.fillRect(0,500,480,100);text("TASTE THE DIFFERENCE",240,535,440,19,"#fff","center");
+  c.fillStyle="#fff0d4";c.fillRect(0,0,W,H);photoBox(0,185,480,310);text("DELICIOUS",22,40,430,43,"#321a10");text("FOOD",22,88,430,43,"#321a10");round(c,20,135,245,55,25,"#d52220");text("UP TO 40% OFF",142,151,225,20,"#fff","center");c.fillStyle=p;c.fillRect(0,500,480,100);text("TASTE THE DIFFERENCE",240,535,440,19,"#fff","center");
  }else if(t.layout==="food2"){
-  c.fillStyle="#45180e";c.fillRect(0,0,W,H);photoBox(0,240,480,270);
-  text("PIZZA",20,40,440,55,a);text("SPECIAL",20,100,440,48,a);
-  round(c,20,170,300,65,5,"#ffdc25");text("BUY 1 GET 1 FREE",170,187,280,25,"#23150d","center");
-  text("FRESH • HOT • DELICIOUS",240,545,440,18,"#fff","center");
+  c.fillStyle="#45180e";c.fillRect(0,0,W,H);photoBox(0,240,480,270);text("PIZZA",20,40,440,55,a);text("SPECIAL",20,100,440,48,a);round(c,20,170,300,65,5,"#ffdc25");text("BUY 1 GET 1 FREE",170,187,280,25,"#23150d","center");text("FRESH • HOT • DELICIOUS",240,545,440,18,"#fff","center");
  }else if(t.layout==="food3"){
-  c.fillStyle="#fff3d9";c.fillRect(0,0,W,H);photoBox(0,0,480,340);
-  c.fillStyle=p;c.fillRect(0,340,480,260);text("RESTAURANT",240,380,440,32,"#fff","center");text("MENU",240,420,440,42,a,"center");
-  round(c,125,505,230,55,25,"#fff");text("EXPLORE NOW",240,522,210,18,p,"center");
+  c.fillStyle="#fff3d9";c.fillRect(0,0,W,H);photoBox(0,0,480,340);c.fillStyle=p;c.fillRect(0,340,480,260);text("RESTAURANT",240,380,440,32,"#fff","center");text("MENU",240,420,440,42,a,"center");round(c,125,505,230,55,25,"#fff");text("EXPLORE NOW",240,522,210,18,p,"center");
  }else if(t.layout==="food4"){
-  c.fillStyle="#51190f";c.fillRect(0,0,W,H);photoBox(0,230,480,280);
-  text("FOOD",20,40,440,48,a);text("FESTIVAL",20,95,440,48,"#fff");
-  round(c,20,165,300,50,20,p);text("ENJOY GREAT TASTE",170,179,280,17,"#fff","center");
-  text("50% OFF",240,535,440,40,a,"center");
+  c.fillStyle="#51190f";c.fillRect(0,0,W,H);photoBox(0,230,480,280);text("FOOD",20,40,440,48,a);text("FESTIVAL",20,95,440,48,"#fff");round(c,20,165,300,50,20,p);text("ENJOY GREAT TASTE",170,179,280,17,"#fff","center");text("50% OFF",240,535,440,40,a,"center");
  }else if(t.layout==="food5"){
-  c.fillStyle="#fff0cf";c.fillRect(0,0,W,H);photoBox(160,0,320,420);
-  text("CHEF'S",20,55,280,42,p);text("CHOICE",20,105,280,42,p);
-  round(c,20,190,200,62,20,a);text("SPECIAL FOOD",120,209,180,17,p,"center");
-  c.fillStyle=p;c.fillRect(0,465,480,135);text("GOOD FOOD • GOOD MOOD",240,515,450,20,"#fff","center");
+  c.fillStyle="#fff0cf";c.fillRect(0,0,W,H);photoBox(160,0,320,420);text("CHEF'S",20,55,280,42,p);text("CHOICE",20,105,280,42,p);round(c,20,190,200,62,20,a);text("SPECIAL FOOD",120,209,180,17,p,"center");c.fillStyle=p;c.fillRect(0,465,480,135);text("GOOD FOOD • GOOD MOOD",240,515,450,20,"#fff","center");
  }else if(t.layout==="fashion"){
-  c.fillStyle="#ffe8f2";c.fillRect(0,0,W,H);photoBox(185,0,295,600);
-  text("NEW",20,55,230,45,p);text("COLLECTION",20,105,230,36,p);
-  round(c,20,200,180,80,"#c91857");text("UP TO",110,211,160,15,"#fff","center");text("50% OFF",110,235,165,28,"#fff","center");
-  text("TRENDY • STYLISH • YOU",240,540,440,16,p,"center");
+  c.fillStyle="#ffe8f2";c.fillRect(0,0,W,H);photoBox(185,0,295,600);text("NEW",20,55,230,45,p);text("COLLECTION",20,105,230,36,p);round(c,20,200,180,80,"#c91857");text("UP TO",110,211,160,15,"#fff","center");text("50% OFF",110,235,165,28,"#fff","center");text("TRENDY • STYLISH • YOU",240,540,440,16,p,"center");
  }else if(t.layout==="fashion2"){
-  c.fillStyle="#fce1ee";c.fillRect(0,0,W,H);photoBox(0,210,480,300);
-  text("FASHION",20,35,440,45,p);text("SALE",20,85,440,45,p);
-  round(c,20,145,270,55,p);text("FLAT 40% OFF",155,160,250,23,"#fff","center");
-  text("DRESS BETTER",240,535,440,22,"#321a28","center");
+  c.fillStyle="#fce1ee";c.fillRect(0,0,W,H);photoBox(0,210,480,300);text("FASHION",20,35,440,45,p);text("SALE",20,85,440,45,p);round(c,20,145,270,55,p);text("FLAT 40% OFF",155,160,250,23,"#fff","center");text("DRESS BETTER",240,535,440,22,"#321a28","center");
  }else if(t.layout==="fashion3"){
-  c.fillStyle="#f8e1ef";c.fillRect(0,0,W,H);photoBox(185,0,295,480);
-  text("STYLE",20,75,220,42,p);text("YOUR LIFE",20,125,220,42,p);
-  round(c,20,220,185,55,p);text("EXPLORE NOW",112,236,175,17,"#fff","center");
-  text("FASHION FOR YOU",240,535,440,18,p,"center");
+  c.fillStyle="#f8e1ef";c.fillRect(0,0,W,H);photoBox(185,0,295,480);text("STYLE",20,75,220,42,p);text("YOUR LIFE",20,125,220,42,p);round(c,20,220,185,55,p);text("EXPLORE NOW",112,236,175,17,"#fff","center");text("FASHION FOR YOU",240,535,440,18,p,"center");
  }else if(t.layout==="fashion4"){
-  c.fillStyle="#f7e9df";c.fillRect(0,0,W,H);photoBox(0,0,480,350);
-  c.fillStyle="#37252e";c.fillRect(0,350,480,250);
-  text("LUXURY",240,385,440,36,"#fff","center");text("BOUTIQUE",240,425,440,31,a,"center");
-  round(c,145,500,190,55,a);text("SHOP NOW",240,516,180,18,"#34242b","center");
+  c.fillStyle="#f7e9df";c.fillRect(0,0,W,H);photoBox(0,0,480,350);c.fillStyle="#37252e";c.fillRect(0,350,480,250);text("LUXURY",240,385,440,36,"#fff","center");text("BOUTIQUE",240,425,440,31,a,"center");round(c,145,500,190,55,a);text("SHOP NOW",240,516,180,18,"#34242b","center");
  }else if(t.layout==="fashion5"){
-  c.fillStyle="#fce8f0";c.fillRect(0,0,W,H);photoBox(0,205,480,290);
-  text("MODERN",20,45,440,42,p);text("FASHION",20,90,440,42,p);
-  text("BE STYLISH",240,530,440,25,p,"center");
+  c.fillStyle="#fce8f0";c.fillRect(0,0,W,H);photoBox(0,205,480,290);text("MODERN",20,45,440,42,p);text("FASHION",20,90,440,42,p);text("BE STYLISH",240,530,440,25,p,"center");
  }else if(t.layout==="education"){
-  c.fillStyle="#e4f2ff";c.fillRect(0,0,W,H);photoBox(0,220,480,270);
-  text("ADMISSIONS",20,40,440,42,"#123c77");text("OPEN",20,85,440,47,"#123c77");
-  round(c,25,150,225,50,p);text("ENROLL NOW",137,164,210,19,"#fff","center");
-  text("BUILD YOUR FUTURE",240,535,440,22,p,"center");
+  c.fillStyle="#e4f2ff";c.fillRect(0,0,W,H);photoBox(0,220,480,270);text("ADMISSIONS",20,40,440,42,"#123c77");text("OPEN",20,85,440,47,"#123c77");round(c,25,150,225,50,p);text("ENROLL NOW",137,164,210,19,"#fff","center");text("BUILD YOUR FUTURE",240,535,440,22,p,"center");
  }else if(t.layout==="education2"){
-  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,350,220,250);
-  text("LEARN • GROW",240,48,440,34,p,"center");text("ACHIEVE",240,92,440,40,p,"center");
-  ["Expert Faculty","Modern Classes","Bright Future"].forEach((s,i)=>text("● "+s,245,175+i*36,420,18,p));
-  round(c,240,500,200,55,p);text("JOIN TODAY",340,517,190,18,"#fff","center");
+  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,350,220,250);text("LEARN • GROW",240,48,440,34,p,"center");text("ACHIEVE",240,92,440,40,p,"center");["Expert Faculty","Modern Classes","Bright Future"].forEach((s,i)=>text("● "+s,245,175+i*36,420,18,p));round(c,240,500,200,55,p);text("JOIN TODAY",340,517,190,18,"#fff","center");
  }else if(t.layout==="education3"){
-  c.fillStyle="#e7f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,310);
-  c.fillStyle=p;c.fillRect(0,310,480,290);text("KNOWLEDGE",240,355,440,32,"#fff","center");text("IS POWER",240,395,440,40,a,"center");
-  text("STUDY SMART • GROW BETTER",240,490,440,17,"#fff","center");
-  round(c,140,530,200,45,a);text("APPLY TODAY",240,542,190,16,p,"center");
+  c.fillStyle="#e7f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,310);c.fillStyle=p;c.fillRect(0,310,480,290);text("KNOWLEDGE",240,355,440,32,"#fff","center");text("IS POWER",240,395,440,40,a,"center");text("STUDY SMART • GROW BETTER",240,490,440,17,"#fff","center");round(c,140,530,200,45,a);text("APPLY TODAY",240,542,190,16,p,"center");
  }else if(t.layout==="education4"){
-  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);
-  c.fillStyle=p;c.fillRect(0,370,480,230);text("SUCCESS ACADEMY",240,405,440,29,"#fff","center");
-  text("YOUR SUCCESS OUR GOAL",240,450,440,17,a,"center");
-  round(c,140,505,200,50,"#fff");text("ENROLL TODAY",240,520,190,16,p,"center");
+  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);c.fillStyle=p;c.fillRect(0,370,480,230);text("SUCCESS ACADEMY",240,405,440,29,"#fff","center");text("YOUR SUCCESS OUR GOAL",240,450,440,17,a,"center");round(c,140,505,200,50,"#fff");text("ENROLL TODAY",240,520,190,16,p,"center");
  }else if(t.layout==="education5"){
-  c.fillStyle="#e5f1ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);
-  text("EDUCATION",20,390,440,32,p);text("FOR A BETTER TOMORROW",20,435,440,22,p);
-  text("LEARN • PRACTICE • SUCCEED",240,520,440,17,p,"center");
+  c.fillStyle="#e5f1ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("EDUCATION",20,390,440,32,p);text("FOR A BETTER TOMORROW",20,435,440,22,p);text("LEARN • PRACTICE • SUCCEED",240,520,440,17,p,"center");
  }else if(t.layout==="business"){
-  c.fillStyle="#f4eaff";c.fillRect(0,0,W,H);photoBox(0,0,480,390);
-  text("MEGA",20,400,440,45,p);text("SALE",20,445,440,45,p);
-  round(c,220,450,235,70,p);text("UP TO 70% OFF",337,468,220,23,"#fff","center");
-  text("SHOP NOW",240,550,440,18,p,"center");
+  c.fillStyle="#f4eaff";c.fillRect(0,0,W,H);photoBox(0,0,480,390);text("MEGA",20,400,440,45,p);text("SALE",20,445,440,45,p);round(c,220,450,235,70,p);text("UP TO 70% OFF",337,468,220,23,"#fff","center");text("SHOP NOW",240,550,440,18,p,"center");
  }else if(t.layout==="business2"){
-  c.fillStyle="#e9e1ff";c.fillRect(0,0,W,H);photoBox(0,0,235,600);
-  text("GROW",250,65,220,37,p);text("YOUR",250,110,220,37,p);text("BUSINESS",250,155,220,37,p);
-  round(c,255,280,200,58,p);text("CONTACT NOW",355,298,190,17,"#fff","center");
-  text("QUALITY • TRUST",355,390,220,15,p,"center");
+  c.fillStyle="#e9e1ff";c.fillRect(0,0,W,H);photoBox(0,0,235,600);text("GROW",250,65,220,37,p);text("YOUR",250,110,220,37,p);text("BUSINESS",250,155,220,37,p);round(c,255,280,200,58,p);text("CONTACT NOW",355,298,190,17,"#fff","center");text("QUALITY • TRUST",355,390,220,15,p,"center");
  }else if(t.layout==="business3"){
-  c.fillStyle="#fff3cf";c.fillRect(0,0,W,H);photoBox(0,0,480,360);
-  text("SPECIAL",20,380,440,43,p);text("OFFER",20,425,440,43,p);
-  round(c,240,500,215,60,p);text("ORDER NOW",347,518,200,18,"#fff","center");
-  text("LIMITED TIME ONLY",240,570,440,14,p,"center");
+  c.fillStyle="#fff3cf";c.fillRect(0,0,W,H);photoBox(0,0,480,360);text("SPECIAL",20,380,440,43,p);text("OFFER",20,425,440,43,p);round(c,240,500,215,60,p);text("ORDER NOW",347,518,200,18,"#fff","center");text("LIMITED TIME ONLY",240,570,440,14,p,"center");
  }else if(t.layout==="business4"){
-  c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);
-  text("PREMIUM DEAL",240,400,440,35,p,"center");
-  text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");
-  round(c,150,500,180,55,p);text("BUY NOW",240,517,170,18,"#fff","center");
+  c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");round(c,150,500,180,55,p);text("BUY NOW",240,517,170,18,"#fff","center");
  }else{
-  c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);
-  text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);
-  round(c,230,490,225,65,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");
-  text("DON'T MISS OUT",240,570,440,15,p,"center");
+  c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);round(c,230,490,225,65,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");text("DON'T MISS OUT",240,570,440,15,p,"center");
  }
  c.restore();
 }
-
 function newLayer(type,name,props={}){return{id:nextLayerId++,type,name,x:10,y:10,w:80,h:15,text:"",color:"#ffffff",fontSize:48,align:"left",image:null,visible:true,...props}}
 function addDefaultLayers(){
  const t=currentTemplate();
  layers=[
- newLayer("image","Main Photograph",{x:0,y:0,w:100,h:100,image:builtImage}),
- newLayer("text","Business Name",{x:7,y:5,w:86,h:7,text:$("brandName").value,color:t.primary,fontSize:34,align:"left"}),
- newLayer("text","Main Heading",{x:7,y:18,w:86,h:17,text:t.title,color:t.primary,fontSize:62,align:"left"}),
+ newLayer("text","Business Name",{x:7,y:5,w:86,h:7,text:$("brandName").value,color:t.primary,fontSize:34}),
+ newLayer("text","Main Heading",{x:7,y:18,w:86,h:17,text:$("mainTitle").value,color:t.primary,fontSize:62}),
  newLayer("text","Description",{x:7,y:39,w:86,h:12,text:$("description").value,color:"#514d5d",fontSize:27}),
- newLayer("text","Offer Text",{x:7,y:65,w:86,h:10,text:t.offer,color:t.primary,fontSize:48,align:"center"}),
+ newLayer("text","Offer Text",{x:7,y:65,w:86,h:10,text:$("offer").value,color:t.primary,fontSize:48,align:"center"}),
  newLayer("text","Contact Details",{x:7,y:90,w:86,h:6,text:$("contact").value,color:t.primary,fontSize:25,align:"center"})
  ];
+ if(logoImage)layers.push(newLayer("image","Business Logo",{x:2,y:2,w:13,h:10,image:logoImage}));
  selectedLayerId=layers[1].id;updateLayerList();selectLayer(selectedLayerId);
 }
 function openEditor(index){
- selectedIndex=index;const t=currentTemplate();
- $("templateSelect").value=String(index);
- $("primaryColor").value=t.primary;$("accentColor").value=t.accent;
- $("brandName").value="YOUR BRAND NAME";
- $("mainTitle").value=t.title;$("offer").value=t.offer;
- $("description").value="Quality products and excellent service. Visit us today!";
- $("contact").value="0300 0000000";
- $("photoUpload").value="";$("logoUpload").value="";$("layerImageUpload").value="";
+ selectedIndex=index;const t=templates[index];
+ $("templateSelect").value=String(index);$("primaryColor").value=t.primary;$("accentColor").value=t.accent;
+ $("brandName").value="YOUR BRAND NAME";$("mainTitle").value=t.title;$("offer").value=t.offer;
+ $("description").value="Quality products and excellent service. Visit us today!";$("contact").value="0300 0000000";
+ ["photoUpload","logoUpload","layerImageUpload"].forEach(id=>$(id).value="");
  $("posterSize").value="portrait";$("language").value="en";$("fontSelect").value="Inter";
- uploadedPhoto=null;logoImage=null;
- $("editorSection").classList.add("show");
- $("editorSection").scrollIntoView({behavior:"smooth",block:"start"});
+ uploadedPhoto=null;logoImage=null;undoStack=[];redoStack=[];updateHistoryButtons();
+ $("editorSection").classList.add("show");$("editorSection").scrollIntoView({behavior:"smooth",block:"start"});
  setStatus("Loading your selected template...");
- getImage(t.photo).then(img=>{
-  builtImage=img;addDefaultLayers();drawPoster();
-  setStatus("Template ready. Customize your poster.");
- }).catch(()=>{
-  builtImage=null;addDefaultLayers();drawPoster();
-  setStatus("Template image could not load. You can upload your own image.");
- });
+ getImage(t.photo).then(img=>{if(selectedIndex!==index)return;builtImage=img;addDefaultLayers();drawPoster();setStatus("Template ready. Customize your poster.")}).catch(()=>{if(selectedIndex!==index)return;builtImage=null;addDefaultLayers();drawPoster();setStatus("Template photo could not load. You can upload your own photo.")});
 }
 function wrapLines(text,maxWidth,font){
  ctx.font=font;const words=String(text||"").split(/\s+/);let line="",lines=[];
- words.forEach(word=>{
-  const test=line?line+" "+word:word;
-  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test
- });
+ words.forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test});
  if(line)lines.push(line);return lines;
 }
 function drawLayer(l){
  if(!l.visible)return;
  const x=canvas.width*l.x/100,y=canvas.height*l.y/100,w=canvas.width*l.w/100,h=canvas.height*l.h/100;
- if(l.type==="image"){
-  if(l.image)drawCover(ctx,l.image,x,y,w,h);
-  else{ctx.save();ctx.fillStyle="#e6e2f0";ctx.fillRect(x,y,w,h);ctx.restore()}
- }else if(l.type==="shape"){
-  round(ctx,x,y,w,h,Math.min(25,h/5),l.color)
- }else if(l.type==="text"&&l.text){
+ if(l.type==="image"){if(l.image)drawCover(ctx,l.image,x,y,w,h);else{ctx.save();ctx.fillStyle="#e6e2f0";ctx.fillRect(x,y,w,h);ctx.restore()}}
+ else if(l.type==="shape"){round(ctx,x,y,w,h,Math.min(25,h/5),l.color)}
+ else if(l.type==="text"&&l.text){
   const size=Math.max(12,l.fontSize*(canvas.width/1080));
-  const font=$("language").value==="ur"?'"Noto Nastaliq Urdu","Noto Sans Arabic",serif':$("fontSelect").value+",Arial,sans-serif";
-  ctx.save();ctx.fillStyle=l.color;ctx.font="800 "+size+"px "+font;ctx.textAlign=l.align||"left";ctx.textBaseline="top";
+  const ur=$("language").value==="ur",font=ur?'"Noto Nastaliq Urdu","Noto Sans Arabic",serif':$("fontSelect").value+",Arial,sans-serif";
+  ctx.save();ctx.fillStyle=l.color;ctx.font="800 "+size+"px "+font;ctx.textAlign=ur&&l.align==="left"?"right":l.align||"left";ctx.textBaseline="top";ctx.direction=ur?"rtl":"ltr";
   const lines=wrapLines(l.text,w,ctx.font),tx=l.align==="center"?x+w/2:l.align==="right"?x+w:x;
-  lines.slice(0,9).forEach((line,i)=>ctx.fillText(line,tx,y+i*size*1.35,w));
-  ctx.restore();
+  lines.slice(0,9).forEach((line,i)=>ctx.fillText(line,tx,y+i*size*1.45,w));ctx.restore();
  }
 }
-function drawPoster(){
- const size=sizes[$("posterSize").value]||sizes.portrait;
- canvas.width=size[0];canvas.height=size[1];
+function drawPoster(showSelection=true){
+ const size=sizes[$("posterSize").value]||sizes.portrait;canvas.width=size[0];canvas.height=size[1];
  const W=canvas.width,H=canvas.height,t=currentTemplate();
  drawTemplate(ctx,W,H,t,uploadedPhoto||builtImage);
-
- /* Image layers are drawn first so they do not cover text. */
- layers.filter(l=>l.type==="image").forEach(drawLayer);
- layers.filter(l=>l.type!=="image").forEach(drawLayer);
-
- if(logoImage){
-  const max=Math.min(125,W*.12),ratio=Math.min(max/logoImage.width,max/logoImage.height);
-  const w=logoImage.width*ratio,h=logoImage.height*ratio;
-  ctx.save();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(95,95,76,0,Math.PI*2);ctx.fill();
-  ctx.drawImage(logoImage,95-w/2,95-h/2,w,h);ctx.restore();
- }
+ layers.forEach(drawLayer);
  const l=layers.find(a=>a.id===selectedLayerId);
- if(l&&l.visible){
+ if(showSelection&&l&&l.visible){
   const x=W*l.x/100,y=H*l.y/100,w=W*l.w/100,h=H*l.h/100;
-  ctx.save();ctx.strokeStyle="#563bd1";ctx.lineWidth=Math.max(3,W*.003);
-  ctx.setLineDash([12,8]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);
-  ctx.fillStyle="#563bd1";
-  const handle=16;ctx.fillRect(x+w-handle/2,y+h-handle/2,handle,handle);
-  ctx.restore();
+  ctx.save();ctx.strokeStyle="#563bd1";ctx.lineWidth=Math.max(3,W*.003);ctx.setLineDash([12,8]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);ctx.fillStyle="#563bd1";ctx.fillRect(x+w-9,y+h-9,18,18);ctx.restore();
  }
 }
 function updateLayerList(){
  const list=$("layerList");list.innerHTML="";
- layers.forEach(l=>{
-  const b=document.createElement("button");b.type="button";
-  b.className="layer-item"+(l.id===selectedLayerId?" active":"");
+ [...layers].reverse().forEach(l=>{
+  const b=document.createElement("button");b.type="button";b.className="layer-item"+(l.id===selectedLayerId?" active":"");
   const icon=document.createElement("span");icon.textContent=l.type==="image"?"🖼️":l.type==="shape"?"⬛":"T";
   const name=document.createElement("span");name.className="layer-name";name.textContent=l.name;
   const visibility=document.createElement("span");visibility.textContent=l.visible?"●":"○";visibility.title="Toggle visibility";
-  visibility.addEventListener("click",e=>{
-   e.stopPropagation();l.visible=!l.visible;updateLayerList();drawPoster();
-  });
-  b.append(icon,name,visibility);
-  b.addEventListener("click",()=>selectLayer(l.id));
-  list.appendChild(b);
+  visibility.addEventListener("click",e=>{e.stopPropagation();snapshot();l.visible=!l.visible;updateLayerList();drawPoster()});
+  b.append(icon,name,visibility);b.addEventListener("click",()=>selectLayer(l.id));list.appendChild(b);
  });
 }
 function validColor(c){return /^#[0-9a-f]{6}$/i.test(c||"")}
 function selectLayer(id){
  selectedLayerId=id;const l=layers.find(a=>a.id===id);
- if(!l){
-  $("layerControls").classList.add("hidden");
-  $("noLayerSelected").classList.remove("hidden");
-  updateLayerList();drawPoster();return;
- }
- $("layerControls").classList.remove("hidden");
- $("noLayerSelected").classList.add("hidden");
- $("layerText").value=l.text||"";
- $("layerColor").value=validColor(l.color)?l.color:"#ffffff";
- $("layerFontSize").value=l.fontSize||48;
- $("layerWidth").value=l.w;$("layerHeight").value=l.h;
- $("layerX").value=l.x;$("layerY").value=l.y;
+ if(!l){$("layerControls").classList.add("hidden");$("noLayerSelected").classList.remove("hidden");updateLayerList();drawPoster();return}
+ $("layerControls").classList.remove("hidden");$("noLayerSelected").classList.add("hidden");
+ $("layerText").value=l.text||"";$("layerColor").value=validColor(l.color)?l.color:"#ffffff";
+ $("layerFontSize").value=l.fontSize||48;$("layerWidth").value=l.w;$("layerHeight").value=l.h;$("layerX").value=l.x;$("layerY").value=l.y;$("layerAlign").value=l.align||"left";
  $("layerText").parentElement.classList.toggle("hidden",l.type!=="text");
  $("layerFontSize").parentElement.parentElement.classList.toggle("hidden",l.type!=="text");
  $("layerImageUpload").parentElement.classList.toggle("hidden",l.type!=="image");
  $("layerColor").parentElement.parentElement.classList.toggle("hidden",l.type==="image");
+ $("layerAlign").parentElement.classList.toggle("hidden",l.type!=="text");
  updateLayerList();drawPoster();
 }
-function updateSelected(prop,value){
- const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
- l[prop]=value;drawPoster();updateLayerList();
-}
-function addText(){
- const l=newLayer("text","New Text",{x:15,y:40,w:70,h:12,text:"YOUR TEXT",color:"#222222",fontSize:55});
- layers.push(l);selectLayer(l.id);
-}
-function addImage(){
- const l=newLayer("image","New Image",{x:25,y:35,w:50,h:25,image:null});
- layers.push(l);selectLayer(l.id);
-}
+function updateSelected(prop,value){const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;snapshot();l[prop]=value;drawPoster();updateLayerList()}
+function addText(){snapshot();const l=newLayer("text","New Text",{x:15,y:40,w:70,h:12,text:"YOUR TEXT",color:"#222222",fontSize:55});layers.push(l);selectLayer(l.id)}
+function addImage(){snapshot();const l=newLayer("image","New Image",{x:25,y:35,w:50,h:25,image:null});layers.push(l);selectLayer(l.id)}
+function addShape(){snapshot();const l=newLayer("shape","New Shape",{x:25,y:40,w:50,h:15,color:"#563bd1"});layers.push(l);selectLayer(l.id)}
 function moveLayer(direction){
- const i=layers.findIndex(l=>l.id===selectedLayerId);
- if(i<0)return;
- const j=i+direction;if(j<0||j>=layers.length)return;
- [layers[i],layers[j]]=[layers[j],layers[i]];
- updateLayerList();drawPoster();
+ const i=layers.findIndex(l=>l.id===selectedLayerId),j=i+direction;if(i<0||j<0||j>=layers.length)return;
+ snapshot();[layers[i],layers[j]]=[layers[j],layers[i]];updateLayerList();drawPoster();
 }
-function deleteLayer(){
- const i=layers.findIndex(l=>l.id===selectedLayerId);if(i<0)return;
- layers.splice(i,1);
- selectedLayerId=layers.length?layers[layers.length-1].id:null;
- selectLayer(selectedLayerId);
-}
+function deleteLayer(){const i=layers.findIndex(l=>l.id===selectedLayerId);if(i<0)return;snapshot();layers.splice(i,1);selectedLayerId=layers.length?layers[layers.length-1].id:null;selectLayer(selectedLayerId)}
 function readFile(file,callback){
- if(!file)return;
- if(!file.type.startsWith("image/")){setStatus("Please select a valid image file.");return}
- const reader=new FileReader();
- reader.onload=()=>loadImage(reader.result).then(callback).catch(()=>setStatus("Unable to read this image."));
- reader.readAsDataURL(file);
+ if(!file)return;if(!file.type.startsWith("image/")){setStatus("Please select a valid image file.");return}
+ const reader=new FileReader();reader.onload=()=>loadImage(reader.result).then(callback).catch(()=>setStatus("Unable to read this image."));reader.readAsDataURL(file);
 }
-function readMainPhoto(file){
- readFile(file,img=>{
-  uploadedPhoto=img;
-  const l=layers.find(a=>a.name==="Main Photograph");
-  if(l)l.image=img;
-  drawPoster();setStatus("Your photo has been added.");
- });
-}
+function readMainPhoto(file){readFile(file,img=>{snapshot();uploadedPhoto=img;drawPoster();setStatus("Your photo has been added.")})}
 function resetDesign(){
- const t=currentTemplate();
- $("brandName").value="YOUR BRAND NAME";
- $("mainTitle").value=t.title;
- $("description").value="Quality products and excellent service. Visit us today!";
- $("offer").value=t.offer;$("contact").value="0300 0000000";
- $("posterSize").value="portrait";$("language").value="en";$("fontSelect").value="Inter";
- $("photoUpload").value="";$("logoUpload").value="";$("layerImageUpload").value="";
- $("primaryColor").value=t.primary;$("accentColor").value=t.accent;
- uploadedPhoto=null;logoImage=null;builtImage=null;
- getImage(t.photo).then(img=>{builtImage=img;addDefaultLayers();drawPoster()}).catch(()=>{addDefaultLayers();drawPoster()});
+ const t=templates[selectedIndex];snapshot();
+ $("brandName").value="YOUR BRAND NAME";$("mainTitle").value=t.title;$("description").value="Quality products and excellent service. Visit us today!";
+ $("offer").value=t.offer;$("contact").value="0300 0000000";$("posterSize").value="portrait";$("language").value="en";$("fontSelect").value="Inter";
+ ["photoUpload","logoUpload","layerImageUpload"].forEach(id=>$(id).value="");
+ $("primaryColor").value=t.primary;$("accentColor").value=t.accent;uploadedPhoto=null;logoImage=null;
+ getImage(t.photo).then(img=>{builtImage=img;addDefaultLayers();drawPoster()}).catch(()=>{builtImage=null;addDefaultLayers();drawPoster()});
  setStatus("Design has been reset.");
 }
+function restoreHistory(from,to){
+ if(!from.length)return;to.push(JSON.stringify({layers:layers.map(l=>({...l,image:null})),selectedLayerId}));
+ const state=JSON.parse(from.pop());historyLock=true;
+ layers=state.layers.map(l=>({...l,image:null}));selectedLayerId=state.selectedLayerId;
+ historyLock=false;selectLayer(selectedLayerId);updateHistoryButtons();
+}
+$("undoBtn").addEventListener("click",()=>restoreHistory(undoStack,redoStack));
+$("redoBtn").addEventListener("click",()=>restoreHistory(redoStack,undoStack));
 async function downloadPoster(){
  setStatus("Preparing your PNG poster...");
  try{
-  await document.fonts.ready;
-  const old=selectedLayerId;selectedLayerId=null;drawPoster();
+  await document.fonts.ready;drawPoster(false);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
   if(!blob)throw new Error("PNG creation failed");
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="design-dost-poster.png";
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-  selectedLayerId=old;drawPoster();
-  setStatus("Your poster download has started.");
- }catch(e){
-  drawPoster();setStatus("Download could not be completed. Try again or use another image.");
- }
+  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="design-dost-poster.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  drawPoster();setStatus("Your poster download has started.");
+ }catch(e){drawPoster();setStatus("Download could not be completed. Try again or use another image.")}
 }
-
-/* Tool rail navigation */
 document.querySelectorAll(".rail-btn").forEach(btn=>{
  btn.addEventListener("click",()=>{
-  document.querySelectorAll(".rail-btn").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  const tool=btn.dataset.tool;
-  ["design","text","layers","uploads"].forEach(name=>{
-   $(name+"Tools").classList.toggle("hidden",name!==tool);
-  });
+  document.querySelectorAll(".rail-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+  const tool=btn.dataset.tool;["design","text","layers","uploads"].forEach(name=>$(name+"Tools").classList.toggle("hidden",name!==tool));
  });
 });
-
-["brandName","mainTitle","description","offer","contact","posterSize","language","fontSelect","primaryColor","accentColor"].forEach(id=>{
+const mapping={brandName:"Business Name",mainTitle:"Main Heading",description:"Description",offer:"Offer Text",contact:"Contact Details"};
+["brandName","mainTitle","description","offer","contact"].forEach(id=>{
  $(id).addEventListener("input",()=>{
-  const mapping={
-   brandName:"Business Name",mainTitle:"Main Heading",
-   description:"Description",offer:"Offer Text",contact:"Contact Details"
-  };
-  if(mapping[id]){
-   const l=layers.find(a=>a.name===mapping[id]);
-   if(l)l.text=$(id).value;
-  }
+  const l=layers.find(a=>a.name===mapping[id]);if(l){l.text=$(id).value;drawPoster()}
+ });
+});
+["posterSize","language","fontSelect","primaryColor","accentColor"].forEach(id=>{
+ $(id).addEventListener("input",()=>{
   if(id==="primaryColor"){
-   const t=currentTemplate();
-   layers.forEach(l=>{if(l.type==="text"&&(l.name==="Business Name"||l.name==="Main Heading"||l.name==="Offer Text"||l.name==="Contact Details"))l.color=$(id).value});
+   layers.forEach(l=>{if(l.type==="text"&&["Business Name","Main Heading","Offer Text","Contact Details"].includes(l.name))l.color=$("primaryColor").value});
   }
   drawPoster();
  });
 });
-$("templateSelect").addEventListener("change",e=>{
- const i=Number(e.target.value);if(templates[i])openEditor(i);
-});
+$("templateSelect").addEventListener("change",e=>{const i=Number(e.target.value);if(templates[i])openEditor(i)});
 $("photoUpload").addEventListener("change",e=>readMainPhoto(e.target.files[0]));
 $("logoUpload").addEventListener("change",e=>readFile(e.target.files[0],img=>{
- logoImage=img;drawPoster();setStatus("Your logo has been added.");
+ snapshot();logoImage=img;
+ const existing=layers.find(l=>l.name==="Business Logo");
+ if(existing){existing.image=img;selectLayer(existing.id)}
+ else{const l=newLayer("image","Business Logo",{x:2,y:2,w:13,h:10,image:img});layers.push(l);selectLayer(l.id)}
+ setStatus("Your logo has been added as an editable layer.");
 }));
 $("resetBtn").addEventListener("click",resetDesign);
 $("downloadBtn").addEventListener("click",downloadPoster);
-$("backToTemplates").addEventListener("click",()=>{
- $("editorSection").classList.remove("show");
- $("templates").scrollIntoView({behavior:"smooth"});
-});
-$("layerText").addEventListener("input",e=>updateSelected("text",e.target.value));
-$("layerColor").addEventListener("input",e=>updateSelected("color",e.target.value));
-$("layerFontSize").addEventListener("input",e=>updateSelected("fontSize",Math.max(12,Math.min(180,Number(e.target.value)||12))));
+$("backToTemplates").addEventListener("click",()=>{$("editorSection").classList.remove("show");$("templates").scrollIntoView({behavior:"smooth"})});
+$("layerText").addEventListener("input",e=>{const l=layers.find(a=>a.id===selectedLayerId);if(l){l.text=e.target.value;drawPoster()}});
+$("layerColor").addEventListener("input",e=>{const l=layers.find(a=>a.id===selectedLayerId);if(l){l.color=e.target.value;drawPoster()}});
+$("layerFontSize").addEventListener("change",e=>{const l=layers.find(a=>a.id===selectedLayerId);if(l){snapshot();l.fontSize=Math.max(12,Math.min(180,Number(e.target.value)||12));drawPoster()}});
+$("layerAlign").addEventListener("change",e=>updateSelected("align",e.target.value));
 [["layerWidth","w"],["layerHeight","h"],["layerX","x"],["layerY","y"]].forEach(([id,prop])=>{
+ $(id).addEventListener("change",e=>{
+  const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;snapshot();
+  l[prop]=Number(e.target.value);l.x=Math.min(l.x,100-l.w);l.y=Math.min(l.y,100-l.h);drawPoster();updateLayerList();
+ });
  $(id).addEventListener("input",e=>{
   const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
-  l[prop]=Number(e.target.value);
-  l.x=Math.min(l.x,100-l.w);l.y=Math.min(l.y,100-l.h);
-  drawPoster();
+  l[prop]=Number(e.target.value);l.x=Math.min(l.x,100-l.w);l.y=Math.min(l.y,100-l.h);drawPoster();
  });
 });
 $("layerImageUpload").addEventListener("change",e=>readFile(e.target.files[0],img=>{
- const l=layers.find(a=>a.id===selectedLayerId);
- if(l&&l.type==="image"){l.image=img;drawPoster();setStatus("Selected image has been replaced.");}
+ const l=layers.find(a=>a.id===selectedLayerId);if(l&&l.type==="image"){snapshot();l.image=img;drawPoster();setStatus("Selected image has been replaced.")}
 }));
 $("addTextBtn").addEventListener("click",addText);
 $("addImageBtn").addEventListener("click",addImage);
+$("addShapeBtn").addEventListener("click",addShape);
 $("moveUpBtn").addEventListener("click",()=>moveLayer(1));
 $("moveDownBtn").addEventListener("click",()=>moveLayer(-1));
 $("deleteLayerBtn").addEventListener("click",deleteLayer);
-
-function pointerPosition(e){
- const r=canvas.getBoundingClientRect();
- return{x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height};
-}
+function pointerPosition(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height}}
 function hitLayer(x,y){
- for(let i=layers.length-1;i>=0;i--){
-  const l=layers[i];if(!l.visible)continue;
-  const lx=canvas.width*l.x/100,ly=canvas.height*l.y/100;
-  const lw=canvas.width*l.w/100,lh=canvas.height*l.h/100;
+ for(let i=layers.length-1;i>=0;i--){const l=layers[i];if(!l.visible)continue;
+  const lx=canvas.width*l.x/100,ly=canvas.height*l.y/100,lw=canvas.width*l.w/100,lh=canvas.height*l.h/100;
   if(x>=lx&&x<=lx+lw&&y>=ly&&y<=ly+lh)return l;
- }
- return null;
+ }return null;
 }
 canvas.addEventListener("pointerdown",e=>{
- const p=pointerPosition(e),l=hitLayer(p.x,p.y);
- if(!l){selectLayer(null);return;}
- selectLayer(l.id);
- const lx=canvas.width*l.x/100,ly=canvas.height*l.y/100;
- const lw=canvas.width*l.w/100,lh=canvas.height*l.h/100;
- const handleX=lx+lw,handleY=ly+lh;
- const onResize=Math.abs(p.x-handleX)<25&&Math.abs(p.y-handleY)<25;
- dragging=true;
- dragStart={x:p.x,y:p.y,lx:l.x,ly:l.y,w:l.w,h:l.h,resize:onResize};
- canvas.setPointerCapture(e.pointerId);
+ const p=pointerPosition(e),l=hitLayer(p.x,p.y);if(!l){selectLayer(null);return}
+ selectLayer(l.id);const lx=canvas.width*l.x/100,ly=canvas.height*l.y/100,lw=canvas.width*l.w/100,lh=canvas.height*l.h/100;
+ const onResize=Math.abs(p.x-(lx+lw))<25&&Math.abs(p.y-(ly+lh))<25;
+ snapshot();dragging=true;dragStart={x:p.x,y:p.y,lx:l.x,ly:l.y,w:l.w,h:l.h,resize:onResize};canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove",e=>{
- if(!dragging||!dragStart)return;
- const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
+ if(!dragging||!dragStart)return;const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
  const p=pointerPosition(e),dx=(p.x-dragStart.x)/canvas.width*100,dy=(p.y-dragStart.y)/canvas.height*100;
- if(dragStart.resize){
-  l.w=Math.max(5,Math.min(100-dragStart.lx,dragStart.w+dx));
-  l.h=Math.max(3,Math.min(100-dragStart.ly,dragStart.h+dy));
-  $("layerWidth").value=l.w;$("layerHeight").value=l.h;
- }else{
-  l.x=Math.max(0,Math.min(100-l.w,dragStart.lx+dx));
-  l.y=Math.max(0,Math.min(100-l.h,dragStart.ly+dy));
-  $("layerX").value=l.x;$("layerY").value=l.y;
- }
+ if(dragStart.resize){l.w=Math.max(5,Math.min(100-dragStart.lx,dragStart.w+dx));l.h=Math.max(3,Math.min(100-dragStart.ly,dragStart.h+dy));$("layerWidth").value=l.w;$("layerHeight").value=l.h}
+ else{l.x=Math.max(0,Math.min(100-l.w,dragStart.lx+dx));l.y=Math.max(0,Math.min(100-l.h,dragStart.ly+dy));$("layerX").value=l.x;$("layerY").value=l.y}
  drawPoster();
 });
 function stopDrag(){dragging=false;dragStart=null}
-canvas.addEventListener("pointerup",stopDrag);
-canvas.addEventListener("pointercancel",stopDrag);
-
+canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);
 $("year").textContent=new Date().getFullYear();
-templates.forEach((t,i)=>{
- const o=document.createElement("option");
- o.value=i;o.textContent=t.cat+" — "+t.name;
- $("templateSelect").appendChild(o);
-});
-renderGallery();
+templates.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t.cat+" — "+t.name;$("templateSelect").appendChild(o)});
+renderGallery();updateHistoryButtons();
 </script>
 </body>
 </html>
