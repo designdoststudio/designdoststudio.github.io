@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{--purple:#5425bd;--deep:#27105d;--ink:#211936;--muted:#77718b;--bg:#f6f3fc;--line:#e8e1f2}
+:root{--purple:#563bd1;--deep:#27105d;--ink:#211936;--muted:#77718b;--bg:#f6f3fc;--line:#e8e1f2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif}
@@ -61,9 +61,10 @@ header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid 
 .template-info small{display:block;color:#888198;font-size:9px;margin-top:4px}
 .customize-btn{width:100%;border:0;border-radius:7px;margin-top:9px;padding:9px 5px;background:#eee8ff;color:#5128b4;font-size:10px;font-weight:900}
 .customize-btn:hover{background:var(--purple);color:#fff}
+
 #editorSection{display:none;margin-top:34px;scroll-margin-top:85px}
 #editorSection.show{display:block}
-.editor-shell{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px #24134d12}
+.editor-shell{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 30px #24134d12}
 .editor-topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line)}
 .editor-title{font-size:14px;font-weight:900}
 .editor-title span{color:var(--purple)}
@@ -73,40 +74,93 @@ header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid 
 .btn-primary:hover{background:#3b188f}
 .btn-light{background:#eee9fa;color:#4e28a7}
 .btn-danger{background:#fff0f0;color:#b52e3c}
-.editor-body{display:grid;grid-template-columns:250px minmax(0,1fr) 250px;min-height:640px}
-.sidebar{padding:16px;min-width:0;background:#fff}
-.left-sidebar{border-right:1px solid var(--line)}
-.right-sidebar{border-left:1px solid var(--line)}
+.hidden{display:none!important}
+
+/* NEW CANVA-STYLE WORKSPACE */
+.editor-body{
+ display:grid;
+ grid-template-columns:62px 220px minmax(0,1fr) 245px;
+ min-height:700px;
+ background:#eeecf4;
+}
+.tool-rail{
+ background:#211936;
+ padding:13px 7px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:9px;
+}
+.rail-btn{
+ width:47px;height:48px;
+ border:0;border-radius:10px;
+ background:transparent;color:#d9d0ed;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ gap:3px;font-size:19px;
+}
+.rail-btn span{font-size:8px;font-weight:800}
+.rail-btn.active,.rail-btn:hover{background:#563bd1;color:#fff}
+.left-sidebar{
+ min-width:0;background:#fff;
+ border-right:1px solid var(--line);
+ padding:17px 13px;
+ overflow-y:auto;
+}
+.right-sidebar{
+ min-width:0;background:#fff;
+ border-left:1px solid var(--line);
+ padding:17px 13px;
+ overflow-y:auto;
+}
 .sidebar-title{font-size:12px;font-weight:900;margin:0 0 13px}
-.tool-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:15px}
-.tool-tab{padding:9px 3px;border:1px solid var(--line);background:#fff;border-radius:7px;font-size:10px;font-weight:900;color:#655d78}
-.tool-tab.active{background:#eee8ff;color:var(--purple);border-color:#c9b8f2}
-.tool-section{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:13px}
+.tool-panel-title{font-size:15px;font-weight:900;margin:0 0 5px}
+.tool-panel-sub{font-size:10px;color:var(--muted);line-height:1.6;margin:0 0 17px}
 .field{margin-bottom:11px}
 .field label{display:block;font-size:10px;font-weight:900;color:#5b536e;margin-bottom:6px}
-.field input:not([type=color]):not([type=range]),.field select,.field textarea{width:100%;min-width:0;border:1px solid #ded8e9;border-radius:7px;padding:9px;font-size:11px;outline:none;background:#fff;color:#28213d}
+.field input:not([type=color]):not([type=range]),.field select,.field textarea{
+ width:100%;min-width:0;border:1px solid #ded8e9;
+ border-radius:7px;padding:9px;font-size:11px;
+ outline:none;background:#fff;color:#28213d
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--purple)}
 .field textarea{min-height:65px;resize:vertical}
 .field input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-radius:7px;padding:2px}
 .field input[type=file]{width:100%;font-size:10px}
+.field input[type=range]{width:100%;accent-color:var(--purple)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hint,.file-note{font-size:9px;color:#888197;line-height:1.6;margin-top:5px}
 .button-row{display:flex;gap:7px;flex-wrap:wrap}
 .button-row .btn{flex:1}
-.hidden{display:none!important}
-.layer-list{display:flex;flex-direction:column;gap:5px;max-height:230px;overflow:auto;margin:10px 0}
+.tool-section{border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:13px}
+.layer-list{display:flex;flex-direction:column;gap:5px;max-height:250px;overflow:auto;margin:10px 0}
 .layer-item{width:100%;display:flex;gap:7px;align-items:center;padding:9px;background:white;border:1px solid var(--line);border-radius:7px;text-align:left;font-size:10px;font-weight:800}
 .layer-item.active{border-color:var(--purple);background:#f1ecff;color:var(--purple)}
 .layer-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 .layer-actions{display:flex;gap:5px;flex-wrap:wrap}
 .layer-actions button{border:0;padding:8px;border-radius:6px;background:#eee9fa;color:#4e28a7;font-size:9px;font-weight:900}
 .layer-actions .danger{background:#fff0f0;color:#b52e3c}
-.canvas-area{min-width:0;padding:16px;background:#f2f0f7;display:flex;flex-direction:column}
-.canvas-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.canvas-toolbar strong{font-size:12px}
+.canvas-area{
+ min-width:0;padding:18px;
+ display:flex;flex-direction:column;
+ background:#eeecf4;
+}
+.canvas-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.canvas-toolbar strong{font-size:13px}
 .canvas-toolbar small{font-size:9px;color:var(--muted)}
-.canvas-stage{flex:1;min-height:450px;display:flex;justify-content:center;align-items:center;padding:14px;border-radius:11px;overflow:hidden;background-color:#e9e6f0;background-image:radial-gradient(#c8c2d6 1px,transparent 1px);background-size:16px 16px}
-.canvas-holder{width:100%;max-width:450px;line-height:0}
-#posterCanvas{width:100%;height:auto;display:block;background:white;box-shadow:0 10px 30px #211a3840;touch-action:none}
+.canvas-stage{
+ flex:1;min-height:520px;
+ display:flex;justify-content:center;align-items:center;
+ padding:20px;border-radius:11px;overflow:auto;
+ background-color:#e9e6f0;
+ background-image:radial-gradient(#c8c2d6 1px,transparent 1px);
+ background-size:16px 16px
+}
+.canvas-holder{width:100%;max-width:490px;line-height:0;position:relative}
+#posterCanvas{
+ width:100%;height:auto;display:block;background:white;
+ box-shadow:0 10px 35px #211a3840;touch-action:none;
+}
 .canvas-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;color:#817a92;font-size:9px}
 .status{font-size:10px;color:#625b78;min-height:17px;margin-top:8px}
 .property-empty{padding:16px;border:1px dashed #d8d0e7;border-radius:8px;background:#faf9fc;color:#888197;font-size:10px;line-height:1.7;text-align:center}
@@ -124,30 +178,35 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 .footer-links{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;font-size:11px;font-weight:700;margin-top:12px}
 .footer-brand{font-size:23px;font-weight:900;color:#b9a2ff}
 .footer-brand span{color:white}
-@media(max-width:1050px){
-.template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.editor-body{grid-template-columns:220px minmax(0,1fr)}
-.right-sidebar{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
-.right-sidebar .properties-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+
+@media(max-width:1100px){
+ .editor-body{grid-template-columns:55px 190px minmax(0,1fr)}
+ .right-sidebar{grid-column:2/4;border-left:0;border-top:1px solid var(--line)}
+ .right-sidebar .properties-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+ .template-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:650px){
-.nav{align-items:flex-start;flex-direction:column;padding:11px 14px}
-.brand{font-size:22px}.navlinks{gap:12px;font-size:10px}
-.hero{padding:35px 14px}.hero h1{font-size:31px}.hero p{font-size:12px}
-.container{padding:0 10px;margin:20px auto}.section-title{font-size:19px}
-.category-block{padding:9px;border-radius:12px}.category-heading{padding:12px;border-radius:9px}
-.category-heading h3{font-size:13px}
-.template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.template-info{padding:8px}.template-info strong{font-size:10px}
-.customize-btn{font-size:9px;padding:8px 3px}
-.editor-body{display:flex;flex-direction:column}
-.left-sidebar{border-right:0;border-bottom:1px solid var(--line);padding:12px}
-.canvas-area{order:2;padding:10px}
-.right-sidebar{order:3;padding:12px;border-left:0;border-top:1px solid var(--line)}
-.canvas-stage{min-height:290px;padding:8px}.canvas-holder{max-width:100%}
-.right-sidebar .properties-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
-.editor-topbar{padding:11px}.guide-grid{grid-template-columns:1fr}
-.info-section{padding:16px}
+ .nav{align-items:flex-start;flex-direction:column;padding:11px 14px}
+ .brand{font-size:22px}.navlinks{gap:12px;font-size:10px}
+ .hero{padding:35px 14px}.hero h1{font-size:31px}.hero p{font-size:12px}
+ .container{padding:0 10px;margin:20px auto}.section-title{font-size:19px}
+ .category-block{padding:9px;border-radius:12px}.category-heading{padding:12px;border-radius:9px}
+ .category-heading h3{font-size:13px}
+ .template-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .template-info{padding:8px}.template-info strong{font-size:10px}
+ .customize-btn{font-size:9px;padding:8px 3px}
+ .editor-body{grid-template-columns:48px minmax(0,1fr);min-height:0}
+ .tool-rail{grid-column:1;grid-row:1/4;padding:9px 4px;gap:7px}
+ .rail-btn{width:39px;height:45px;font-size:17px}
+ .left-sidebar{grid-column:2;grid-row:1;border-right:0;border-bottom:1px solid var(--line);padding:13px}
+ .canvas-area{grid-column:2;grid-row:2;padding:10px}
+ .right-sidebar{grid-column:2;grid-row:3;padding:13px;border-top:1px solid var(--line)}
+ .canvas-stage{min-height:340px;padding:8px}
+ .canvas-holder{max-width:100%}
+ .right-sidebar .properties-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+ .editor-topbar{padding:11px}
+ .guide-grid{grid-template-columns:1fr}
+ .info-section{padding:16px}
 }
 </style>
 </head>
@@ -199,14 +258,23 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 <button class="btn btn-primary" id="downloadBtn" type="button">↓ Download PNG</button>
 </div>
 </div>
+
 <div class="editor-body">
-<aside class="sidebar left-sidebar">
-<div class="tool-tabs">
-<button class="tool-tab active" data-tool="design" type="button">Design</button>
-<button class="tool-tab" data-tool="text" type="button">Text</button>
-<button class="tool-tab" data-tool="layers" type="button">Layers</button>
+
+<!-- LEFT TOOL RAIL -->
+<div class="tool-rail">
+<button class="rail-btn active" data-tool="design" type="button">🎨<span>Design</span></button>
+<button class="rail-btn" data-tool="text" type="button">T<span>Text</span></button>
+<button class="rail-btn" data-tool="layers" type="button">▤<span>Layers</span></button>
+<button class="rail-btn" data-tool="uploads" type="button">▧<span>Uploads</span></button>
 </div>
+
+<!-- CONTEXTUAL TOOL PANEL -->
+<aside class="left-sidebar">
+
 <div id="designTools">
+<h3 class="tool-panel-title">Design</h3>
+<p class="tool-panel-sub">Choose your layout, size, language and brand colors.</p>
 <div class="tool-section">
 <h3 class="sidebar-title">Poster Setup</h3>
 <div class="field"><label for="templateSelect">Selected Template</label><select id="templateSelect"></select></div>
@@ -216,7 +284,7 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 <div class="field"><label for="language">Text Language</label><select id="language"><option value="en">English</option><option value="ur">Urdu</option></select></div>
 </div>
 <div class="tool-section">
-<h3 class="sidebar-title">Your Business Details</h3>
+<h3 class="sidebar-title">Business Details</h3>
 <div class="field"><label for="brandName">Business Name</label><input id="brandName" value="YOUR BRAND NAME" maxlength="45"></div>
 <div class="field"><label for="mainTitle">Main Heading</label><input id="mainTitle" value="SPECIAL OFFER" maxlength="55"></div>
 <div class="field"><label for="description">Description</label><textarea id="description" maxlength="150">Quality products and excellent service. Visit us today!</textarea></div>
@@ -224,11 +292,6 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 <div class="field"><label for="offer">Offer / Price</label><input id="offer" value="20% OFF" maxlength="25"></div>
 <div class="field"><label for="contact">Contact</label><input id="contact" value="0300 0000000" maxlength="25"></div>
 </div>
-</div>
-<div class="tool-section">
-<h3 class="sidebar-title">Upload Images</h3>
-<div class="field"><label for="photoUpload">Main Photo</label><input type="file" id="photoUpload" accept="image/*"><div class="file-note">Your selected photo stays in your browser.</div></div>
-<div class="field"><label for="logoUpload">Business Logo (Optional)</label><input type="file" id="logoUpload" accept="image/*"></div>
 </div>
 <div class="tool-section">
 <h3 class="sidebar-title">Colors & Fonts</h3>
@@ -241,29 +304,50 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 </select></div>
 </div>
 </div>
+
 <div id="textTools" class="hidden">
-<h3 class="sidebar-title">Add Design Elements</h3>
-<p class="hint">Add extra text or image elements to your poster.</p>
-<div class="button-row"><button class="btn btn-primary" id="addTextBtn" type="button">+ Add Text</button><button class="btn btn-light" id="addImageBtn" type="button">+ Add Image</button></div>
-<p class="hint">Select an element on the poster to move or edit it.</p>
+<h3 class="tool-panel-title">Text & Elements</h3>
+<p class="tool-panel-sub">Add new text or image elements to your design.</p>
+<div class="button-row"><button class="btn btn-primary" id="addTextBtn" type="button">+ Add Text</button></div>
+<div class="button-row" style="margin-top:8px"><button class="btn btn-light" id="addImageBtn" type="button">+ Add Image</button></div>
+<p class="hint">Select an element on the poster to edit it. Drag it to move it.</p>
 </div>
+
 <div id="layersTools" class="hidden">
-<h3 class="sidebar-title">Layers</h3>
-<p class="hint">Select a layer to edit, move forward or backward, or delete it.</p>
+<h3 class="tool-panel-title">Layers</h3>
+<p class="tool-panel-sub">Manage the elements in your poster.</p>
 <div class="layer-list" id="layerList"></div>
-<div class="layer-actions"><button id="moveUpBtn" type="button">↑ Forward</button><button id="moveDownBtn" type="button">↓ Backward</button><button id="deleteLayerBtn" class="danger" type="button">Delete</button></div>
-<div class="button-row" style="margin-top:12px"><button class="btn btn-light" id="addTextBtn2" type="button">+ Text</button><button class="btn btn-light" id="addImageBtn2" type="button">+ Image</button></div>
+<div class="layer-actions">
+<button id="moveUpBtn" type="button">↑ Forward</button>
+<button id="moveDownBtn" type="button">↓ Backward</button>
+<button id="deleteLayerBtn" class="danger" type="button">Delete</button>
 </div>
+</div>
+
+<div id="uploadsTools" class="hidden">
+<h3 class="tool-panel-title">Uploads</h3>
+<p class="tool-panel-sub">Add your own photos and business logo.</p>
+<div class="field"><label for="photoUpload">Main Photo</label><input type="file" id="photoUpload" accept="image/*"><div class="file-note">Your selected photo stays in your browser.</div></div>
+<div class="field"><label for="logoUpload">Business Logo</label><input type="file" id="logoUpload" accept="image/*"></div>
+</div>
+
 </aside>
 
+<!-- MAIN CANVAS -->
 <section class="canvas-area">
-<div class="canvas-toolbar"><div><strong>Poster Canvas</strong><br><small>Tap an element to select · Drag to move</small></div><small>LIVE PREVIEW</small></div>
-<div class="canvas-stage"><div class="canvas-holder"><canvas id="posterCanvas" width="1080" height="1350"></canvas></div></div>
+<div class="canvas-toolbar">
+<div><strong>Poster Canvas</strong><br><small>Tap an element to select · Drag to move · Use properties to resize</small></div>
+<small>LIVE PREVIEW</small>
+</div>
+<div class="canvas-stage">
+<div class="canvas-holder"><canvas id="posterCanvas" width="1080" height="1350"></canvas></div>
+</div>
 <div class="canvas-footer"><span>Design Dost Creative Workspace</span><span>PNG Export Ready</span></div>
 <div class="status" id="statusMessage" aria-live="polite"></div>
 </section>
 
-<aside class="sidebar right-sidebar">
+<!-- RIGHT PROPERTIES PANEL -->
+<aside class="right-sidebar">
 <h3 class="sidebar-title">Element Properties</h3>
 <div id="noLayerSelected" class="property-empty">Select a text, image or shape layer on the canvas or from the Layers tab to edit its properties.</div>
 <div id="layerControls" class="hidden">
@@ -274,7 +358,7 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 <div class="field"><label for="layerFontSize">Font Size</label><input type="number" id="layerFontSize" min="12" max="180" value="50"></div>
 </div>
 <div class="two">
-<div class="field"><label for="layerWidth">Width (%)</label><input type="range" id="layerWidth" min="10" max="100" value="50"></div>
+<div class="field"><label for="layerWidth">Width (%)</label><input type="range" id="layerWidth" min="5" max="100" value="50"></div>
 <div class="field"><label for="layerHeight">Height (%)</label><input type="range" id="layerHeight" min="3" max="100" value="15"></div>
 </div>
 <div class="two">
@@ -283,9 +367,10 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 </div>
 <div class="field"><label for="layerImageUpload">Replace Selected Image</label><input type="file" id="layerImageUpload" accept="image/*"></div>
 </div>
-<p class="hint">You can also drag the selected element directly on the poster.</p>
+<p class="hint">Use the sliders to adjust position and size precisely.</p>
 </div>
 </aside>
+
 </div>
 </div>
 </section>
@@ -326,25 +411,21 @@ const templates=[
 {cat:"Pharmacy & Medical",name:"Medical Care",layout:"medical3",photo:"photo-1603398938378-e54eab446dde",primary:"#087c59",accent:"#d8f4e7",title:"MEDICAL CARE",offer:"BOOK NOW",sub:"For a Better Life",tag:"CARE"},
 {cat:"Pharmacy & Medical",name:"Pharmacy Offer",layout:"medical4",photo:"photo-1587854692152-cbe660dbde88",primary:"#087c59",accent:"#ffdc38",title:"PHARMACY SPECIAL OFFER",offer:"30% OFF",sub:"Quality Medicines • Best Service",tag:"SPECIAL OFFER"},
 {cat:"Pharmacy & Medical",name:"Health First",layout:"medical5",photo:"photo-1471864190281-a93a3070b6de",primary:"#087c59",accent:"#d8f4e7",title:"HEALTH FIRST ALWAYS",offer:"YOUR HEALTH MATTERS",sub:"Your Health Is Our Mission",tag:"HEALTH FIRST"},
-
 {cat:"Food & Restaurant",name:"Delicious Food",layout:"food",photo:"photo-1504674900247-0877df9cc836",primary:"#e66a08",accent:"#ffcf42",title:"DELICIOUS FOOD",offer:"UP TO 40% OFF",sub:"Taste the Difference",tag:"FOOD SPECIAL"},
 {cat:"Food & Restaurant",name:"Pizza Special",layout:"food2",photo:"photo-1513104890138-7c749659a591",primary:"#a62d1b",accent:"#ffdb30",title:"PIZZA SPECIAL",offer:"BUY 1 GET 1 FREE",sub:"Fresh • Hot • Delicious",tag:"PIZZA DEAL"},
 {cat:"Food & Restaurant",name:"Restaurant Menu",layout:"food3",photo:"photo-1546069901-ba9599a7e63c",primary:"#a64a16",accent:"#ffe0a0",title:"RESTAURANT MENU",offer:"EXPLORE NOW",sub:"Fresh Taste Every Day",tag:"OUR MENU"},
 {cat:"Food & Restaurant",name:"Food Festival",layout:"food4",photo:"photo-1555939594-58d7cb561ad1",primary:"#d34b16",accent:"#ffd04a",title:"FOOD FESTIVAL",offer:"ENJOY 50% OFF",sub:"Enjoy Great Taste",tag:"FESTIVAL"},
 {cat:"Food & Restaurant",name:"Chef's Choice",layout:"food5",photo:"photo-1568901346375-23c9450c58cd",primary:"#8f2b1e",accent:"#ffd35a",title:"CHEF'S CHOICE",offer:"SPECIAL MENU",sub:"Good Food • Good Mood",tag:"CHEF SPECIAL"},
-
 {cat:"Clothing & Fashion",name:"New Collection",layout:"fashion",photo:"photo-1490481651871-ab68de25d43d",primary:"#d91678",accent:"#ffd9eb",title:"NEW COLLECTION",offer:"UP TO 50% OFF",sub:"Trendy • Stylish • You",tag:"NEW ARRIVAL"},
 {cat:"Clothing & Fashion",name:"Fashion Sale",layout:"fashion2",photo:"photo-1483985988355-763728e1935b",primary:"#d91678",accent:"#ffc3e0",title:"FASHION SALE",offer:"FLAT 40% OFF",sub:"Dress Better • Feel Better",tag:"SALE"},
 {cat:"Clothing & Fashion",name:"Style Your Life",layout:"fashion3",photo:"photo-1539109136881-3be0616acf4b",primary:"#c52b7c",accent:"#f6d9e9",title:"STYLE YOUR LIFE",offer:"EXPLORE NOW",sub:"Fashion for Every Moment",tag:"STYLE"},
 {cat:"Clothing & Fashion",name:"Luxury Boutique",layout:"fashion4",photo:"photo-1485230895905-ec40ba36b9bc",primary:"#704b69",accent:"#e8c5a8",title:"LUXURY BOUTIQUE",offer:"SHOP NOW",sub:"Premium Fashion",tag:"LUXURY"},
 {cat:"Clothing & Fashion",name:"Modern Fashion",layout:"fashion5",photo:"photo-1529139574466-a303027c1d8b",primary:"#d91678",accent:"#ffe0ed",title:"MODERN FASHION",offer:"BE STYLISH",sub:"Your Style Destination",tag:"MODERN"},
-
 {cat:"Education & Academy",name:"Admissions Open",layout:"education",photo:"photo-1503676260728-1c00da094a0b",primary:"#1265cf",accent:"#c9e6ff",title:"ADMISSIONS OPEN",offer:"ENROLL NOW",sub:"Build Your Future",tag:"ADMISSIONS"},
 {cat:"Education & Academy",name:"Learn Grow Achieve",layout:"education2",photo:"photo-1456513080510-7bf3a84b82f8",primary:"#1265cf",accent:"#d4e9ff",title:"LEARN • GROW • ACHIEVE",offer:"JOIN TODAY",sub:"Expert Faculty • Modern Classes",tag:"ACADEMY"},
 {cat:"Education & Academy",name:"Knowledge Is Power",layout:"education3",photo:"photo-1497633762265-9d179a990aa6",primary:"#1265cf",accent:"#ffe46a",title:"KNOWLEDGE IS POWER",offer:"APPLY TODAY",sub:"Study Smart • Grow Better",tag:"LEARNING"},
 {cat:"Education & Academy",name:"Success Academy",layout:"education4",photo:"photo-1523050854058-8df90110c9f1",primary:"#1265cf",accent:"#d9e9ff",title:"SUCCESS ACADEMY",offer:"ENROLL TODAY",sub:"Your Success Our Goal",tag:"SUCCESS"},
 {cat:"Education & Academy",name:"Education Future",layout:"education5",photo:"photo-1509062522246-3755977927d7",primary:"#1265cf",accent:"#ffe36b",title:"EDUCATION FOR A BETTER TOMORROW",offer:"CONTACT US",sub:"Learn • Practice • Succeed",tag:"EDUCATION"},
-
 {cat:"Business & Sale",name:"Mega Sale",layout:"business",photo:"photo-1472851294608-062f824d29cc",primary:"#5420bd",accent:"#ffdc45",title:"MEGA SALE",offer:"UP TO 70% OFF",sub:"Shop Now • Limited Time",tag:"BIG SALE"},
 {cat:"Business & Sale",name:"Grow Your Business",layout:"business2",photo:"photo-1441986300917-64674bd600d8",primary:"#5420bd",accent:"#e4d5ff",title:"GROW YOUR BUSINESS",offer:"CONTACT NOW",sub:"Quality • Trust • Success",tag:"BUSINESS"},
 {cat:"Business & Sale",name:"Special Offer",layout:"business3",photo:"photo-1523275335684-37898b6baf30",primary:"#5420bd",accent:"#ffe06b",title:"SPECIAL OFFER",offer:"ORDER NOW",sub:"Limited Time Only",tag:"OFFER"},
@@ -422,7 +503,6 @@ function drawTemplate(c,W,H,t,photo){
  const scale=W/480;
  const photoBox=(x,y,w,h)=>{if(photo)drawCover(c,photo,x*scale,y*scale,w*scale,h*scale)};
  const text=(s,x,y,max,size,color,align="left",weight=900)=>drawText(c,s,x*scale,y*scale,max*scale,weight+" "+(size*scale)+"px Inter,Arial,sans-serif",color,align);
-
  c.save();
  if(t.layout==="medical"){
   c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(230,0,250,420);
@@ -549,9 +629,6 @@ function drawTemplate(c,W,H,t,photo){
   text("DON'T MISS OUT",240,570,440,15,p,"center");
  }
  c.restore();
- c.save();
- c.fillStyle="rgba(255,255,255,.94)";c.fillRect(0,0, W,Math.max(0,0));
- c.restore();
 }
 
 function newLayer(type,name,props={}){return{id:nextLayerId++,type,name,x:10,y:10,w:80,h:15,text:"",color:"#ffffff",fontSize:48,align:"left",image:null,visible:true,...props}}
@@ -569,18 +646,32 @@ function addDefaultLayers(){
 }
 function openEditor(index){
  selectedIndex=index;const t=currentTemplate();
- $("templateSelect").value=String(index);$("primaryColor").value=t.primary;$("accentColor").value=t.accent;
- $("mainTitle").value=t.title;$("offer").value=t.offer;$("description").value="Quality products and excellent service. Visit us today!";
+ $("templateSelect").value=String(index);
+ $("primaryColor").value=t.primary;$("accentColor").value=t.accent;
+ $("brandName").value="YOUR BRAND NAME";
+ $("mainTitle").value=t.title;$("offer").value=t.offer;
+ $("description").value="Quality products and excellent service. Visit us today!";
+ $("contact").value="0300 0000000";
  $("photoUpload").value="";$("logoUpload").value="";$("layerImageUpload").value="";
  $("posterSize").value="portrait";$("language").value="en";$("fontSelect").value="Inter";
- uploadedPhoto=null;logoImage=null;$("editorSection").classList.add("show");
- $("editorSection").scrollIntoView({behavior:"smooth",block:"start"});setStatus("Loading your selected template...");
- getImage(t.photo).then(img=>{builtImage=img;addDefaultLayers();drawPoster();setStatus("Template ready. Customize your poster.")})
- .catch(()=>{builtImage=null;addDefaultLayers();drawPoster();setStatus("Template image could not load. You can upload your own image.")});
+ uploadedPhoto=null;logoImage=null;
+ $("editorSection").classList.add("show");
+ $("editorSection").scrollIntoView({behavior:"smooth",block:"start"});
+ setStatus("Loading your selected template...");
+ getImage(t.photo).then(img=>{
+  builtImage=img;addDefaultLayers();drawPoster();
+  setStatus("Template ready. Customize your poster.");
+ }).catch(()=>{
+  builtImage=null;addDefaultLayers();drawPoster();
+  setStatus("Template image could not load. You can upload your own image.");
+ });
 }
 function wrapLines(text,maxWidth,font){
  ctx.font=font;const words=String(text||"").split(/\s+/);let line="",lines=[];
- words.forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test});
+ words.forEach(word=>{
+  const test=line?line+" "+word:word;
+  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test
+ });
  if(line)lines.push(line);return lines;
 }
 function drawLayer(l){
@@ -588,121 +679,265 @@ function drawLayer(l){
  const x=canvas.width*l.x/100,y=canvas.height*l.y/100,w=canvas.width*l.w/100,h=canvas.height*l.h/100;
  if(l.type==="image"){
   if(l.image)drawCover(ctx,l.image,x,y,w,h);
-  else{ctx.fillStyle="#e6e2f0";ctx.fillRect(x,y,w,h)}
- }else if(l.type==="shape"){round(ctx,x,y,w,h,Math.min(25,h/5),l.color)}
- else if(l.type==="text"&&l.text){
+  else{ctx.save();ctx.fillStyle="#e6e2f0";ctx.fillRect(x,y,w,h);ctx.restore()}
+ }else if(l.type==="shape"){
+  round(ctx,x,y,w,h,Math.min(25,h/5),l.color)
+ }else if(l.type==="text"&&l.text){
   const size=Math.max(12,l.fontSize*(canvas.width/1080));
   const font=$("language").value==="ur"?'"Noto Nastaliq Urdu","Noto Sans Arabic",serif':$("fontSelect").value+",Arial,sans-serif";
   ctx.save();ctx.fillStyle=l.color;ctx.font="800 "+size+"px "+font;ctx.textAlign=l.align||"left";ctx.textBaseline="top";
   const lines=wrapLines(l.text,w,ctx.font),tx=l.align==="center"?x+w/2:l.align==="right"?x+w:x;
-  lines.slice(0,9).forEach((line,i)=>ctx.fillText(line,tx,y+i*size*1.35,w));ctx.restore();
+  lines.slice(0,9).forEach((line,i)=>ctx.fillText(line,tx,y+i*size*1.35,w));
+  ctx.restore();
  }
 }
 function drawPoster(){
- const size=sizes[$("posterSize").value]||sizes.portrait;canvas.width=size[0];canvas.height=size[1];
+ const size=sizes[$("posterSize").value]||sizes.portrait;
+ canvas.width=size[0];canvas.height=size[1];
  const W=canvas.width,H=canvas.height,t=currentTemplate();
  drawTemplate(ctx,W,H,t,uploadedPhoto||builtImage);
+
+ /* Image layers are drawn first so they do not cover text. */
+ layers.filter(l=>l.type==="image").forEach(drawLayer);
  layers.filter(l=>l.type!=="image").forEach(drawLayer);
- const imageLayer=layers.find(l=>l.type==="image");
- if(imageLayer&&imageLayer.image)drawLayer(imageLayer);
- if(logoImage){const max=125,ratio=Math.min(max/logoImage.width,max/logoImage.height),w=logoImage.width*ratio,h=logoImage.height*ratio;ctx.save();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(95,95,76,0,Math.PI*2);ctx.fill();ctx.drawImage(logoImage,95-w/2,95-h/2,w,h);ctx.restore()}
+
+ if(logoImage){
+  const max=Math.min(125,W*.12),ratio=Math.min(max/logoImage.width,max/logoImage.height);
+  const w=logoImage.width*ratio,h=logoImage.height*ratio;
+  ctx.save();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(95,95,76,0,Math.PI*2);ctx.fill();
+  ctx.drawImage(logoImage,95-w/2,95-h/2,w,h);ctx.restore();
+ }
  const l=layers.find(a=>a.id===selectedLayerId);
- if(l&&l.visible){const x=W*l.x/100,y=H*l.y/100,w=W*l.w/100,h=H*l.h/100;ctx.save();ctx.strokeStyle="#563bd1";ctx.lineWidth=Math.max(3,W*.004);ctx.setLineDash([12,8]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);ctx.restore()}
+ if(l&&l.visible){
+  const x=W*l.x/100,y=H*l.y/100,w=W*l.w/100,h=H*l.h/100;
+  ctx.save();ctx.strokeStyle="#563bd1";ctx.lineWidth=Math.max(3,W*.003);
+  ctx.setLineDash([12,8]);ctx.strokeRect(x,y,w,h);ctx.setLineDash([]);
+  ctx.fillStyle="#563bd1";
+  const handle=16;ctx.fillRect(x+w-handle/2,y+h-handle/2,handle,handle);
+  ctx.restore();
+ }
 }
 function updateLayerList(){
  const list=$("layerList");list.innerHTML="";
  layers.forEach(l=>{
-  const b=document.createElement("button");b.type="button";b.className="layer-item"+(l.id===selectedLayerId?" active":"");
+  const b=document.createElement("button");b.type="button";
+  b.className="layer-item"+(l.id===selectedLayerId?" active":"");
   const icon=document.createElement("span");icon.textContent=l.type==="image"?"🖼️":l.type==="shape"?"⬛":"T";
   const name=document.createElement("span");name.className="layer-name";name.textContent=l.name;
   const visibility=document.createElement("span");visibility.textContent=l.visible?"●":"○";visibility.title="Toggle visibility";
-  visibility.addEventListener("click",e=>{e.stopPropagation();l.visible=!l.visible;updateLayerList();drawPoster()});
-  b.append(icon,name,visibility);b.addEventListener("click",()=>selectLayer(l.id));list.appendChild(b);
+  visibility.addEventListener("click",e=>{
+   e.stopPropagation();l.visible=!l.visible;updateLayerList();drawPoster();
+  });
+  b.append(icon,name,visibility);
+  b.addEventListener("click",()=>selectLayer(l.id));
+  list.appendChild(b);
  });
 }
 function validColor(c){return /^#[0-9a-f]{6}$/i.test(c||"")}
 function selectLayer(id){
  selectedLayerId=id;const l=layers.find(a=>a.id===id);
- if(!l){$("layerControls").classList.add("hidden");$("noLayerSelected").classList.remove("hidden");updateLayerList();drawPoster();return}
- $("layerControls").classList.remove("hidden");$("noLayerSelected").classList.add("hidden");
- $("layerText").value=l.text||"";$("layerColor").value=validColor(l.color)?l.color:"#ffffff";
- $("layerFontSize").value=l.fontSize||48;$("layerWidth").value=l.w;$("layerHeight").value=l.h;$("layerX").value=l.x;$("layerY").value=l.y;
+ if(!l){
+  $("layerControls").classList.add("hidden");
+  $("noLayerSelected").classList.remove("hidden");
+  updateLayerList();drawPoster();return;
+ }
+ $("layerControls").classList.remove("hidden");
+ $("noLayerSelected").classList.add("hidden");
+ $("layerText").value=l.text||"";
+ $("layerColor").value=validColor(l.color)?l.color:"#ffffff";
+ $("layerFontSize").value=l.fontSize||48;
+ $("layerWidth").value=l.w;$("layerHeight").value=l.h;
+ $("layerX").value=l.x;$("layerY").value=l.y;
  $("layerText").parentElement.classList.toggle("hidden",l.type!=="text");
  $("layerFontSize").parentElement.parentElement.classList.toggle("hidden",l.type!=="text");
  $("layerImageUpload").parentElement.classList.toggle("hidden",l.type!=="image");
  $("layerColor").parentElement.parentElement.classList.toggle("hidden",l.type==="image");
  updateLayerList();drawPoster();
 }
-function updateSelected(prop,value){const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;l[prop]=value;drawPoster();updateLayerList()}
-function addText(){const l=newLayer("text","New Text",{x:15,y:40,w:70,h:12,text:"YOUR TEXT",color:"#222222",fontSize:55});layers.push(l);selectLayer(l.id)}
-function addImage(){const l=newLayer("image","New Image",{x:25,y:35,w:50,h:25,image:null});layers.push(l);selectLayer(l.id)}
-function moveLayer(direction){const i=layers.findIndex(l=>l.id===selectedLayerId);if(i<0)return;const j=i+direction;if(j<0||j>=layers.length)return;[layers[i],layers[j]]=[layers[j],layers[i]];updateLayerList();drawPoster()}
-function deleteLayer(){const i=layers.findIndex(l=>l.id===selectedLayerId);if(i<0)return;layers.splice(i,1);selectedLayerId=layers.length?layers[layers.length-1].id:null;selectLayer(selectedLayerId)}
-function readFile(file,callback){
- if(!file)return;if(!file.type.startsWith("image/")){setStatus("Please select a valid image file.");return}
- const reader=new FileReader();reader.onload=()=>loadImage(reader.result).then(callback).catch(()=>setStatus("Unable to read this image."));reader.readAsDataURL(file);
+function updateSelected(prop,value){
+ const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
+ l[prop]=value;drawPoster();updateLayerList();
 }
-function readMainPhoto(file){readFile(file,img=>{uploadedPhoto=img;const l=layers.find(a=>a.name==="Main Photograph");if(l)l.image=img;drawPoster();setStatus("Your photo has been added.")})}
+function addText(){
+ const l=newLayer("text","New Text",{x:15,y:40,w:70,h:12,text:"YOUR TEXT",color:"#222222",fontSize:55});
+ layers.push(l);selectLayer(l.id);
+}
+function addImage(){
+ const l=newLayer("image","New Image",{x:25,y:35,w:50,h:25,image:null});
+ layers.push(l);selectLayer(l.id);
+}
+function moveLayer(direction){
+ const i=layers.findIndex(l=>l.id===selectedLayerId);
+ if(i<0)return;
+ const j=i+direction;if(j<0||j>=layers.length)return;
+ [layers[i],layers[j]]=[layers[j],layers[i]];
+ updateLayerList();drawPoster();
+}
+function deleteLayer(){
+ const i=layers.findIndex(l=>l.id===selectedLayerId);if(i<0)return;
+ layers.splice(i,1);
+ selectedLayerId=layers.length?layers[layers.length-1].id:null;
+ selectLayer(selectedLayerId);
+}
+function readFile(file,callback){
+ if(!file)return;
+ if(!file.type.startsWith("image/")){setStatus("Please select a valid image file.");return}
+ const reader=new FileReader();
+ reader.onload=()=>loadImage(reader.result).then(callback).catch(()=>setStatus("Unable to read this image."));
+ reader.readAsDataURL(file);
+}
+function readMainPhoto(file){
+ readFile(file,img=>{
+  uploadedPhoto=img;
+  const l=layers.find(a=>a.name==="Main Photograph");
+  if(l)l.image=img;
+  drawPoster();setStatus("Your photo has been added.");
+ });
+}
 function resetDesign(){
- const t=currentTemplate();$("brandName").value="YOUR BRAND NAME";$("mainTitle").value=t.title;
- $("description").value="Quality products and excellent service. Visit us today!";$("offer").value=t.offer;$("contact").value="0300 0000000";
+ const t=currentTemplate();
+ $("brandName").value="YOUR BRAND NAME";
+ $("mainTitle").value=t.title;
+ $("description").value="Quality products and excellent service. Visit us today!";
+ $("offer").value=t.offer;$("contact").value="0300 0000000";
  $("posterSize").value="portrait";$("language").value="en";$("fontSelect").value="Inter";
  $("photoUpload").value="";$("logoUpload").value="";$("layerImageUpload").value="";
- $("primaryColor").value=t.primary;$("accentColor").value=t.accent;uploadedPhoto=null;logoImage=null;addDefaultLayers();drawPoster();setStatus("Design has been reset.");
+ $("primaryColor").value=t.primary;$("accentColor").value=t.accent;
+ uploadedPhoto=null;logoImage=null;builtImage=null;
+ getImage(t.photo).then(img=>{builtImage=img;addDefaultLayers();drawPoster()}).catch(()=>{addDefaultLayers();drawPoster()});
+ setStatus("Design has been reset.");
 }
 async function downloadPoster(){
  setStatus("Preparing your PNG poster...");
  try{
-  await document.fonts.ready;const old=selectedLayerId;selectedLayerId=null;drawPoster();
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG creation failed");
-  const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="design-dost-poster.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
-  selectedLayerId=old;drawPoster();setStatus("Your poster download has started.");
- }catch(e){drawPoster();setStatus("Download could not be completed. Try again or use another image.")}
+  await document.fonts.ready;
+  const old=selectedLayerId;selectedLayerId=null;drawPoster();
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw new Error("PNG creation failed");
+  const url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="design-dost-poster.png";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  selectedLayerId=old;drawPoster();
+  setStatus("Your poster download has started.");
+ }catch(e){
+  drawPoster();setStatus("Download could not be completed. Try again or use another image.");
+ }
 }
-document.querySelectorAll(".tool-tab").forEach(btn=>btn.addEventListener("click",()=>{
- document.querySelectorAll(".tool-tab").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
- $("designTools").classList.toggle("hidden",btn.dataset.tool!=="design");
- $("textTools").classList.toggle("hidden",btn.dataset.tool!=="text");
- $("layersTools").classList.toggle("hidden",btn.dataset.tool!=="layers");
-}));
+
+/* Tool rail navigation */
+document.querySelectorAll(".rail-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".rail-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  const tool=btn.dataset.tool;
+  ["design","text","layers","uploads"].forEach(name=>{
+   $(name+"Tools").classList.toggle("hidden",name!==tool);
+  });
+ });
+});
+
 ["brandName","mainTitle","description","offer","contact","posterSize","language","fontSelect","primaryColor","accentColor"].forEach(id=>{
  $(id).addEventListener("input",()=>{
-  const mapping={brandName:"Business Name",mainTitle:"Main Heading",description:"Description",offer:"Offer Text",contact:"Contact Details"};
-  if(mapping[id]){const l=layers.find(a=>a.name===mapping[id]);if(l)l.text=$(id).value}
+  const mapping={
+   brandName:"Business Name",mainTitle:"Main Heading",
+   description:"Description",offer:"Offer Text",contact:"Contact Details"
+  };
+  if(mapping[id]){
+   const l=layers.find(a=>a.name===mapping[id]);
+   if(l)l.text=$(id).value;
+  }
+  if(id==="primaryColor"){
+   const t=currentTemplate();
+   layers.forEach(l=>{if(l.type==="text"&&(l.name==="Business Name"||l.name==="Main Heading"||l.name==="Offer Text"||l.name==="Contact Details"))l.color=$(id).value});
+  }
   drawPoster();
  });
 });
-$("templateSelect").addEventListener("change",e=>{const i=Number(e.target.value);if(templates[i])openEditor(i)});
+$("templateSelect").addEventListener("change",e=>{
+ const i=Number(e.target.value);if(templates[i])openEditor(i);
+});
 $("photoUpload").addEventListener("change",e=>readMainPhoto(e.target.files[0]));
-$("logoUpload").addEventListener("change",e=>readFile(e.target.files[0],img=>{logoImage=img;drawPoster();setStatus("Your logo has been added.")}));
-$("resetBtn").addEventListener("click",resetDesign);$("downloadBtn").addEventListener("click",downloadPoster);
-$("backToTemplates").addEventListener("click",()=>{$("editorSection").classList.remove("show");$("templates").scrollIntoView({behavior:"smooth"})});
+$("logoUpload").addEventListener("change",e=>readFile(e.target.files[0],img=>{
+ logoImage=img;drawPoster();setStatus("Your logo has been added.");
+}));
+$("resetBtn").addEventListener("click",resetDesign);
+$("downloadBtn").addEventListener("click",downloadPoster);
+$("backToTemplates").addEventListener("click",()=>{
+ $("editorSection").classList.remove("show");
+ $("templates").scrollIntoView({behavior:"smooth"});
+});
 $("layerText").addEventListener("input",e=>updateSelected("text",e.target.value));
 $("layerColor").addEventListener("input",e=>updateSelected("color",e.target.value));
 $("layerFontSize").addEventListener("input",e=>updateSelected("fontSize",Math.max(12,Math.min(180,Number(e.target.value)||12))));
-[["layerWidth","w"],["layerHeight","h"],["layerX","x"],["layerY","y"]].forEach(([id,prop])=>$(id).addEventListener("input",e=>updateSelected(prop,Number(e.target.value))));
-$("layerImageUpload").addEventListener("change",e=>readFile(e.target.files[0],img=>{const l=layers.find(a=>a.id===selectedLayerId);if(l&&l.type==="image"){l.image=img;drawPoster();setStatus("Selected image has been replaced.")}}));
-$("addTextBtn").addEventListener("click",addText);$("addImageBtn").addEventListener("click",addImage);
-$("addTextBtn2").addEventListener("click",addText);$("addImageBtn2").addEventListener("click",addImage);
-$("moveUpBtn").addEventListener("click",()=>moveLayer(1));$("moveDownBtn").addEventListener("click",()=>moveLayer(-1));$("deleteLayerBtn").addEventListener("click",deleteLayer);
+[["layerWidth","w"],["layerHeight","h"],["layerX","x"],["layerY","y"]].forEach(([id,prop])=>{
+ $(id).addEventListener("input",e=>{
+  const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
+  l[prop]=Number(e.target.value);
+  l.x=Math.min(l.x,100-l.w);l.y=Math.min(l.y,100-l.h);
+  drawPoster();
+ });
+});
+$("layerImageUpload").addEventListener("change",e=>readFile(e.target.files[0],img=>{
+ const l=layers.find(a=>a.id===selectedLayerId);
+ if(l&&l.type==="image"){l.image=img;drawPoster();setStatus("Selected image has been replaced.");}
+}));
+$("addTextBtn").addEventListener("click",addText);
+$("addImageBtn").addEventListener("click",addImage);
+$("moveUpBtn").addEventListener("click",()=>moveLayer(1));
+$("moveDownBtn").addEventListener("click",()=>moveLayer(-1));
+$("deleteLayerBtn").addEventListener("click",deleteLayer);
 
-function pointerPosition(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height}}
-function hitLayer(x,y){for(let i=layers.length-1;i>=0;i--){const l=layers[i];if(!l.visible)continue;const lx=canvas.width*l.x/100,ly=canvas.height*l.y/100,lw=canvas.width*l.w/100,lh=canvas.height*l.h/100;if(x>=lx&&x<=lx+lw&&y>=ly&&y<=ly+lh)return l}return null}
+function pointerPosition(e){
+ const r=canvas.getBoundingClientRect();
+ return{x:(e.clientX-r.left)/r.width*canvas.width,y:(e.clientY-r.top)/r.height*canvas.height};
+}
+function hitLayer(x,y){
+ for(let i=layers.length-1;i>=0;i--){
+  const l=layers[i];if(!l.visible)continue;
+  const lx=canvas.width*l.x/100,ly=canvas.height*l.y/100;
+  const lw=canvas.width*l.w/100,lh=canvas.height*l.h/100;
+  if(x>=lx&&x<=lx+lw&&y>=ly&&y<=ly+lh)return l;
+ }
+ return null;
+}
 canvas.addEventListener("pointerdown",e=>{
- const p=pointerPosition(e),l=hitLayer(p.x,p.y);if(!l){selectLayer(null);return}
- selectLayer(l.id);dragging=true;dragStart={x:p.x,y:p.y,lx:l.x,ly:l.y};canvas.setPointerCapture(e.pointerId);
+ const p=pointerPosition(e),l=hitLayer(p.x,p.y);
+ if(!l){selectLayer(null);return;}
+ selectLayer(l.id);
+ const lx=canvas.width*l.x/100,ly=canvas.height*l.y/100;
+ const lw=canvas.width*l.w/100,lh=canvas.height*l.h/100;
+ const handleX=lx+lw,handleY=ly+lh;
+ const onResize=Math.abs(p.x-handleX)<25&&Math.abs(p.y-handleY)<25;
+ dragging=true;
+ dragStart={x:p.x,y:p.y,lx:l.x,ly:l.y,w:l.w,h:l.h,resize:onResize};
+ canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove",e=>{
- if(!dragging||!dragStart)return;const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
- const p=pointerPosition(e);l.x=Math.max(0,Math.min(100-l.w,dragStart.lx+(p.x-dragStart.x)/canvas.width*100));
- l.y=Math.max(0,Math.min(100-l.h,dragStart.ly+(p.y-dragStart.y)/canvas.height*100));
- $("layerX").value=l.x;$("layerY").value=l.y;drawPoster();
+ if(!dragging||!dragStart)return;
+ const l=layers.find(a=>a.id===selectedLayerId);if(!l)return;
+ const p=pointerPosition(e),dx=(p.x-dragStart.x)/canvas.width*100,dy=(p.y-dragStart.y)/canvas.height*100;
+ if(dragStart.resize){
+  l.w=Math.max(5,Math.min(100-dragStart.lx,dragStart.w+dx));
+  l.h=Math.max(3,Math.min(100-dragStart.ly,dragStart.h+dy));
+  $("layerWidth").value=l.w;$("layerHeight").value=l.h;
+ }else{
+  l.x=Math.max(0,Math.min(100-l.w,dragStart.lx+dx));
+  l.y=Math.max(0,Math.min(100-l.h,dragStart.ly+dy));
+  $("layerX").value=l.x;$("layerY").value=l.y;
+ }
+ drawPoster();
 });
 function stopDrag(){dragging=false;dragStart=null}
-canvas.addEventListener("pointerup",stopDrag);canvas.addEventListener("pointercancel",stopDrag);
+canvas.addEventListener("pointerup",stopDrag);
+canvas.addEventListener("pointercancel",stopDrag);
 
 $("year").textContent=new Date().getFullYear();
-templates.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=t.cat+" — "+t.name;$("templateSelect").appendChild(o)});
+templates.forEach((t,i)=>{
+ const o=document.createElement("option");
+ o.value=i;o.textContent=t.cat+" — "+t.name;
+ $("templateSelect").appendChild(o);
+});
 renderGallery();
 </script>
 </body>
