@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#563bd1">
-<meta name="description" content="Create professional Urdu and English posters online with Design Dost. Explore 25 editable templates for pharmacy, food, fashion, education and business. Customize and download PNG posters for free.">
+<meta name="description" content="Create professional Urdu and English posters online with Design Dost. Explore 50 editable templates across 10 categories including pharmacy, food, fashion, education, business, real estate, events, digital marketing, technology and wellness. Customize and download PNG posters for free.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://designdoststudio.github.io/">
 <meta name="google-adsense-account" content="ca-pub-9432807820750105">
@@ -49,6 +49,11 @@ header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid 
 .fashion{background:linear-gradient(110deg,#db1678,#fa4aa0)}
 .education{background:linear-gradient(110deg,#1265cf,#278cff)}
 .business{background:linear-gradient(110deg,#4520a8,#7b3ce1)}
+.realestate{background:linear-gradient(110deg,#12566f,#238eaa)}
+.events{background:linear-gradient(110deg,#9b285f,#d85c91)}
+.digital{background:linear-gradient(110deg,#4325a5,#8061e8)}
+.technology{background:linear-gradient(110deg,#174b83,#3186c9)}
+.wellness{background:linear-gradient(110deg,#9b3c68,#d77c9d)}
 .template-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .template-card{min-width:0;background:#fff;border:1px solid #e9e4ef;border-radius:11px;overflow:hidden;transition:.2s}
 .template-card:hover{transform:translateY(-4px);border-color:#b9a4ef;box-shadow:0 9px 22px #39207818}
@@ -161,14 +166,14 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 <div class="hero-tag">YOUR FREE ONLINE DESIGN STUDIO</div>
 <h1>Design Dost – Create Beautiful Posters</h1>
 <p>Choose from 25 creative poster templates. Customize text, images and colors to create professional Urdu and English designs for your business, shop, academy or social media.</p>
-<div class="hero-points"><span>✦ 25 Unique Templates</span><span>✦ Easy Customization</span><span>✦ Urdu & English</span><span>✦ Download PNG</span></div>
+<div class="hero-points"><span>✦ 50 Unique Templates</span><span>✦ Easy Customization</span><span>✦ Urdu & English</span><span>✦ Download PNG</span></div>
 </div>
 </section>
 <main class="container">
 <section id="templates">
 <div class="section-heading">
 <div><h2 class="section-title">Explore Our Template Collection</h2><p class="section-sub">Choose a category and select any design to start creating your poster.</p></div>
-<div class="count-pill">25 PROFESSIONAL TEMPLATES</div>
+<div class="count-pill">50 PROFESSIONAL TEMPLATES</div>
 </div>
 <div class="gallery" id="gallery"></div>
 </section>
@@ -306,11 +311,38 @@ const templates=[
 {cat:"Business & Sale",name:"Special Offer",layout:"business3",photo:"photo-1523275335684-37898b6baf30",primary:"#5420bd",accent:"#ffe06b",title:"SPECIAL OFFER",offer:"ORDER NOW",sub:"Limited Time Only",tag:"OFFER"},
 {cat:"Business & Sale",name:"Premium Deal",layout:"business4",photo:"photo-1556742049-0cfed4f6a45d",primary:"#252c79",accent:"#ffe05c",title:"PREMIUM DEAL",offer:"BUY NOW",sub:"Best Quality • Best Price",tag:"PREMIUM"},
 {cat:"Business & Sale",name:"Big Discount Sale",layout:"business5",photo:"photo-1556740758-90de374c12ad",primary:"#5420bd",accent:"#ffdf4d",title:"BIG DISCOUNT SALE",offer:"FLAT 60% OFF",sub:"Don't Miss Out",tag:"DISCOUNT"}
+,
+{cat:"Real Estate",name:"Dream Home",layout:"business",photo:"photo-1600598763-06c9c9e6f2b8",primary:"#176b87",accent:"#d7f3ff",title:"FIND YOUR DREAM HOME",offer:"BOOK A VISIT",sub:"A Place to Call Your Own",tag:"PROPERTY"},
+{cat:"Real Estate",name:"Luxury Living",layout:"business2",photo:"photo-1600607687939-ce8a6c25118c",primary:"#176b87",accent:"#e2f4f7",title:"LUXURY LIVING",offer:"EXPLORE HOMES",sub:"Premium Homes • Prime Locations",tag:"LUXURY"},
+{cat:"Real Estate",name:"Property Investment",layout:"business3",photo:"photo-1600566753086-00f18fb6b3ea",primary:"#176b87",accent:"#f4d58d",title:"SMART PROPERTY INVESTMENT",offer:"CONTACT US",sub:"Build Your Future Today",tag:"INVEST"},
+{cat:"Real Estate",name:"Modern Apartments",layout:"business4",photo:"photo-1600566753190-17f0baa2a6c3",primary:"#176b87",accent:"#d7edf5",title:"MODERN APARTMENTS",offer:"VIEW PROJECT",sub:"Comfort • Style • Convenience",tag:"APARTMENTS"},
+{cat:"Real Estate",name:"Plots Available",layout:"business5",photo:"photo-1600585154340-be6161a56a0c",primary:"#176b87",accent:"#f5d76e",title:"PLOTS AVAILABLE",offer:"LIMITED DEAL",sub:"Choose Your Perfect Location",tag:"PLOTS"},
+{cat:"Events & Celebrations",name:"Wedding Invitation",layout:"fashion",photo:"photo-1519741497674-611481863552",primary:"#a53b72",accent:"#f8dce9",title:"YOU ARE INVITED",offer:"SAVE THE DATE",sub:"Celebrate Love • Create Memories",tag:"WEDDING"},
+{cat:"Events & Celebrations",name:"Birthday Party",layout:"food2",photo:"photo-1530103862676-de8c9de3f5e5",primary:"#a53b72",accent:"#ffe16a",title:"LET'S CELEBRATE",offer:"BIRTHDAY PARTY",sub:"Join Us for a Special Day",tag:"BIRTHDAY"},
+{cat:"Events & Celebrations",name:"Grand Opening",layout:"business3",photo:"photo-1511578314322-379afb476865",primary:"#a53b72",accent:"#f6d68b",title:"GRAND OPENING",offer:"YOU ARE WELCOME",sub:"Join Us for the Celebration",tag:"OPENING"},
+{cat:"Events & Celebrations",name:"Festival Night",layout:"food4",photo:"photo-1492684223066-81342ee5ff30",primary:"#a53b72",accent:"#f7d75b",title:"FESTIVAL NIGHT",offer:"GET YOUR TICKETS",sub:"Music • Lights • Memories",tag:"FESTIVAL"},
+{cat:"Events & Celebrations",name:"Special Occasion",layout:"fashion3",photo:"photo-1511795409834-ef04bbd61622",primary:"#a53b72",accent:"#f4d7e5",title:"MAKE IT MEMORABLE",offer:"JOIN THE EVENT",sub:"Moments Worth Celebrating",tag:"SPECIAL DAY"},
+{cat:"Social Media & Digital Marketing",name:"Grow Online",layout:"business2",photo:"photo-1460925895917-afdab827c52f",primary:"#5b3acb",accent:"#e3ddff",title:"GROW YOUR BRAND ONLINE",offer:"START TODAY",sub:"Reach More • Grow Faster",tag:"DIGITAL"},
+{cat:"Social Media & Digital Marketing",name:"Social Media Offer",layout:"business",photo:"photo-1611162617474-5b21e879e113",primary:"#5b3acb",accent:"#ffdc55",title:"SOCIAL MEDIA SPECIAL",offer:"BOOST YOUR BRAND",sub:"Creative Content That Connects",tag:"SOCIAL"},
+{cat:"Social Media & Digital Marketing",name:"Content Creator",layout:"fashion5",photo:"photo-1552664730-d307ca884978",primary:"#5b3acb",accent:"#e3ddff",title:"CREATE • SHARE • INSPIRE",offer:"LET'S COLLABORATE",sub:"Make Your Content Stand Out",tag:"CREATOR"},
+{cat:"Social Media & Digital Marketing",name:"Marketing Agency",layout:"business4",photo:"photo-1553877522-43269d4ea984",primary:"#5b3acb",accent:"#ffe06b",title:"DIGITAL MARKETING",offer:"GET A FREE QUOTE",sub:"Strategy • Creativity • Results",tag:"AGENCY"},
+{cat:"Social Media & Digital Marketing",name:"New Campaign",layout:"education3",photo:"photo-1557838923-2985c318be48",primary:"#5b3acb",accent:"#ffe06b",title:"LAUNCH YOUR CAMPAIGN",offer:"LEARN MORE",sub:"Ideas That Move Businesses",tag:"CAMPAIGN"},
+{cat:"Technology & IT",name:"Tech Solutions",layout:"business2",photo:"photo-1518770660439-4636190af475",primary:"#1761a0",accent:"#d8eaff",title:"SMART TECH SOLUTIONS",offer:"CONTACT OUR TEAM",sub:"Technology for a Better Future",tag:"TECH"},
+{cat:"Technology & IT",name:"Mobile & Gadgets",layout:"business4",photo:"photo-1511707171634-5f897ff02aa9",primary:"#1761a0",accent:"#e1efff",title:"LATEST GADGETS",offer:"SHOP NOW",sub:"Discover What's New",tag:"GADGETS"},
+{cat:"Technology & IT",name:"Web Development",layout:"education2",photo:"photo-1498050108023-c5249f4df085",primary:"#1761a0",accent:"#d8eaff",title:"BUILD YOUR WEBSITE",offer:"GET STARTED",sub:"Modern Websites • Smart Solutions",tag:"WEB"},
+{cat:"Technology & IT",name:"IT Services",layout:"medical3",photo:"photo-1550751827-4bd374c3f58b",primary:"#1761a0",accent:"#d8eaff",title:"RELIABLE IT SERVICES",offer:"BOOK A CONSULTATION",sub:"Support • Security • Systems",tag:"IT SERVICES"},
+{cat:"Technology & IT",name:"Software Launch",layout:"business5",photo:"photo-1555066931-4365d14bab8c",primary:"#1761a0",accent:"#ffe06b",title:"INTRODUCING OUR SOFTWARE",offer:"TRY IT TODAY",sub:"Work Smarter • Do More",tag:"SOFTWARE"},
+{cat:"Fitness & Beauty",name:"Fitness Motivation",layout:"fashion",photo:"photo-1534438327276-14e5300c3a48",primary:"#bd4c77",accent:"#f8dce8",title:"YOUR FITNESS JOURNEY",offer:"JOIN TODAY",sub:"Stronger Every Day",tag:"FITNESS"},
+{cat:"Fitness & Beauty",name:"Gym Membership",layout:"business3",photo:"photo-1534258936925-c58bed479fcb",primary:"#bd4c77",accent:"#ffe06b",title:"GYM MEMBERSHIP",offer:"SPECIAL DISCOUNT",sub:"Train Hard • Feel Great",tag:"GYM"},
+{cat:"Fitness & Beauty",name:"Beauty Salon",layout:"fashion3",photo:"photo-1560066984-138dadb4c035",primary:"#bd4c77",accent:"#f8dce8",title:"FEEL BEAUTIFUL",offer:"BOOK YOUR APPOINTMENT",sub:"Beauty • Care • Confidence",tag:"SALON"},
+{cat:"Fitness & Beauty",name:"Skincare Essentials",layout:"medical5",photo:"photo-1608248543803-ba4f8c70ae0b",primary:"#bd4c77",accent:"#f8dce8",title:"GLOW EVERY DAY",offer:"EXPLORE OUR RANGE",sub:"Care for Your Natural Beauty",tag:"SKINCARE"},
+{cat:"Fitness & Beauty",name:"Wellness Lifestyle",layout:"education5",photo:"photo-1544367567-0f2fcb009e0b",primary:"#bd4c77",accent:"#e1f0dc",title:"LIVE WELL • FEEL WELL",offer:"START YOUR JOURNEY",sub:"Healthy Habits • Happier Life",tag:"WELLNESS"}
+
 ];
 const $=id=>document.getElementById(id);
 const canvas=$("posterCanvas"),ctx=canvas.getContext("2d");
 const sizes={portrait:[1080,1350],square:[1080,1080],story:[1080,1920],landscape:[1200,628]};
-const categories=[{name:"Pharmacy & Medical",className:"pharmacy"},{name:"Food & Restaurant",className:"food"},{name:"Clothing & Fashion",className:"fashion"},{name:"Education & Academy",className:"education"},{name:"Business & Sale",className:"business"}];
+const categories=[{name:"Pharmacy & Medical",className:"pharmacy"},{name:"Food & Restaurant",className:"food"},{name:"Clothing & Fashion",className:"fashion"},{name:"Education & Academy",className:"education"},{name:"Business & Sale",className:"business"},{name:"Real Estate",className:"realestate"},{name:"Events & Celebrations",className:"events"},{name:"Social Media & Digital Marketing",className:"digital"},{name:"Technology & IT",className:"technology"},{name:"Fitness & Beauty",className:"wellness"}];
 let selectedIndex=0,builtImage=null,uploadedPhoto=null,logoImage=null,layers=[],selectedLayerId=null,nextLayerId=1,imageCache={},dragging=false,dragStart=null,undoStack=[],redoStack=[],historyLock=false;
 function imageUrl(id,width=700){return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w="+width+"&q=82"}
 function loadImage(url){return new Promise((resolve,reject)=>{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("Image could not be loaded"));img.src=url})}
@@ -325,7 +357,7 @@ function renderGallery(){
   const block=document.createElement("section");block.className="category-block";
   const heading=document.createElement("div");heading.className="category-heading "+cat.className;
   const h=document.createElement("h3");h.textContent=cat.name;
-  const count=document.createElement("span");count.textContent="5 PROFESSIONAL TEMPLATES";
+  const count=document.createElement("span");count.textContent=templates.filter(t=>t.cat===cat.name).length+" PROFESSIONAL TEMPLATES";
   heading.append(h,count);
   const grid=document.createElement("div");grid.className="template-grid";
   templates.forEach((t,i)=>{
