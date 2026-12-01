@@ -265,7 +265,7 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 <section class="info-section">
 <h2>How to Create a Poster with Design Dost</h2>
 <p>Design Dost is a free online poster maker that helps individuals, shop owners, students and small businesses create promotional graphics without complicated design software.</p>
-<ol><li>Choose from 50 professional templates across 10 categories.</li><li>Click Customize on the design you like.</li><li>Enter your business name, heading, description, offer and contact information.</li><li>Upload your own product photograph or logo.</li><li>Adjust the colors, text and individual design elements.</li><li>Download your completed poster as a PNG image.</li></ol>
+<ol><li>Choose from 50 professionally designed templates across 10 categories. Add your own editable text, shapes and images in the editor.</li><li>Click Customize on the design you like.</li><li>Enter your business name, heading, description, offer and contact information.</li><li>Upload your own product photograph or logo.</li><li>Adjust the colors, text and individual design elements.</li><li>Download your completed poster as a PNG image.</li></ol>
 <h3>Poster Sizes Available</h3><p>Design Dost supports portrait, square, story and landscape poster formats for common social media and promotional uses.</p>
 <h3>Privacy-Friendly Editing</h3><p>Photo and logo selections are processed in your browser for poster creation. Your selected personal images are not uploaded to our website through this editor. Built-in template photographs require an internet connection.</p>
 </section>
@@ -482,16 +482,13 @@ function drawTemplate(c,W,H,t,photo){
 }
 function newLayer(type,name,props={}){return{id:nextLayerId++,type,name,x:10,y:10,w:80,h:15,text:"",color:"#ffffff",fontSize:48,align:"left",image:null,visible:true,...props}}
 function addDefaultLayers(){
- const t=currentTemplate();
- layers=[
- newLayer("text","Business Name",{x:7,y:5,w:86,h:7,text:$("brandName").value,color:t.primary,fontSize:34}),
- newLayer("text","Main Heading",{x:7,y:18,w:86,h:17,text:$("mainTitle").value,color:t.primary,fontSize:62}),
- newLayer("text","Description",{x:7,y:39,w:86,h:12,text:$("description").value,color:"#514d5d",fontSize:27}),
- newLayer("text","Offer Text",{x:7,y:65,w:86,h:10,text:$("offer").value,color:t.primary,fontSize:48,align:"center"}),
- newLayer("text","Contact Details",{x:7,y:90,w:86,h:6,text:$("contact").value,color:t.primary,fontSize:25,align:"center"})
- ];
- if(logoImage)layers.push(newLayer("image","Business Logo",{x:2,y:2,w:13,h:10,image:logoImage}));
- selectedLayerId=layers[1].id;updateLayerList();selectLayer(selectedLayerId);
+ // Template artwork already contains its own designed headline, offer and layout.
+ // Do not add generic duplicate text layers on top of that artwork.
+ layers=[];
+ if(logoImage)layers.push(newLayer("image","Business Logo",{x:3,y:3,w:14,h:10,image:logoImage}));
+ selectedLayerId=layers.length?layers[0].id:null;
+ updateLayerList();
+ selectLayer(selectedLayerId);
 }
 function openEditor(index){
  selectedIndex=index;const t=templates[index];
@@ -503,7 +500,7 @@ function openEditor(index){
  uploadedPhoto=null;logoImage=null;undoStack=[];redoStack=[];updateHistoryButtons();
  $("editorSection").classList.add("show");$("editorSection").scrollIntoView({behavior:"smooth",block:"start"});
  setStatus("Loading your selected template...");
- getImage(t.photo).then(img=>{if(selectedIndex!==index)return;builtImage=img;addDefaultLayers();drawPoster();setStatus("Template ready. Customize your poster.")}).catch(()=>{if(selectedIndex!==index)return;builtImage=null;addDefaultLayers();drawPoster();setStatus("Template photo could not load. You can upload your own photo.")});
+ getImage(t.photo).then(img=>{if(selectedIndex!==index)return;builtImage=img;addDefaultLayers();drawPoster();setStatus("Template ready. Add editable text, shapes or images from the Text & Elements tools.")}).catch(()=>{if(selectedIndex!==index)return;builtImage=null;addDefaultLayers();drawPoster();setStatus("Template photo could not load. You can upload your own photo.")});
 }
 function wrapLines(text,maxWidth,font){
  ctx.font=font;const words=String(text||"").split(/\s+/);let line="",lines=[];
