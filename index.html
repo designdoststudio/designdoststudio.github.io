@@ -627,7 +627,7 @@ function drawTemplate(c,W,H,t,photo){
  }else if(t.layout==="business4"){
   c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");round(c,150,500,180,55,p);text("BUY NOW",240,517,170,18,"#fff","center");
 
- }else if(/^pro\\d+$/.test(t.layout)){
+ }else if(/^pro\d+$/.test(t.layout)){
   const variant=Number(t.layout.slice(3))%5;
   const ink="#17233b",white="#ffffff";
   if(variant===1){
