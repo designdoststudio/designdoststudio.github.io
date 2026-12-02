@@ -610,33 +610,33 @@ function drawTemplate(c,W,H,t,photo){
  }else if(t.layout==="food5"){
   c.fillStyle="#fff0cf";c.fillRect(0,0,W,H);photoBox(160,0,320,420);text("CHEF'S",20,55,280,42,p);text("CHOICE",20,105,280,42,p);round(c,20,190,200,62,20,a);text("SPECIAL FOOD",120,209,180,17,p,"center");c.fillStyle=p;c.fillRect(0,465,480,135);text("GOOD FOOD • GOOD MOOD",240,515,450,20,"#fff","center");
  }else if(t.layout==="fashion"){
-  c.fillStyle="#ffe8f2";c.fillRect(0,0,W,H);photoBox(185,0,295,600);text("NEW",20,55,230,45,p);text("COLLECTION",20,105,230,36,p);round(c,20,200,180,80,"#c91857");text("UP TO",110,211,160,15,"#fff","center");text("50% OFF",110,235,165,28,"#fff","center");text("TRENDY • STYLISH • YOU",240,540,440,16,p,"center");
+  c.fillStyle="#ffe8f2";c.fillRect(0,0,W,H);photoBox(185,0,295,600);text("NEW",20,55,230,45,p);text("COLLECTION",20,105,230,36,p);round(c,20,200,180,80,12,"#c91857");text("UP TO",110,211,160,15,"#fff","center");text("50% OFF",110,235,165,28,"#fff","center");text("TRENDY • STYLISH • YOU",240,540,440,16,p,"center");
  }else if(t.layout==="fashion2"){
-  c.fillStyle="#fce1ee";c.fillRect(0,0,W,H);photoBox(0,210,480,300);text("FASHION",20,35,440,45,p);text("SALE",20,85,440,45,p);round(c,20,145,270,55,p);text("FLAT 40% OFF",155,160,250,23,"#fff","center");text("DRESS BETTER",240,535,440,22,"#321a28","center");
+  c.fillStyle="#fce1ee";c.fillRect(0,0,W,H);photoBox(0,210,480,300);text("FASHION",20,35,440,45,p);text("SALE",20,85,440,45,p);round(c,20,145,270,55,12,p);text("FLAT 40% OFF",155,160,250,23,"#fff","center");text("DRESS BETTER",240,535,440,22,"#321a28","center");
  }else if(t.layout==="fashion3"){
-  c.fillStyle="#f8e1ef";c.fillRect(0,0,W,H);photoBox(185,0,295,480);text("STYLE",20,75,220,42,p);text("YOUR LIFE",20,125,220,42,p);round(c,20,220,185,55,p);text("EXPLORE NOW",112,236,175,17,"#fff","center");text("FASHION FOR YOU",240,535,440,18,p,"center");
+  c.fillStyle="#f8e1ef";c.fillRect(0,0,W,H);photoBox(185,0,295,480);text("STYLE",20,75,220,42,p);text("YOUR LIFE",20,125,220,42,p);round(c,20,220,185,55,12,p);text("EXPLORE NOW",112,236,175,17,"#fff","center");text("FASHION FOR YOU",240,535,440,18,p,"center");
  }else if(t.layout==="fashion4"){
-  c.fillStyle="#f7e9df";c.fillRect(0,0,W,H);photoBox(0,0,480,350);c.fillStyle="#37252e";c.fillRect(0,350,480,250);text("LUXURY",240,385,440,36,"#fff","center");text("BOUTIQUE",240,425,440,31,a,"center");round(c,145,500,190,55,a);text("SHOP NOW",240,516,180,18,"#34242b","center");
+  c.fillStyle="#f7e9df";c.fillRect(0,0,W,H);photoBox(0,0,480,350);c.fillStyle="#37252e";c.fillRect(0,350,480,250);text("LUXURY",240,385,440,36,"#fff","center");text("BOUTIQUE",240,425,440,31,a,"center");round(c,145,500,190,55,12,a);text("SHOP NOW",240,516,180,18,"#34242b","center");
  }else if(t.layout==="fashion5"){
   c.fillStyle="#fce8f0";c.fillRect(0,0,W,H);photoBox(0,205,480,290);text("MODERN",20,45,440,42,p);text("FASHION",20,90,440,42,p);text("BE STYLISH",240,530,440,25,p,"center");
  }else if(t.layout==="education"){
-  c.fillStyle="#e4f2ff";c.fillRect(0,0,W,H);photoBox(0,220,480,270);text("ADMISSIONS",20,40,440,42,"#123c77");text("OPEN",20,85,440,47,"#123c77");round(c,25,150,225,50,p);text("ENROLL NOW",137,164,210,19,"#fff","center");text("BUILD YOUR FUTURE",240,535,440,22,p,"center");
+  c.fillStyle="#e4f2ff";c.fillRect(0,0,W,H);photoBox(0,220,480,270);text("ADMISSIONS",20,40,440,42,"#123c77");text("OPEN",20,85,440,47,"#123c77");round(c,25,150,225,50,12,p);text("ENROLL NOW",137,164,210,19,"#fff","center");text("BUILD YOUR FUTURE",240,535,440,22,p,"center");
  }else if(t.layout==="education2"){
-  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,350,220,250);text("LEARN • GROW",240,48,440,34,p,"center");text("ACHIEVE",240,92,440,40,p,"center");["Expert Faculty","Modern Classes","Bright Future"].forEach((s,i)=>text("● "+s,245,175+i*36,420,18,p));round(c,240,500,200,55,p);text("JOIN TODAY",340,517,190,18,"#fff","center");
+  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,350,220,250);text("LEARN • GROW",240,48,440,34,p,"center");text("ACHIEVE",240,92,440,40,p,"center");["Expert Faculty","Modern Classes","Bright Future"].forEach((s,i)=>text("● "+s,245,175+i*36,420,18,p));round(c,240,500,200,55,12,p);text("JOIN TODAY",340,517,190,18,"#fff","center");
  }else if(t.layout==="education3"){
-  c.fillStyle="#e7f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,310);c.fillStyle=p;c.fillRect(0,310,480,290);text("KNOWLEDGE",240,355,440,32,"#fff","center");text("IS POWER",240,395,440,40,a,"center");text("STUDY SMART • GROW BETTER",240,490,440,17,"#fff","center");round(c,140,530,200,45,a);text("APPLY TODAY",240,542,190,16,p,"center");
+  c.fillStyle="#e7f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,310);c.fillStyle=p;c.fillRect(0,310,480,290);text("KNOWLEDGE",240,355,440,32,"#fff","center");text("IS POWER",240,395,440,40,a,"center");text("STUDY SMART • GROW BETTER",240,490,440,17,"#fff","center");round(c,140,530,200,45,12,a);text("APPLY TODAY",240,542,190,16,p,"center");
  }else if(t.layout==="education4"){
-  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);c.fillStyle=p;c.fillRect(0,370,480,230);text("SUCCESS ACADEMY",240,405,440,29,"#fff","center");text("YOUR SUCCESS OUR GOAL",240,450,440,17,a,"center");round(c,140,505,200,50,"#fff");text("ENROLL TODAY",240,520,190,16,p,"center");
+  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);c.fillStyle=p;c.fillRect(0,370,480,230);text("SUCCESS ACADEMY",240,405,440,29,"#fff","center");text("YOUR SUCCESS OUR GOAL",240,450,440,17,a,"center");round(c,140,505,200,50,12,"#fff");text("ENROLL TODAY",240,520,190,16,p,"center");
  }else if(t.layout==="education5"){
   c.fillStyle="#e5f1ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("EDUCATION",20,390,440,32,p);text("FOR A BETTER TOMORROW",20,435,440,22,p);text("LEARN • PRACTICE • SUCCEED",240,520,440,17,p,"center");
  }else if(t.layout==="business"){
-  c.fillStyle="#f4eaff";c.fillRect(0,0,W,H);photoBox(0,0,480,390);text("MEGA",20,400,440,45,p);text("SALE",20,445,440,45,p);round(c,220,450,235,70,p);text("UP TO 70% OFF",337,468,220,23,"#fff","center");text("SHOP NOW",240,550,440,18,p,"center");
+  c.fillStyle="#f4eaff";c.fillRect(0,0,W,H);photoBox(0,0,480,390);text("MEGA",20,400,440,45,p);text("SALE",20,445,440,45,p);round(c,220,450,235,70,12,p);text("UP TO 70% OFF",337,468,220,23,"#fff","center");text("SHOP NOW",240,550,440,18,p,"center");
  }else if(t.layout==="business2"){
-  c.fillStyle="#e9e1ff";c.fillRect(0,0,W,H);photoBox(0,0,235,600);text("GROW",250,65,220,37,p);text("YOUR",250,110,220,37,p);text("BUSINESS",250,155,220,37,p);round(c,255,280,200,58,p);text("CONTACT NOW",355,298,190,17,"#fff","center");text("QUALITY • TRUST",355,390,220,15,p,"center");
+  c.fillStyle="#e9e1ff";c.fillRect(0,0,W,H);photoBox(0,0,235,600);text("GROW",250,65,220,37,p);text("YOUR",250,110,220,37,p);text("BUSINESS",250,155,220,37,p);round(c,255,280,200,58,12,p);text("CONTACT NOW",355,298,190,17,"#fff","center");text("QUALITY • TRUST",355,390,220,15,p,"center");
  }else if(t.layout==="business3"){
-  c.fillStyle="#fff3cf";c.fillRect(0,0,W,H);photoBox(0,0,480,360);text("SPECIAL",20,380,440,43,p);text("OFFER",20,425,440,43,p);round(c,240,500,215,60,p);text("ORDER NOW",347,518,200,18,"#fff","center");text("LIMITED TIME ONLY",240,570,440,14,p,"center");
+  c.fillStyle="#fff3cf";c.fillRect(0,0,W,H);photoBox(0,0,480,360);text("SPECIAL",20,380,440,43,p);text("OFFER",20,425,440,43,p);round(c,240,500,215,60,12,p);text("ORDER NOW",347,518,200,18,"#fff","center");text("LIMITED TIME ONLY",240,570,440,14,p,"center");
  }else if(t.layout==="business4"){
-  c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");round(c,150,500,180,55,p);text("BUY NOW",240,517,170,18,"#fff","center");
+  c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");round(c,150,500,180,55,12,p);text("BUY NOW",240,517,170,18,"#fff","center");
 
  }else if(/^pro\d+$/.test(t.layout)){
   const variant=Number(t.layout.slice(3))%5;
@@ -649,26 +649,26 @@ function drawTemplate(c,W,H,t,photo){
    c.fillStyle="#ffffff";c.fillRect(0,0,W,H);photoBox(205,0,275,600);
    c.fillStyle=p;c.fillRect(0,0,225,600);c.fillStyle=a;c.beginPath();c.arc(190,185,82,0,Math.PI*2);c.fill();
    text(t.tag||"FEATURED",22,54,185,14,a);text(t.title,22,125,190,30,white);text(t.sub,22,285,180,16,white);
-   round(c,18,430,190,78,a);text(t.offer,113,452,175,22,p,"center");text("DISCOVER MORE",113,483,175,12,p,"center");
+   round(c,18,430,190,78,12,a);text(t.offer,113,452,175,22,p,"center");text("DISCOVER MORE",113,483,175,12,p,"center");
   }else if(variant===3){
    c.fillStyle=p;c.fillRect(0,0,W,H);photoBox(18,18,444,340);
    c.fillStyle=a;c.beginPath();c.moveTo(18,310);c.lineTo(462,270);c.lineTo(462,365);c.lineTo(18,405);c.closePath();c.fill();
    text(t.tag||"NEW",40,345,400,15,p);text(t.title,24,435,432,32,white,"center");
-   round(c,100,510,280,55,a);text(t.offer,240,526,260,19,p,"center");text(t.sub,240,585,440,13,white,"center");
+   round(c,100,510,280,55,12,a);text(t.offer,240,526,260,19,p,"center");text(t.sub,240,585,440,13,white,"center");
   }else if(variant===4){
    c.fillStyle="#f6f4fb";c.fillRect(0,0,W,H);photoBox(0,0,480,430);
-   c.fillStyle=p;c.fillRect(0,390,480,210);round(c,20,24,145,34,a);text(t.tag||"JUST FOR YOU",92,34,132,12,p,"center");
+   c.fillStyle=p;c.fillRect(0,390,480,210);round(c,20,24,145,34,12,a);text(t.tag||"JUST FOR YOU",92,34,132,12,p,"center");
    text(t.title,24,455,430,32,white);text(t.sub,24,505,430,16,white);
-   round(c,260,535,195,48,a);text(t.offer,357,549,180,17,p,"center");
+   round(c,260,535,195,48,12,a);text(t.offer,357,549,180,17,p,"center");
   }else{
    c.fillStyle=a;c.fillRect(0,0,W,H);photoBox(0,0,480,600);
    c.fillStyle="rgba(12,20,38,.58)";c.fillRect(0,0,480,600);
-   round(c,24,28,150,38,a);text(t.tag||"SPOTLIGHT",99,40,138,13,p,"center");
+   round(c,24,28,150,38,12,a);text(t.tag||"SPOTLIGHT",99,40,138,13,p,"center");
    text(t.title,24,175,430,39,white);text(t.sub,24,240,410,18,white);
-   round(c,24,420,270,78,a);text(t.offer,159,443,250,25,p,"center");text("EXPLORE NOW",159,475,240,13,p,"center");
+   round(c,24,420,270,78,12,a);text(t.offer,159,443,250,25,p,"center");text("EXPLORE NOW",159,475,240,13,p,"center");
   }
   }else{
-  c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);round(c,230,490,225,65,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");text("DON'T MISS OUT",240,570,440,15,p,"center");
+  c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);round(c,230,490,225,65,12,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");text("DON'T MISS OUT",240,570,440,15,p,"center");
  }
  c.restore();
 }
