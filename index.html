@@ -798,7 +798,7 @@ document.querySelectorAll(".rail-btn").forEach(btn=>{
 const mapping={brandName:"Business Name",mainTitle:"Main Heading",description:"Description",offer:"Offer Text",contact:"Contact Details"};
 ["brandName","mainTitle","description","offer","contact"].forEach(id=>{
  $(id).addEventListener("input",()=>{
-  const l=layers.find(a=>a.name===mapping[id]);if(l){l.text=$(id).value;drawPoster()}
+  const l=layers.find(a=>a.name===mapping[id]);if(l)l.text=$(id).value;drawPoster();
  });
 });
 ["posterSize","language","fontSelect","primaryColor","accentColor"].forEach(id=>{
