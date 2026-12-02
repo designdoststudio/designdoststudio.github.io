@@ -365,7 +365,13 @@ function renderGallery(){
    const card=document.createElement("article");card.className="template-card";
    const imageBox=document.createElement("div");imageBox.className="template-image";
    const preview=document.createElement("canvas");preview.width=480;preview.height=600;
-   drawTemplate(preview.getContext("2d"),480,600,t,null);
+   const previewCtx=preview.getContext("2d");
+   drawTemplate(previewCtx,480,600,t,null);
+   // Load each template's own stock photo into its gallery preview.
+   getImage(t.photo).then(img=>{
+    if(!preview.isConnected)return;
+    drawTemplate(previewCtx,480,600,t,img);
+   }).catch(()=>{});
    const number=document.createElement("span");number.className="template-number";number.textContent="DESIGN "+String((i%5)+1).padStart(2,"0");
    imageBox.append(preview,number);
    const info=document.createElement("div");info.className="template-info";
