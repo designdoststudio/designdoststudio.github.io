@@ -590,53 +590,53 @@ function drawTemplate(c,W,H,t,photo){
  const text=(s,x,y,max,size,color,align="left",weight=900)=>drawText(c,s,x*scale,y*scale,max*scale,weight+" "+(size*scale)+"px Inter,Arial,sans-serif",color,align);
  c.save();
  if(t.layout==="medical"){
-  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(230,0,250,420);round(c,0,0,255,600,0,"#f2fff8");c.fillStyle=p;c.fillRect(0,0,480,14);text("YOUR HEALTH",24,65,210,34,p);text("IS OUR",24,105,210,34,p);text("PRIORITY",24,145,210,34,p);round(c,25,255,165,92,18,a);text("20% OFF",107,279,150,34,"#18251e","center");round(c,0,480,480,120,0,p);text("TRUSTED CARE • BETTER LIFE",240,520,420,18,"#fff","center");
+  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(230,0,250,420);c.fillStyle=p;c.fillRect(0,0,480,14);text("YOUR HEALTH",24,65,210,34,p);text("IS OUR",24,105,210,34,p);text("PRIORITY",24,145,210,34,p);text("20% OFF",107,279,150,34,"#18251e","center");text("TRUSTED CARE • BETTER LIFE",240,520,420,18,"#fff","center");
  }else if(t.layout==="medical2"){
-  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(0,255,480,230);text("STAY HEALTHY",24,45,430,37,p);text("STAY HAPPY",24,88,430,37,p);["✓ Expert Doctors","✓ Quality Medicine","✓ Affordable Prices"].forEach((s,i)=>text(s,35,155+i*30,420,17,"#245d45"));round(c,80,510,320,55,25,p);text("GET WELL SOON",240,526,300,19,"#fff","center");
+  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(0,255,480,230);text("STAY HEALTHY",24,45,430,37,p);text("STAY HAPPY",24,88,430,37,p);["✓ Expert Doctors","✓ Quality Medicine","✓ Affordable Prices"].forEach((s,i)=>text(s,35,155+i*30,420,17,"#245d45"));text("GET WELL SOON",240,526,300,19,"#fff","center");
  }else if(t.layout==="medical3"){
-  c.fillStyle="#eaf7f3";c.fillRect(0,0,W,H);photoBox(0,0,480,345);c.fillStyle=p;c.fillRect(0,345,480,255);text("MEDICAL CARE",240,390,440,38,"#fff","center");text("FOR A BETTER LIFE",240,445,440,23,a,"center");round(c,150,510,180,55,25,"#fff");text("BOOK NOW",240,526,170,19,p,"center");
+  c.fillStyle="#eaf7f3";c.fillRect(0,0,W,H);photoBox(0,0,480,345);text("MEDICAL CARE",240,390,440,38,"#fff","center");text("FOR A BETTER LIFE",240,445,440,23,a,"center");text("BOOK NOW",240,526,170,19,p,"center");
  }else if(t.layout==="medical4"){
-  c.fillStyle=p;c.fillRect(0,0,W,H);photoBox(0,300,480,230);text("PHARMACY",24,48,430,32,"#fff");text("SPECIAL OFFER",24,88,430,36,"#fff");round(c,25,165,245,100,15,a);text("30% OFF",147,193,220,40,p,"center");text("QUALITY MEDICINES",240,550,440,20,"#fff","center");
+  c.fillStyle=p;c.fillRect(0,0,W,H);photoBox(0,300,480,230);text("PHARMACY",24,48,430,32,"#fff");text("SPECIAL OFFER",24,88,430,36,"#fff");text("30% OFF",147,193,220,40,p,"center");text("QUALITY MEDICINES",240,550,440,20,"#fff","center");
  }else if(t.layout==="medical5"){
-  c.fillStyle="#e5f8ee";c.fillRect(0,0,W,H);photoBox(210,0,270,420);c.fillStyle=p;c.fillRect(0,420,480,180);text("HEALTH FIRST",22,65,420,39,p);text("ALWAYS",22,110,420,39,p);text("YOUR HEALTH IS OUR MISSION",240,475,440,18,"#fff","center");round(c,85,520,310,48,22,a);text("HEALTHCARE YOU TRUST",240,534,290,16,p,"center");
+  c.fillStyle="#e5f8ee";c.fillRect(0,0,W,H);photoBox(210,0,270,420);text("HEALTH FIRST",22,65,420,39,p);text("ALWAYS",22,110,420,39,p);text("YOUR HEALTH IS OUR MISSION",240,475,440,18,"#fff","center");text("HEALTHCARE YOU TRUST",240,534,290,16,p,"center");
  }else if(t.layout==="food"){
-  c.fillStyle="#fff0d4";c.fillRect(0,0,W,H);photoBox(0,185,480,310);text("DELICIOUS",22,40,430,43,"#321a10");text("FOOD",22,88,430,43,"#321a10");round(c,20,135,245,55,25,"#d52220");text("UP TO 40% OFF",142,151,225,20,"#fff","center");c.fillStyle=p;c.fillRect(0,500,480,100);text("TASTE THE DIFFERENCE",240,535,440,19,"#fff","center");
+  c.fillStyle="#fff0d4";c.fillRect(0,0,W,H);photoBox(0,185,480,310);text("DELICIOUS",22,40,430,43,"#321a10");text("FOOD",22,88,430,43,"#321a10");text("UP TO 40% OFF",142,151,225,20,"#fff","center");text("TASTE THE DIFFERENCE",240,535,440,19,"#fff","center");
  }else if(t.layout==="food2"){
-  c.fillStyle="#45180e";c.fillRect(0,0,W,H);photoBox(0,240,480,270);text("PIZZA",20,40,440,55,a);text("SPECIAL",20,100,440,48,a);round(c,20,170,300,65,5,"#ffdc25");text("BUY 1 GET 1 FREE",170,187,280,25,"#23150d","center");text("FRESH • HOT • DELICIOUS",240,545,440,18,"#fff","center");
+  c.fillStyle="#45180e";c.fillRect(0,0,W,H);photoBox(0,240,480,270);text("PIZZA",20,40,440,55,a);text("SPECIAL",20,100,440,48,a);text("BUY 1 GET 1 FREE",170,187,280,25,"#23150d","center");text("FRESH • HOT • DELICIOUS",240,545,440,18,"#fff","center");
  }else if(t.layout==="food3"){
-  c.fillStyle="#fff3d9";c.fillRect(0,0,W,H);photoBox(0,0,480,340);c.fillStyle=p;c.fillRect(0,340,480,260);text("RESTAURANT",240,380,440,32,"#fff","center");text("MENU",240,420,440,42,a,"center");round(c,125,505,230,55,25,"#fff");text("EXPLORE NOW",240,522,210,18,p,"center");
+  c.fillStyle="#fff3d9";c.fillRect(0,0,W,H);photoBox(0,0,480,340);text("RESTAURANT",240,380,440,32,"#fff","center");text("MENU",240,420,440,42,a,"center");text("EXPLORE NOW",240,522,210,18,p,"center");
  }else if(t.layout==="food4"){
-  c.fillStyle="#51190f";c.fillRect(0,0,W,H);photoBox(0,230,480,280);text("FOOD",20,40,440,48,a);text("FESTIVAL",20,95,440,48,"#fff");round(c,20,165,300,50,20,p);text("ENJOY GREAT TASTE",170,179,280,17,"#fff","center");text("50% OFF",240,535,440,40,a,"center");
+  c.fillStyle="#51190f";c.fillRect(0,0,W,H);photoBox(0,230,480,280);text("FOOD",20,40,440,48,a);text("FESTIVAL",20,95,440,48,"#fff");text("ENJOY GREAT TASTE",170,179,280,17,"#fff","center");text("50% OFF",240,535,440,40,a,"center");
  }else if(t.layout==="food5"){
-  c.fillStyle="#fff0cf";c.fillRect(0,0,W,H);photoBox(160,0,320,420);text("CHEF'S",20,55,280,42,p);text("CHOICE",20,105,280,42,p);round(c,20,190,200,62,20,a);text("SPECIAL FOOD",120,209,180,17,p,"center");c.fillStyle=p;c.fillRect(0,465,480,135);text("GOOD FOOD • GOOD MOOD",240,515,450,20,"#fff","center");
+  c.fillStyle="#fff0cf";c.fillRect(0,0,W,H);photoBox(160,0,320,420);text("CHEF'S",20,55,280,42,p);text("CHOICE",20,105,280,42,p);text("SPECIAL FOOD",120,209,180,17,p,"center");text("GOOD FOOD • GOOD MOOD",240,515,450,20,"#fff","center");
  }else if(t.layout==="fashion"){
-  c.fillStyle="#ffe8f2";c.fillRect(0,0,W,H);photoBox(185,0,295,600);text("NEW",20,55,230,45,p);text("COLLECTION",20,105,230,36,p);round(c,20,200,180,80,12,"#c91857");text("UP TO",110,211,160,15,"#fff","center");text("50% OFF",110,235,165,28,"#fff","center");text("TRENDY • STYLISH • YOU",240,540,440,16,p,"center");
+  c.fillStyle="#ffe8f2";c.fillRect(0,0,W,H);photoBox(185,0,295,600);text("NEW",20,55,230,45,p);text("COLLECTION",20,105,230,36,p);text("UP TO",110,211,160,15,"#fff","center");text("50% OFF",110,235,165,28,"#fff","center");text("TRENDY • STYLISH • YOU",240,540,440,16,p,"center");
  }else if(t.layout==="fashion2"){
-  c.fillStyle="#fce1ee";c.fillRect(0,0,W,H);photoBox(0,210,480,300);text("FASHION",20,35,440,45,p);text("SALE",20,85,440,45,p);round(c,20,145,270,55,12,p);text("FLAT 40% OFF",155,160,250,23,"#fff","center");text("DRESS BETTER",240,535,440,22,"#321a28","center");
+  c.fillStyle="#fce1ee";c.fillRect(0,0,W,H);photoBox(0,210,480,300);text("FASHION",20,35,440,45,p);text("SALE",20,85,440,45,p);text("FLAT 40% OFF",155,160,250,23,"#fff","center");text("DRESS BETTER",240,535,440,22,"#321a28","center");
  }else if(t.layout==="fashion3"){
-  c.fillStyle="#f8e1ef";c.fillRect(0,0,W,H);photoBox(185,0,295,480);text("STYLE",20,75,220,42,p);text("YOUR LIFE",20,125,220,42,p);round(c,20,220,185,55,12,p);text("EXPLORE NOW",112,236,175,17,"#fff","center");text("FASHION FOR YOU",240,535,440,18,p,"center");
+  c.fillStyle="#f8e1ef";c.fillRect(0,0,W,H);photoBox(185,0,295,480);text("STYLE",20,75,220,42,p);text("YOUR LIFE",20,125,220,42,p);text("EXPLORE NOW",112,236,175,17,"#fff","center");text("FASHION FOR YOU",240,535,440,18,p,"center");
  }else if(t.layout==="fashion4"){
-  c.fillStyle="#f7e9df";c.fillRect(0,0,W,H);photoBox(0,0,480,350);c.fillStyle="#37252e";c.fillRect(0,350,480,250);text("LUXURY",240,385,440,36,"#fff","center");text("BOUTIQUE",240,425,440,31,a,"center");round(c,145,500,190,55,12,a);text("SHOP NOW",240,516,180,18,"#34242b","center");
+  c.fillStyle="#f7e9df";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("LUXURY",240,385,440,36,"#fff","center");text("BOUTIQUE",240,425,440,31,a,"center");text("SHOP NOW",240,516,180,18,"#34242b","center");
  }else if(t.layout==="fashion5"){
   c.fillStyle="#fce8f0";c.fillRect(0,0,W,H);photoBox(0,205,480,290);text("MODERN",20,45,440,42,p);text("FASHION",20,90,440,42,p);text("BE STYLISH",240,530,440,25,p,"center");
  }else if(t.layout==="education"){
-  c.fillStyle="#e4f2ff";c.fillRect(0,0,W,H);photoBox(0,220,480,270);text("ADMISSIONS",20,40,440,42,"#123c77");text("OPEN",20,85,440,47,"#123c77");round(c,25,150,225,50,12,p);text("ENROLL NOW",137,164,210,19,"#fff","center");text("BUILD YOUR FUTURE",240,535,440,22,p,"center");
+  c.fillStyle="#e4f2ff";c.fillRect(0,0,W,H);photoBox(0,220,480,270);text("ADMISSIONS",20,40,440,42,"#123c77");text("OPEN",20,85,440,47,"#123c77");text("ENROLL NOW",137,164,210,19,"#fff","center");text("BUILD YOUR FUTURE",240,535,440,22,p,"center");
  }else if(t.layout==="education2"){
-  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,350,220,250);text("LEARN • GROW",240,48,440,34,p,"center");text("ACHIEVE",240,92,440,40,p,"center");["Expert Faculty","Modern Classes","Bright Future"].forEach((s,i)=>text("● "+s,245,175+i*36,420,18,p));round(c,240,500,200,55,12,p);text("JOIN TODAY",340,517,190,18,"#fff","center");
+  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,350,220,250);text("LEARN • GROW",240,48,440,34,p,"center");text("ACHIEVE",240,92,440,40,p,"center");["Expert Faculty","Modern Classes","Bright Future"].forEach((s,i)=>text("● "+s,245,175+i*36,420,18,p));text("JOIN TODAY",340,517,190,18,"#fff","center");
  }else if(t.layout==="education3"){
-  c.fillStyle="#e7f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,310);c.fillStyle=p;c.fillRect(0,310,480,290);text("KNOWLEDGE",240,355,440,32,"#fff","center");text("IS POWER",240,395,440,40,a,"center");text("STUDY SMART • GROW BETTER",240,490,440,17,"#fff","center");round(c,140,530,200,45,12,a);text("APPLY TODAY",240,542,190,16,p,"center");
+  c.fillStyle="#e7f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,310);text("KNOWLEDGE",240,355,440,32,"#fff","center");text("IS POWER",240,395,440,40,a,"center");text("STUDY SMART • GROW BETTER",240,490,440,17,"#fff","center");text("APPLY TODAY",240,542,190,16,p,"center");
  }else if(t.layout==="education4"){
-  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);c.fillStyle=p;c.fillRect(0,370,480,230);text("SUCCESS ACADEMY",240,405,440,29,"#fff","center");text("YOUR SUCCESS OUR GOAL",240,450,440,17,a,"center");round(c,140,505,200,50,12,"#fff");text("ENROLL TODAY",240,520,190,16,p,"center");
+  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("SUCCESS ACADEMY",240,405,440,29,"#fff","center");text("YOUR SUCCESS OUR GOAL",240,450,440,17,a,"center");text("ENROLL TODAY",240,520,190,16,p,"center");
  }else if(t.layout==="education5"){
   c.fillStyle="#e5f1ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("EDUCATION",20,390,440,32,p);text("FOR A BETTER TOMORROW",20,435,440,22,p);text("LEARN • PRACTICE • SUCCEED",240,520,440,17,p,"center");
  }else if(t.layout==="business"){
-  c.fillStyle="#f4eaff";c.fillRect(0,0,W,H);photoBox(0,0,480,390);text("MEGA",20,400,440,45,p);text("SALE",20,445,440,45,p);round(c,220,450,235,70,12,p);text("UP TO 70% OFF",337,468,220,23,"#fff","center");text("SHOP NOW",240,550,440,18,p,"center");
+  c.fillStyle="#f4eaff";c.fillRect(0,0,W,H);photoBox(0,0,480,390);text("MEGA",20,400,440,45,p);text("SALE",20,445,440,45,p);text("UP TO 70% OFF",337,468,220,23,"#fff","center");text("SHOP NOW",240,550,440,18,p,"center");
  }else if(t.layout==="business2"){
-  c.fillStyle="#e9e1ff";c.fillRect(0,0,W,H);photoBox(0,0,235,600);text("GROW",250,65,220,37,p);text("YOUR",250,110,220,37,p);text("BUSINESS",250,155,220,37,p);round(c,255,280,200,58,12,p);text("CONTACT NOW",355,298,190,17,"#fff","center");text("QUALITY • TRUST",355,390,220,15,p,"center");
+  c.fillStyle="#e9e1ff";c.fillRect(0,0,W,H);photoBox(0,0,235,600);text("GROW",250,65,220,37,p);text("YOUR",250,110,220,37,p);text("BUSINESS",250,155,220,37,p);text("CONTACT NOW",355,298,190,17,"#fff","center");text("QUALITY • TRUST",355,390,220,15,p,"center");
  }else if(t.layout==="business3"){
-  c.fillStyle="#fff3cf";c.fillRect(0,0,W,H);photoBox(0,0,480,360);text("SPECIAL",20,380,440,43,p);text("OFFER",20,425,440,43,p);round(c,240,500,215,60,12,p);text("ORDER NOW",347,518,200,18,"#fff","center");text("LIMITED TIME ONLY",240,570,440,14,p,"center");
+  c.fillStyle="#fff3cf";c.fillRect(0,0,W,H);photoBox(0,0,480,360);text("SPECIAL",20,380,440,43,p);text("OFFER",20,425,440,43,p);text("ORDER NOW",347,518,200,18,"#fff","center");text("LIMITED TIME ONLY",240,570,440,14,p,"center");
  }else if(t.layout==="business4"){
-  c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");round(c,150,500,180,55,12,p);text("BUY NOW",240,517,170,18,"#fff","center");
+  c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");text("BUY NOW",240,517,170,18,"#fff","center");
 
  }else if(/^pro\d+$/.test(t.layout)){
   // Photo-first professional templates: no decorative purple/blue panels.
@@ -647,7 +647,7 @@ function drawTemplate(c,W,H,t,photo){
   text(t.sub,24,260,430,18,"#ffffff");
   text(t.offer,24,470,430,25,"#ffffff");
  }else{
-  c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);round(c,230,490,225,65,12,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");text("DON'T MISS OUT",240,570,440,15,p,"center");
+  c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");text("DON'T MISS OUT",240,570,440,15,p,"center");
  }
  c.restore();
 }
