@@ -639,35 +639,14 @@ function drawTemplate(c,W,H,t,photo){
   c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");round(c,150,500,180,55,12,p);text("BUY NOW",240,517,170,18,"#fff","center");
 
  }else if(/^pro\d+$/.test(t.layout)){
-  const variant=Number(t.layout.slice(3))%5;
-  const ink="#17233b",white="#ffffff";
-  if(variant===1){
-   c.fillStyle=a;c.fillRect(0,0,W,H);photoBox(0,0,480,385);
-   c.fillStyle=p;c.beginPath();c.moveTo(0,345);c.lineTo(480,300);c.lineTo(480,600);c.lineTo(0,600);c.closePath();c.fill();
-   text(t.tag||"SPECIAL",24,390,430,15,a);text(t.title,24,435,430,31,white);round(c,24,505,230,58,28,a);text(t.offer,139,522,210,21,p,"center");text(t.sub,240,585,440,13,white,"center");
-  }else if(variant===2){
-   c.fillStyle="#ffffff";c.fillRect(0,0,W,H);photoBox(205,0,275,600);
-   c.fillStyle=p;c.fillRect(0,0,225,600);c.fillStyle=a;c.beginPath();c.arc(190,185,82,0,Math.PI*2);c.fill();
-   text(t.tag||"FEATURED",22,54,185,14,a);text(t.title,22,125,190,30,white);text(t.sub,22,285,180,16,white);
-   round(c,18,430,190,78,12,a);text(t.offer,113,452,175,22,p,"center");text("DISCOVER MORE",113,483,175,12,p,"center");
-  }else if(variant===3){
-   c.fillStyle=p;c.fillRect(0,0,W,H);photoBox(18,18,444,340);
-   c.fillStyle=a;c.beginPath();c.moveTo(18,310);c.lineTo(462,270);c.lineTo(462,365);c.lineTo(18,405);c.closePath();c.fill();
-   text(t.tag||"NEW",40,345,400,15,p);text(t.title,24,435,432,32,white,"center");
-   round(c,100,510,280,55,12,a);text(t.offer,240,526,260,19,p,"center");text(t.sub,240,585,440,13,white,"center");
-  }else if(variant===4){
-   c.fillStyle="#f6f4fb";c.fillRect(0,0,W,H);photoBox(0,0,480,430);
-   c.fillStyle=p;c.fillRect(0,390,480,210);round(c,20,24,145,34,12,a);text(t.tag||"JUST FOR YOU",92,34,132,12,p,"center");
-   text(t.title,24,455,430,32,white);text(t.sub,24,505,430,16,white);
-   round(c,260,535,195,48,12,a);text(t.offer,357,549,180,17,p,"center");
-  }else{
-   c.fillStyle=a;c.fillRect(0,0,W,H);photoBox(0,0,480,600);
-   c.fillStyle="rgba(12,20,38,.58)";c.fillRect(0,0,480,600);
-   round(c,24,28,150,38,12,a);text(t.tag||"SPOTLIGHT",99,40,138,13,p,"center");
-   text(t.title,24,175,430,39,white);text(t.sub,24,240,410,18,white);
-   round(c,24,420,270,78,12,a);text(t.offer,159,443,250,25,p,"center");text("EXPLORE NOW",159,475,240,13,p,"center");
-  }
-  }else{
+  // Photo-first professional templates: no decorative purple/blue panels.
+  photoBox(0,0,480,600);
+  c.fillStyle="rgba(15,20,35,.38)";c.fillRect(0,0,480,600);
+  text(t.tag||"FEATURED",24,35,430,15,"#ffffff");
+  text(t.title,24,190,430,38,"#ffffff");
+  text(t.sub,24,260,430,18,"#ffffff");
+  text(t.offer,24,470,430,25,"#ffffff");
+ }else{
   c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);round(c,230,490,225,65,12,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");text("DON'T MISS OUT",240,570,440,15,p,"center");
  }
  c.restore();
