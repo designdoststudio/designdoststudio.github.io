@@ -639,44 +639,46 @@ function drawTemplate(c,W,H,t,photo){
   c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");text("BUY NOW",240,517,170,18,"#fff","center");
 
  }else if(/^pro\d+$/.test(t.layout)){
-  // Fifty layout variations. Each group has a different photo crop, text hierarchy and panel structure.
-  const n=Number(t.layout.slice(3)),v=((n-1)%50)+1,bg=t.accent||"#eee8ff",dark=t.primary||"#38216d";
-  const box=(x,y,w,h)=>photoBox(x,y,w,h),rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x*scale,y*scale,w*scale,h*scale)},circ=(x,y,r,col)=>{c.beginPath();c.fillStyle=col;c.arc(x*scale,y*scale,r*scale,0,Math.PI*2);c.fill()};
-  const h=(x,y,w,z,col=dark,al="left")=>text(t.title,x,y,w,z,col,al),d=(x,y,w,z,col=dark,al="left")=>text(t.sub,x,y,w,z,col,al),o=(x,y,w,z,col=dark,al="left")=>text(t.offer,x,y,w,z,col,al);
-  rect(0,0,480,600,bg);
-  switch(v){
-  case 1:box(0,0,480,360);rect(0,360,480,240,dark);h(22,390,436,36,"#fff");d(22,455,436,17,"#fff");o(22,520,436,25,"#fff");break;
-  case 2:box(205,0,275,600);rect(0,0,205,600,dark);h(14,100,180,30,"#fff");d(14,225,180,16,"#fff");o(14,440,180,22,"#fff");break;
-  case 3:box(0,0,480,600);rect(0,0,480,600,"rgba(0,0,0,.48)");h(25,150,430,40,"#fff","center");d(25,225,430,18,"#fff","center");o(25,475,430,28,"#fff","center");break;
-  case 4:box(0,0,480,250);circ(240,350,85,dark);h(25,390,430,34,dark,"center");d(25,445,430,16,dark,"center");o(25,520,430,24,dark,"center");break;
-  case 5:box(0,0,300,600);rect(300,0,180,600,dark);h(315,95,150,28,"#fff");d(315,220,150,15,"#fff");o(315,430,150,22,"#fff");break;
-  case 6:box(0,220,480,380);rect(0,0,480,220,dark);h(22,35,436,38,"#fff");d(22,110,436,17,"#fff");o(22,170,436,24,"#fff");break;
-  case 7:box(70,25,340,350);rect(0,400,480,200,dark);h(25,420,430,32,"#fff","center");d(25,475,430,16,"#fff","center");o(25,530,430,24,"#fff","center");break;
-  case 8:box(0,0,480,420);rect(0,420,480,180,bg);h(20,438,440,33,dark,"center");o(20,495,440,25,dark,"center");d(20,550,440,15,dark,"center");break;
-  case 9:box(240,0,240,600);rect(0,0,240,600,dark);h(18,80,205,34,"#fff");d(18,210,205,16,"#fff");o(18,430,205,23,"#fff");break;
-  case 10:box(0,0,480,300);rect(0,300,480,300,dark);rect(20,320,440,260,bg);h(38,350,404,30,dark);d(38,415,404,16,dark);o(38,510,404,23,dark);break;
-  case 11:box(0,0,480,600);rect(0,0,480,125,dark);rect(0,465,480,135,dark);h(22,35,436,30,"#fff");o(22,490,436,25,"#fff");d(22,545,436,15,"#fff");break;
-  case 12:box(0,0,480,600);rect(0,360,480,240,"rgba(10,15,25,.8)");h(22,385,436,35,"#fff");d(22,445,436,17,"#fff");o(22,520,436,24,"#fff");break;
-  case 13:box(0,0,210,600);box(270,0,210,600);rect(210,0,60,600,dark);h(12,210,186,24,dark);o(12,315,186,21,dark);d(12,420,186,14,dark);break;
-  case 14:box(25,25,430,270);rect(0,320,480,280,dark);h(25,350,430,35,"#fff");d(25,420,430,16,"#fff");o(25,515,430,24,"#fff");break;
-  case 15:box(0,0,480,370);rect(0,370,480,230,bg);rect(18,390,444,190,dark);h(35,410,410,29,"#fff");o(35,475,410,24,"#fff");d(35,530,410,15,"#fff");break;
-  case 16:box(0,0,480,600);rect(0,0,480,150,dark);h(20,45,440,34,"#fff");rect(0,470,480,130,dark);o(20,495,440,25,"#fff");d(20,545,440,15,"#fff");break;
-  case 17:box(120,0,360,600);rect(0,0,120,600,dark);h(8,95,104,22,"#fff");d(8,245,104,13,"#fff");o(8,445,104,19,"#fff");break;
-  case 18:box(0,115,480,365);rect(0,0,480,115,dark);rect(0,480,480,120,bg);h(20,28,440,30,"#fff");o(20,505,440,24,dark,"center");d(20,555,440,15,dark,"center");break;
-  case 19:box(0,0,480,260);box(0,340,480,260);rect(0,260,480,80,dark);h(20,278,440,27,"#fff","center");o(20,510,440,24,dark,"center");break;
-  case 20:box(0,0,480,600);rect(0,0,480,600,"rgba(0,0,0,.30)");rect(25,25,430,550,"rgba(255,255,255,.15)");h(45,155,390,36,"#fff","center");d(45,225,390,17,"#fff","center");o(45,430,390,25,"#fff","center");break;
-  case 21:box(0,0,320,400);box(320,200,160,400);rect(0,400,320,200,dark);h(16,420,288,27,"#fff");o(16,500,288,22,"#fff");d(16,550,288,14,"#fff");break;
-  case 22:box(0,0,480,600);rect(0,0,480,600,"rgba(0,0,0,.32)");rect(0,235,480,150,dark);h(20,260,440,35,"#fff");d(20,320,440,16,"#fff");o(20,480,440,25,"#fff");break;
-  case 23:box(0,0,480,330);rect(0,330,480,270,bg);circ(240,360,78,dark);h(25,420,430,31,dark,"center");d(25,470,430,15,dark,"center");o(25,525,430,23,dark,"center");break;
-  case 24:box(170,0,310,600);rect(0,0,170,600,bg);rect(0,170,170,260,dark);h(10,195,150,24,"#fff");d(10,285,150,14,"#fff");o(10,465,150,20,"#fff");break;
-  case 25:box(0,40,480,330);rect(0,390,480,210,bg);h(20,405,440,33,dark,"center");d(20,460,440,16,dark,"center");o(20,520,440,24,dark,"center");break;
-  case 26:box(0,0,480,600);rect(0,0,480,105,dark);h(20,30,440,30,"#fff");h(20,220,440,40,"#fff","center");o(20,500,440,25,"#fff","center");break;
-  case 27:box(0,0,240,600);box(240,0,240,300);box(240,300,240,300);rect(0,0,240,600,"rgba(0,0,0,.4)");h(12,150,215,26,"#fff");o(12,390,215,22,"#fff");break;
-  case 28:box(0,0,480,400);rect(25,350,430,225,dark);h(45,375,390,30,"#fff");d(45,435,390,15,"#fff");o(45,510,390,23,"#fff");break;
-  case 29:box(0,0,480,600);rect(0,0,480,175,dark);h(18,45,444,35,"#fff");d(18,110,444,15,"#fff");rect(0,475,480,125,bg);o(18,515,444,24,dark);break;
-  case 30:box(0,0,280,600);rect(280,0,200,600,bg);circ(380,100,85,dark);h(295,225,170,26,dark);d(295,325,170,14,dark);o(295,475,170,21,dark);break;
-  default:box(0,0,480,600);rect(0,0,480,600,"rgba(0,0,0,.3)");rect(0,0,480,90,dark);h(20,25,440,29,"#fff");rect(0,455,480,145,dark);o(20,485,440,25,"#fff");d(20,540,440,15,"#fff");break;
+  // 200 individually parameterised compositions: no solid rectangular colour panels.
+  const n=Number(t.layout.slice(3)),v=n-1,bg=t.accent||"#eee8ff",dark=t.primary||"#38216d";
+  const mod=(x,m)=>((x%m)+m)%m;
+  const q=(k,m)=>mod(v*k+Math.floor(v/m)*7,m);
+  const circle=(x,y,r,col,stroke=false,lw=3)=>{c.beginPath();c.arc(x*scale,y*scale,r*scale,0,Math.PI*2);if(stroke){c.strokeStyle=col;c.lineWidth=lw*scale;c.stroke()}else{c.fillStyle=col;c.fill()}};
+  const line=(x1,y1,x2,y2,col,w=3)=>{c.beginPath();c.moveTo(x1*scale,y1*scale);c.lineTo(x2*scale,y2*scale);c.strokeStyle=col;c.lineWidth=w*scale;c.stroke()};
+  const poly=(pts,col)=>{c.beginPath();c.moveTo(pts[0][0]*scale,pts[0][1]*scale);pts.slice(1).forEach(pt=>c.lineTo(pt[0]*scale,pt[1]*scale));c.closePath();c.fillStyle=col;c.fill()};
+  const h=(x,y,w,z,col=dark,al="left")=>text(t.title,x,y,w,z,col,al);
+  const d=(x,y,w,z,col=dark,al="left")=>text(t.sub,x,y,w,z,col,al,500);
+  const o=(x,y,w,z,col=dark,al="left")=>text(t.offer,x,y,w,z,col,al);
+  const accent=q(1,2)?dark:bg,light=q(1,2)?bg:"#ffffff";
+  c.fillStyle=light;c.fillRect(0,0,W,H);
+  const top=q(3,90),left=q(5,75),photoH=205+q(7,125),photoW=190+q(11,190);
+  switch(mod(v,20)){
+   case 0: photoBox(0,0,480,photoH);circle(410,top+photoH-8,48,accent);h(24,photoH+30,430,34);d(24,photoH+88,425,16);o(24,photoH+155,430,25,accent);line(24,photoH+205,455,photoH+205,accent,5);break;
+   case 1: photoBox(480-photoW,0,photoW,600);h(22,85,250,35);line(22,145,180,145,accent,8);d(22,185,210,16);o(22,430,210,24,accent);circle(70,520,30,accent);break;
+   case 2: photoBox(0,0,480,600);poly([[0,0],[480,0],[480,160+top],[0,260+top]],accent);h(22,35+top/2,430,34,light);d(22,100+top/2,420,16,light);o(22,500,430,26,"#ffffff");break;
+   case 3: photoBox(0,0,photoW,photoH);photoBox(480-photoW,600-photoH,photoW,photoH);h(22,photoH+35,430,32);d(22,photoH+90,430,15);o(22,600-photoH+photoH/2,430,25,accent);break;
+   case 4: photoBox(0,0,480,600);circle(240,300,155,accent);circle(240,300,139,light);h(65,245,350,33,dark,"center");d(65,305,350,15,dark,"center");o(65,365,350,24,accent,"center");break;
+   case 5: photoBox(0,0,480,photoH);poly([[0,photoH-20],[480,photoH-95],[480,photoH+8],[0,photoH+90]],accent);h(25,photoH+100,430,34);d(25,photoH+155,430,15);o(25,photoH+220,430,24,accent);break;
+   case 6: photoBox(0,0,480,600);poly([[0,0],[230,0],[0,300]],accent);poly([[480,600],[280,600],[480,340]],accent);h(30,250,420,36,"#ffffff","center");d(30,315,420,16,"#ffffff","center");o(30,390,420,25,"#ffffff","center");break;
+   case 7: photoBox(0,0,480,280+q(13,80));h(24,330,432,36);line(24,390,180+q(17,160),390,accent,6);d(24,420,432,15);o(24,510,432,25,accent);circle(420,520,22,accent);break;
+   case 8: photoBox(0,0,480,600);poly([[0,0],[480,0],[480,115],[0,215]],accent);h(20,28,440,34,light);d(20,95,430,15,light);o(25,505,430,25,"#ffffff","center");break;
+   case 9: photoBox(0,0,480,600);circle(240,300,190,"rgba(255,255,255,.86)");h(70,245,340,32,dark,"center");d(70,300,340,15,dark,"center");o(70,360,340,23,accent,"center");break;
+   case 10: photoBox(0,0,photoW,600);circle(330,100+top,55,accent);h(25,360,220,34);d(25,420,220,15);o(25,505,220,24,accent);line(25,555,220,555,accent,4);break;
+   case 11: photoBox(0,0,480,photoH);circle(240,photoH+60,42,accent);h(25,photoH+120,430,34,"#ffffff","center");d(25,photoH+175,430,15,"#ffffff","center");o(25,photoH+230,430,24,"#ffffff","center");break;
+   case 12: photoBox(0,0,480,600);poly([[0,0],[480,0],[480,600],[0,470]],"rgba(0,0,0,.30)");h(28,150+top,420,38,"#ffffff");d(28,220+top,410,16,"#ffffff");o(28,470,420,26,"#ffffff");break;
+   case 13: photoBox(0,0,480,600);circle(240,300,170,"rgba(255,255,255,.88)",true,8);circle(240,300,150,"rgba(255,255,255,.82)",true,2);h(70,245,340,31,dark,"center");o(70,310,340,24,accent,"center");d(70,365,340,15,dark,"center");break;
+   case 14: photoBox(0,0,480,photoH);poly([[0,photoH+15],[480,photoH-65],[480,600],[0,600]],light);h(24,photoH+80,432,34);d(24,photoH+140,432,15);o(24,520,432,24,accent);break;
+   case 15: photoBox(0,0,480,600);poly([[0,0],[480,0],[330,600],[0,600]],"rgba(0,0,0,.35)");h(24,150+top,400,36,"#ffffff");d(24,220+top,390,16,"#ffffff");o(24,475,400,26,"#ffffff");break;
+   case 16: photoBox(0,0,480,235+q(19,95));photoBox(0,365,480,235);h(25,255,430,31);d(25,310,430,15);o(25,515,430,24,accent);break;
+   case 17: photoBox(0,0,480,600);circle(80+q(23,320),100+q(29,120),38,accent);circle(400-q(31,260),500-q(37,150),55,accent);h(25,250,430,37,"#ffffff","center");d(25,315,430,16,"#ffffff","center");o(25,385,430,25,"#ffffff","center");break;
+   case 18: photoBox(0,0,480,photoH);line(24,photoH+35,456,photoH+35,accent,5);h(24,photoH+65,432,35);o(24,photoH+125,432,24,accent);d(24,photoH+180,432,15);break;
+   default: photoBox(0,0,480,600);poly([[0,0],[480,0],[480,600],[0,470]],"rgba(0,0,0,.28)");h(25,100+top,430,38,"#ffffff","center");line(100,165+top,380,165+top,"#ffffff",3);d(30,215+top,420,16,"#ffffff","center");o(30,465,420,26,"#ffffff","center");break;
   }
+  // Each item gets a distinct accent motif and spacing based on its own index.
+  const cx=35+q(41,410),cy=35+q(43,530),rr=8+q(47,27);
+  if(mod(v,3)===0)circle(cx,cy,rr,accent);
+  else if(mod(v,3)===1)line(cx,cy,cx+rr*2,cy+rr,accent,2+q(53,5));
+  else poly([[cx,cy-rr],[cx+rr,cy],[cx,cy+rr],[cx-rr,cy]],accent);
 
  }else{
   c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");text("DON'T MISS OUT",240,570,440,15,p,"center");
