@@ -113,9 +113,9 @@ header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid 
 .canvas-toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
 .canvas-toolbar strong{font-size:13px}
 .canvas-toolbar small{font-size:9px;color:var(--muted)}
-.canvas-stage{flex:1;min-height:520px;display:flex;justify-content:center;align-items:center;padding:20px;border-radius:11px;overflow:auto;background-color:#e9e6f0;background-image:radial-gradient(#c8c2d6 1px,transparent 1px);background-size:16px 16px}
-.canvas-holder{width:100%;max-width:490px;line-height:0;position:relative}
-#posterCanvas{width:100%;height:auto;display:block;background:white;box-shadow:0 10px 35px #211a3840;touch-action:none}
+.canvas-stage{flex:1;min-width:0;min-height:520px;display:flex;justify-content:center;align-items:center;padding:16px;border-radius:11px;overflow:auto;background-color:#e9e6f0;background-image:radial-gradient(#c8c2d6 1px,transparent 1px);background-size:16px 16px}
+.canvas-holder{width:100%;max-width:490px;max-height:70vh;line-height:0;position:relative;display:flex;justify-content:center;align-items:center}
+#posterCanvas{width:auto;height:auto;max-width:100%;max-height:70vh;display:block;background:white;box-shadow:0 10px 35px #211a3840;touch-action:none;object-fit:contain}
 .canvas-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;color:#817a92;font-size:9px}
 .status{font-size:10px;color:#625b78;min-height:17px;margin-top:8px}
 .property-empty{padding:16px;border:1px dashed #d8d0e7;border-radius:8px;background:#faf9fc;color:#888197;font-size:10px;line-height:1.7;text-align:center}
@@ -146,7 +146,7 @@ footer p{font-size:11px;color:#c9c1dc;line-height:1.8}
 .left-sidebar{grid-column:2;grid-row:1;border-right:0;border-bottom:1px solid var(--line);padding:13px}
 .canvas-area{grid-column:2;grid-row:2;padding:10px}
 .right-sidebar{grid-column:2;grid-row:3;padding:13px;border-top:1px solid var(--line)}
-.canvas-stage{min-height:340px;padding:8px}.canvas-holder{max-width:100%}
+.canvas-stage{min-height:340px;min-width:0;padding:8px;overflow:auto}.canvas-holder{width:100%;max-width:100%;max-height:65vh}#posterCanvas{max-width:100%;max-height:65vh}
 .right-sidebar .properties-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 .editor-topbar{padding:11px}.guide-grid{grid-template-columns:1fr}.info-section{padding:16px}
 }
