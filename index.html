@@ -510,145 +510,36 @@ function drawText(c,text,x,y,max,font,color,align="left"){
  if(line)c.fillText(line,x,yy,max);c.restore();
 }
 function drawTemplate(c,W,H,t,photo){
- const p=t.primary,a=t.accent;c.clearRect(0,0,W,H);c.fillStyle="#fff";c.fillRect(0,0,W,H);
- const scale=W/480,photoBox=(x,y,w,h)=>{if(photo)drawCover(c,photo,x*scale,y*scale,w*scale,h*scale)};
- const text=(s,x,y,max,size,color,align="left",weight=900)=>drawText(c,s,x*scale,y*scale,max*scale,weight+" "+(size*scale)+"px Inter,Arial,sans-serif",color,align);
- c.save();
- if(t.layout==="medical"){
-  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(230,0,250,420);c.fillStyle=p;c.fillRect(0,0,480,14);text("YOUR HEALTH",24,65,210,34,p);text("IS OUR",24,105,210,34,p);text("PRIORITY",24,145,210,34,p);text("20% OFF",107,279,150,34,"#18251e","center");text("TRUSTED CARE • BETTER LIFE",240,520,420,18,"#fff","center");
- }else if(t.layout==="medical2"){
-  c.fillStyle="#e8f8f0";c.fillRect(0,0,W,H);photoBox(0,255,480,230);text("STAY HEALTHY",24,45,430,37,p);text("STAY HAPPY",24,88,430,37,p);["✓ Expert Doctors","✓ Quality Medicine","✓ Affordable Prices"].forEach((s,i)=>text(s,35,155+i*30,420,17,"#245d45"));text("GET WELL SOON",240,526,300,19,"#fff","center");
- }else if(t.layout==="medical3"){
-  c.fillStyle="#eaf7f3";c.fillRect(0,0,W,H);photoBox(0,0,480,345);text("MEDICAL CARE",240,390,440,38,"#fff","center");text("FOR A BETTER LIFE",240,445,440,23,a,"center");text("BOOK NOW",240,526,170,19,p,"center");
- }else if(t.layout==="medical4"){
-  c.fillStyle=p;c.fillRect(0,0,W,H);photoBox(0,300,480,230);text("PHARMACY",24,48,430,32,"#fff");text("SPECIAL OFFER",24,88,430,36,"#fff");text("30% OFF",147,193,220,40,p,"center");text("QUALITY MEDICINES",240,550,440,20,"#fff","center");
- }else if(t.layout==="medical5"){
-  c.fillStyle="#e5f8ee";c.fillRect(0,0,W,H);photoBox(210,0,270,420);text("HEALTH FIRST",22,65,420,39,p);text("ALWAYS",22,110,420,39,p);text("YOUR HEALTH IS OUR MISSION",240,475,440,18,"#fff","center");text("HEALTHCARE YOU TRUST",240,534,290,16,p,"center");
- }else if(t.layout==="food"){
-  c.fillStyle="#fff0d4";c.fillRect(0,0,W,H);photoBox(0,185,480,310);text("DELICIOUS",22,40,430,43,"#321a10");text("FOOD",22,88,430,43,"#321a10");text("UP TO 40% OFF",142,151,225,20,"#fff","center");text("TASTE THE DIFFERENCE",240,535,440,19,"#fff","center");
- }else if(t.layout==="food2"){
-  c.fillStyle="#45180e";c.fillRect(0,0,W,H);photoBox(0,240,480,270);text("PIZZA",20,40,440,55,a);text("SPECIAL",20,100,440,48,a);text("BUY 1 GET 1 FREE",170,187,280,25,"#23150d","center");text("FRESH • HOT • DELICIOUS",240,545,440,18,"#fff","center");
- }else if(t.layout==="food3"){
-  c.fillStyle="#fff3d9";c.fillRect(0,0,W,H);photoBox(0,0,480,340);text("RESTAURANT",240,380,440,32,"#fff","center");text("MENU",240,420,440,42,a,"center");text("EXPLORE NOW",240,522,210,18,p,"center");
- }else if(t.layout==="food4"){
-  c.fillStyle="#51190f";c.fillRect(0,0,W,H);photoBox(0,230,480,280);text("FOOD",20,40,440,48,a);text("FESTIVAL",20,95,440,48,"#fff");text("ENJOY GREAT TASTE",170,179,280,17,"#fff","center");text("50% OFF",240,535,440,40,a,"center");
- }else if(t.layout==="food5"){
-  c.fillStyle="#fff0cf";c.fillRect(0,0,W,H);photoBox(160,0,320,420);text("CHEF'S",20,55,280,42,p);text("CHOICE",20,105,280,42,p);text("SPECIAL FOOD",120,209,180,17,p,"center");text("GOOD FOOD • GOOD MOOD",240,515,450,20,"#fff","center");
- }else if(t.layout==="fashion"){
-  c.fillStyle="#ffe8f2";c.fillRect(0,0,W,H);photoBox(185,0,295,600);text("NEW",20,55,230,45,p);text("COLLECTION",20,105,230,36,p);text("UP TO",110,211,160,15,"#fff","center");text("50% OFF",110,235,165,28,"#fff","center");text("TRENDY • STYLISH • YOU",240,540,440,16,p,"center");
- }else if(t.layout==="fashion2"){
-  c.fillStyle="#fce1ee";c.fillRect(0,0,W,H);photoBox(0,210,480,300);text("FASHION",20,35,440,45,p);text("SALE",20,85,440,45,p);text("FLAT 40% OFF",155,160,250,23,"#fff","center");text("DRESS BETTER",240,535,440,22,"#321a28","center");
- }else if(t.layout==="fashion3"){
-  c.fillStyle="#f8e1ef";c.fillRect(0,0,W,H);photoBox(185,0,295,480);text("STYLE",20,75,220,42,p);text("YOUR LIFE",20,125,220,42,p);text("EXPLORE NOW",112,236,175,17,"#fff","center");text("FASHION FOR YOU",240,535,440,18,p,"center");
- }else if(t.layout==="fashion4"){
-  c.fillStyle="#f7e9df";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("LUXURY",240,385,440,36,"#fff","center");text("BOUTIQUE",240,425,440,31,a,"center");text("SHOP NOW",240,516,180,18,"#34242b","center");
- }else if(t.layout==="fashion5"){
-  c.fillStyle="#fce8f0";c.fillRect(0,0,W,H);photoBox(0,205,480,290);text("MODERN",20,45,440,42,p);text("FASHION",20,90,440,42,p);text("BE STYLISH",240,530,440,25,p,"center");
- }else if(t.layout==="education"){
-  c.fillStyle="#e4f2ff";c.fillRect(0,0,W,H);photoBox(0,220,480,270);text("ADMISSIONS",20,40,440,42,"#123c77");text("OPEN",20,85,440,47,"#123c77");text("ENROLL NOW",137,164,210,19,"#fff","center");text("BUILD YOUR FUTURE",240,535,440,22,p,"center");
- }else if(t.layout==="education2"){
-  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,350,220,250);text("LEARN • GROW",240,48,440,34,p,"center");text("ACHIEVE",240,92,440,40,p,"center");["Expert Faculty","Modern Classes","Bright Future"].forEach((s,i)=>text("● "+s,245,175+i*36,420,18,p));text("JOIN TODAY",340,517,190,18,"#fff","center");
- }else if(t.layout==="education3"){
-  c.fillStyle="#e7f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,310);text("KNOWLEDGE",240,355,440,32,"#fff","center");text("IS POWER",240,395,440,40,a,"center");text("STUDY SMART • GROW BETTER",240,490,440,17,"#fff","center");text("APPLY TODAY",240,542,190,16,p,"center");
- }else if(t.layout==="education4"){
-  c.fillStyle="#e6f2ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("SUCCESS ACADEMY",240,405,440,29,"#fff","center");text("YOUR SUCCESS OUR GOAL",240,450,440,17,a,"center");text("ENROLL TODAY",240,520,190,16,p,"center");
- }else if(t.layout==="education5"){
-  c.fillStyle="#e5f1ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("EDUCATION",20,390,440,32,p);text("FOR A BETTER TOMORROW",20,435,440,22,p);text("LEARN • PRACTICE • SUCCEED",240,520,440,17,p,"center");
- }else if(t.layout==="business"){
-  c.fillStyle="#f4eaff";c.fillRect(0,0,W,H);photoBox(0,0,480,390);text("MEGA",20,400,440,45,p);text("SALE",20,445,440,45,p);text("UP TO 70% OFF",337,468,220,23,"#fff","center");text("SHOP NOW",240,550,440,18,p,"center");
- }else if(t.layout==="business2"){
-  c.fillStyle="#e9e1ff";c.fillRect(0,0,W,H);photoBox(0,0,235,600);text("GROW",250,65,220,37,p);text("YOUR",250,110,220,37,p);text("BUSINESS",250,155,220,37,p);text("CONTACT NOW",355,298,190,17,"#fff","center");text("QUALITY • TRUST",355,390,220,15,p,"center");
- }else if(t.layout==="business3"){
-  c.fillStyle="#fff3cf";c.fillRect(0,0,W,H);photoBox(0,0,480,360);text("SPECIAL",20,380,440,43,p);text("OFFER",20,425,440,43,p);text("ORDER NOW",347,518,200,18,"#fff","center");text("LIMITED TIME ONLY",240,570,440,14,p,"center");
- }else if(t.layout==="business4"){
-  c.fillStyle="#e8e9ff";c.fillRect(0,0,W,H);photoBox(0,0,480,370);text("PREMIUM DEAL",240,400,440,35,p,"center");text("BEST QUALITY • BEST PRICE",240,445,440,17,p,"center");text("BUY NOW",240,517,170,18,"#fff","center");
-
- }else if(/^pro\d+$/.test(t.layout)){
-  // 200 individually parameterised compositions: no solid rectangular colour panels.
-  const n=Number(t.layout.slice(3)),v=n-1,bg=t.accent||"#eee8ff",dark=t.primary||"#38216d";
-  const mod=(x,m)=>((x%m)+m)%m;
-  const q=(k,m)=>mod(v*k+Math.floor(v/m)*7,m);
-  const circle=(x,y,r,col,stroke=false,lw=3)=>{c.beginPath();c.arc(x*scale,y*scale,r*scale,0,Math.PI*2);if(stroke){c.strokeStyle=col;c.lineWidth=lw*scale;c.stroke()}else{c.fillStyle=col;c.fill()}};
-  const line=(x1,y1,x2,y2,col,w=3)=>{c.beginPath();c.moveTo(x1*scale,y1*scale);c.lineTo(x2*scale,y2*scale);c.strokeStyle=col;c.lineWidth=w*scale;c.stroke()};
-  const poly=(pts,col)=>{c.beginPath();c.moveTo(pts[0][0]*scale,pts[0][1]*scale);pts.slice(1).forEach(pt=>c.lineTo(pt[0]*scale,pt[1]*scale));c.closePath();c.fillStyle=col;c.fill()};
-  const h=(x,y,w,z,col=dark,al="left")=>text(t.title,x,y,w,z,col,al);
-  const d=(x,y,w,z,col=dark,al="left")=>text(t.sub,x,y,w,z,col,al,500);
-  const o=(x,y,w,z,col=dark,al="left")=>text(t.offer,x,y,w,z,col,al);
-  const accent=q(1,2)?dark:bg,light=q(1,2)?bg:"#ffffff";
-  c.fillStyle=light;c.fillRect(0,0,W,H);
-  const top=q(3,90),left=q(5,75),photoH=205+q(7,125),photoW=190+q(11,190);
-  switch(mod(v,20)){
-   case 0: photoBox(0,0,480,photoH);circle(410,top+photoH-8,48,accent);h(24,photoH+30,430,34);d(24,photoH+88,425,16);o(24,photoH+155,430,25,accent);line(24,photoH+205,455,photoH+205,accent,5);break;
-   case 1: photoBox(480-photoW,0,photoW,600);h(22,85,250,35);line(22,145,180,145,accent,8);d(22,185,210,16);o(22,430,210,24,accent);circle(70,520,30,accent);break;
-   case 2: photoBox(0,0,480,600);poly([[0,0],[480,0],[480,160+top],[0,260+top]],accent);h(22,35+top/2,430,34,light);d(22,100+top/2,420,16,light);o(22,500,430,26,"#ffffff");break;
-   case 3: photoBox(0,0,photoW,photoH);photoBox(480-photoW,600-photoH,photoW,photoH);h(22,photoH+35,430,32);d(22,photoH+90,430,15);o(22,600-photoH+photoH/2,430,25,accent);break;
-   case 4: photoBox(0,0,480,600);circle(240,300,155,accent);circle(240,300,139,light);h(65,245,350,33,dark,"center");d(65,305,350,15,dark,"center");o(65,365,350,24,accent,"center");break;
-   case 5: photoBox(0,0,480,photoH);poly([[0,photoH-20],[480,photoH-95],[480,photoH+8],[0,photoH+90]],accent);h(25,photoH+100,430,34);d(25,photoH+155,430,15);o(25,photoH+220,430,24,accent);break;
-   case 6: photoBox(0,0,480,600);poly([[0,0],[230,0],[0,300]],accent);poly([[480,600],[280,600],[480,340]],accent);h(30,250,420,36,"#ffffff","center");d(30,315,420,16,"#ffffff","center");o(30,390,420,25,"#ffffff","center");break;
-   case 7: photoBox(0,0,480,280+q(13,80));h(24,330,432,36);line(24,390,180+q(17,160),390,accent,6);d(24,420,432,15);o(24,510,432,25,accent);circle(420,520,22,accent);break;
-   case 8: photoBox(0,0,480,600);poly([[0,0],[480,0],[480,115],[0,215]],accent);h(20,28,440,34,light);d(20,95,430,15,light);o(25,505,430,25,"#ffffff","center");break;
-   case 9: photoBox(0,0,480,600);circle(240,300,190,"rgba(255,255,255,.86)");h(70,245,340,32,dark,"center");d(70,300,340,15,dark,"center");o(70,360,340,23,accent,"center");break;
-   case 10: photoBox(0,0,photoW,600);circle(330,100+top,55,accent);h(25,360,220,34);d(25,420,220,15);o(25,505,220,24,accent);line(25,555,220,555,accent,4);break;
-   case 11: photoBox(0,0,480,photoH);circle(240,photoH+60,42,accent);h(25,photoH+120,430,34,"#ffffff","center");d(25,photoH+175,430,15,"#ffffff","center");o(25,photoH+230,430,24,"#ffffff","center");break;
-   case 12: photoBox(0,0,480,600);poly([[0,0],[480,0],[480,600],[0,470]],"rgba(0,0,0,.30)");h(28,150+top,420,38,"#ffffff");d(28,220+top,410,16,"#ffffff");o(28,470,420,26,"#ffffff");break;
-   case 13: photoBox(0,0,480,600);circle(240,300,170,"rgba(255,255,255,.88)",true,8);circle(240,300,150,"rgba(255,255,255,.82)",true,2);h(70,245,340,31,dark,"center");o(70,310,340,24,accent,"center");d(70,365,340,15,dark,"center");break;
-   case 14: photoBox(0,0,480,photoH);poly([[0,photoH+15],[480,photoH-65],[480,600],[0,600]],light);h(24,photoH+80,432,34);d(24,photoH+140,432,15);o(24,520,432,24,accent);break;
-   case 15: photoBox(0,0,480,600);poly([[0,0],[480,0],[330,600],[0,600]],"rgba(0,0,0,.35)");h(24,150+top,400,36,"#ffffff");d(24,220+top,390,16,"#ffffff");o(24,475,400,26,"#ffffff");break;
-   case 16: photoBox(0,0,480,235+q(19,95));photoBox(0,365,480,235);h(25,255,430,31);d(25,310,430,15);o(25,515,430,24,accent);break;
-   case 17: photoBox(0,0,480,600);circle(80+q(23,320),100+q(29,120),38,accent);circle(400-q(31,260),500-q(37,150),55,accent);h(25,250,430,37,"#ffffff","center");d(25,315,430,16,"#ffffff","center");o(25,385,430,25,"#ffffff","center");break;
-   case 18: photoBox(0,0,480,photoH);line(24,photoH+35,456,photoH+35,accent,5);h(24,photoH+65,432,35);o(24,photoH+125,432,24,accent);d(24,photoH+180,432,15);break;
-   default: photoBox(0,0,480,600);poly([[0,0],[480,0],[480,600],[0,470]],"rgba(0,0,0,.28)");h(25,100+top,430,38,"#ffffff","center");line(100,165+top,380,165+top,"#ffffff",3);d(30,215+top,420,16,"#ffffff","center");o(30,465,420,26,"#ffffff","center");break;
-  }
-  // Each item gets a distinct accent motif and spacing based on its own index.
-  const cx=35+q(41,410),cy=35+q(43,530),rr=8+q(47,27);
-  if(mod(v,3)===0)circle(cx,cy,rr,accent);
-  else if(mod(v,3)===1)line(cx,cy,cx+rr*2,cy+rr,accent,2+q(53,5));
-  else poly([[cx,cy-rr],[cx+rr,cy],[cx,cy+rr],[cx-rr,cy]],accent);
-
- }else{
-  c.fillStyle="#f7e8ff";c.fillRect(0,0,W,H);photoBox(0,0,480,350);text("BIG DISCOUNT",20,375,440,37,p);text("SALE",20,420,440,45,p);text("FLAT 60% OFF",342,507,210,23,"#fff","center");text("DON'T MISS OUT",240,570,440,15,p,"center");
- }
+ const scale=W/480,idx=Math.max(0,templates.indexOf(t)),seed=(idx+1)*7919;
+ const rand=n=>{const x=Math.sin(seed+n*127.1)*43758.5453;return x-Math.floor(x)};
+ const a=t.accent||"#e8e2ff",light="#fff";
+ const text=(s,x,y,max,size,color,align="left",weight=900)=>drawText(c,s*1||s,x*scale,y*scale,max*scale,weight+" "+(size*scale)+"px Inter,Arial,sans-serif",color,align);
+ const circle=(x,y,r,col,width=0)=>{c.beginPath();c.arc(x*scale,y*scale,r*scale,0,Math.PI*2);if(width){c.lineWidth=width*scale;c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}};
+ const line=(x,y,x2,y2,col,w=2)=>{c.beginPath();c.moveTo(x*scale,y*scale);c.lineTo(x2*scale,y2*scale);c.strokeStyle=col;c.lineWidth=w*scale;c.stroke()};
+ const polygon=(pts,col)=>{c.beginPath();c.moveTo(pts[0][0]*scale,pts[0][1]*scale);pts.slice(1).forEach(v=>c.lineTo(v[0]*scale,v[1]*scale));c.closePath();c.fillStyle=col;c.fill()};
+ c.clearRect(0,0,W,H);c.fillStyle="#fff";c.fillRect(0,0,W,H);c.save();
+ if(photo){const kind=Math.floor(rand(1)*4);c.beginPath();
+  if(kind===0)c.arc((240+(rand(2)-.5)*90)*scale,(260+(rand(3)-.5)*100)*scale,Math.min(W,H)*(.29+rand(4)*.08),0,Math.PI*2);
+  else if(kind===1){c.moveTo(0,0);c.lineTo(W*.76,0);c.lineTo(W*.56,H);c.lineTo(0,H);c.closePath()}
+  else if(kind===2){c.moveTo(W*.22,0);c.lineTo(W,0);c.lineTo(W,H);c.lineTo(W*.42,H);c.closePath()}
+  else{c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,H*.68);c.lineTo(0,H);c.closePath()}
+  c.clip();drawCover(c,photo,0,0,W,H);c.restore();c.save()}
+ const shade=c.createLinearGradient(0,0,W,H);shade.addColorStop(0,"rgba(12,10,28,.70)");shade.addColorStop(.52,"rgba(12,10,28,.18)");shade.addColorStop(1,"rgba(12,10,28,.72)");c.fillStyle=shade;c.fillRect(0,0,W,H);
+ const side=rand(5)>.5?"left":"right",align=side==="left"?"left":"right",x=side==="left"?26:454;
+ const top=72+Math.floor(rand(6)*115),titleY=top+Math.floor(rand(7)*65),cx=50+rand(8)*380,cy=65+rand(9)*470,motif=Math.floor(rand(10)*6);
+ if(motif===0){circle(cx,cy,32+rand(11)*50,a,3);circle(cx,cy,8+rand(12)*15,light)}
+ if(motif===1){line(25,cy,455,cy,a,2);circle(cx,cy,12,a)}
+ if(motif===2){polygon([[cx,cy-45],[cx+42,cy],[cx,cy+45],[cx-42,cy]],a);circle(cx,cy,13,light)}
+ if(motif===3){for(let k=0;k<5;k++)circle(35+k*22,cy,3+rand(13+k)*5,a)}
+ if(motif===4){line(cx-55,cy-45,cx+55,cy+45,a,5);line(cx+55,cy-45,cx-55,cy+45,a,5)}
+ if(motif===5){circle(cx,cy,62,a,2);circle(cx,cy,48,light,1)}
+ const max=408;text((t.tag||"").toUpperCase(),x,top,max,13,a,align,800);line(side==="left"?26:320,top+18,side==="left"?160:454,top+18,a,3);
+ text(t.title||"MAKE IT MEMORABLE",x,titleY,max,25+Math.floor(rand(14)*18),light,align,900);
+ const subY=Math.min(390,titleY+82);text(t.sub||"",x,subY,max,16,light,align,500);
+ const offerY=Math.min(505,subY+85);text(t.offer||"DISCOVER MORE",x,offerY,max,27,a,align,900);
+ const footerY=550+Math.floor(rand(15)*24);line(26,footerY-24,454,footerY-24,"rgba(255,255,255,.7)",1);text("YOUR BRAND • YOUR MESSAGE",240,footerY,420,12,light,"center",700);
+ for(let j=0;j<3+Math.floor(rand(16)*5);j++)circle(24+rand(20+j)*432,24+rand(40+j)*552,1.5+rand(60+j)*3,a);
  c.restore();
-}
-function newLayer(type,name,props={}){return{id:nextLayerId++,type,name,x:10,y:10,w:80,h:15,text:"",color:"#ffffff",fontSize:48,align:"left",image:null,visible:true,...props}}
-function addDefaultLayers(){
- // Template artwork already contains its own designed headline, offer and layout.
- // Do not add generic duplicate text layers on top of that artwork.
- layers=[];
- if(logoImage)layers.push(newLayer("image","Business Logo",{x:3,y:3,w:14,h:10,image:logoImage}));
- selectedLayerId=layers.length?layers[0].id:null;
- updateLayerList();
- selectLayer(selectedLayerId);
-}
-function openEditor(index){
- selectedIndex=index;const t=templates[index];
- $("templateSelect").value=String(index);$("primaryColor").value=t.primary;$("accentColor").value=t.accent;
- $("brandName").value="YOUR BRAND NAME";$("mainTitle").value=t.title;$("offer").value=t.offer;
- $("description").value="Quality products and excellent service. Visit us today!";$("contact").value="0300 0000000";
- ["photoUpload","logoUpload","layerImageUpload"].forEach(id=>$(id).value="");
- $("posterSize").value="portrait";$("language").value="en";$("fontSelect").value="Inter";
- uploadedPhoto=null;logoImage=null;undoStack=[];redoStack=[];updateHistoryButtons();
- $("editorSection").classList.add("show");$("editorSection").scrollIntoView({behavior:"smooth",block:"start"});
- setStatus("Loading your selected template...");
- getImage(t.photo).then(img=>{if(selectedIndex!==index)return;builtImage=img;addDefaultLayers();drawPoster();setStatus("Template ready. Add editable text, shapes or images from the Text & Elements tools.")}).catch(()=>{if(selectedIndex!==index)return;builtImage=null;addDefaultLayers();drawPoster();setStatus("Template photo could not load. You can upload your own photo.")});
-}
-function wrapLines(text,maxWidth,font){
- ctx.font=font;const words=String(text||"").split(/\s+/);let line="",lines=[];
- words.forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test});
- if(line)lines.push(line);return lines;
-}
-function drawLayer(l){
- if(!l.visible)return;
- const x=canvas.width*l.x/100,y=canvas.height*l.y/100,w=canvas.width*l.w/100,h=canvas.height*l.h/100;
- if(l.type==="image"){if(l.image)drawCover(ctx,l.image,x,y,w,h);else{ctx.save();ctx.fillStyle="#e6e2f0";ctx.fillRect(x,y,w,h);ctx.restore()}}
- else if(l.type==="shape"){round(ctx,x,y,w,h,Math.min(25,h/5),l.color)}
- else if(l.type==="text"&&l.text){
-  const size=Math.max(12,l.fontSize*(canvas.width/1080));
-  const ur=$("language").value==="ur",font=ur?'"Noto Nastaliq Urdu","Noto Sans Arabic",serif':$("fontSelect").value+",Arial,sans-serif";
-  ctx.save();ctx.fillStyle=l.color;ctx.font="800 "+size+"px "+font;ctx.textAlign=ur&&l.align==="left"?"right":l.align||"left";ctx.textBaseline="top";ctx.direction=ur?"rtl":"ltr";
-  const lines=wrapLines(l.text,w,ctx.font),tx=l.align==="center"?x+w/2:l.align==="right"?x+w:x;
-  lines.slice(0,9).forEach((line,i)=>ctx.fillText(line,tx,y+i*size*1.45,w));ctx.restore();
- }
 }
 function drawPoster(showSelection=true){
  const size=sizes[$("posterSize").value]||sizes.portrait;canvas.width=size[0];canvas.height=size[1];
