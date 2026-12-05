@@ -587,16 +587,7 @@ function drawTemplate(c,W,H,t,photo){
   c.clip();drawCover(c,photo,0,0,W,H);c.restore();
   c.fillStyle="rgba(13,10,30,.48)";c.fillRect(0,0,W,H);
  }
- const side=rand(110)>.5?"left":"right",align=side==="left"?"left":"right",x=side==="left"?30:450;
- const top=70+Math.floor(rand(111)*90),titleY=top+55+Math.floor(rand(112)*55),max=410;
- c.textBaseline="top";
- drawText(c,(t.tag||"").toUpperCase(),X(x),X(top),X(max),"800 "+X(13)+"px Inter,Arial,sans-serif",a,align);
- c.fillStyle=a;c.fillRect(X(side==="left"?30:330),X(top+22),X(90+rand(113)*70),X(3));
- drawText(c,t.title||"MAKE IT MEMORABLE",X(x),X(titleY),X(max),"900 "+X(27+Math.floor(rand(114)*14))+"px Inter,Arial,sans-serif","#ffffff",align);
- drawText(c,t.sub||"",X(x),X(Math.min(405,titleY+100)),X(max),"500 "+X(15)+"px Inter,Arial,sans-serif","#f5f1ff",align);
- drawText(c,t.offer||"DISCOVER MORE",X(x),X(Math.min(515,titleY+190)),X(max),"900 "+X(28)+"px Inter,Arial,sans-serif",a,align);
- c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=X(1);c.beginPath();c.moveTo(X(28),X(555));c.lineTo(X(452),X(555));c.stroke();
- drawText(c,"YOUR BRAND • YOUR MESSAGE",X(240),X(570),X(420),"700 "+X(11)+"px Inter,Arial,sans-serif","#ffffff","center");
+ // Template background only. Editable text is drawn once from the layer list.
  c.restore();
 }
 function drawPoster(showSelection=true){
