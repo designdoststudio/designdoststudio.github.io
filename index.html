@@ -554,9 +554,76 @@ function drawText(c,text,x,y,max,font,color,align="left"){
 }
 function drawTemplate(c,W,H,t,photo){
  c.clearRect(0,0,W,H);
- // Clean full-bleed professional template photo; no decorative shapes or overlays.
- if(photo)drawCover(c,photo,0,0,W,H);
- else{c.fillStyle=t.primary||"#35206f";c.fillRect(0,0,W,H);}
+ // Professionally composed, category-specific graphic artwork backgrounds.
+ const palettes={
+  "Pharmacy & Medical":["#063f3b","#087c73","#19a889","#d8fff1"],
+  "Food & Restaurant":["#641f12","#b83e18","#ef8a27","#ffe0a3"],
+  "Clothing & Fashion":["#421b3b","#8d376d","#d66a9d","#ffe0ed"],
+  "Education & Academy":["#102f61","#1c5ca5","#398bd0","#dceeff"],
+  "Business & Sale":["#251052","#5426a7","#8757df","#ffe16b"],
+  "Real Estate":["#173b48","#276a78","#68a4a5","#f0dfbd"],
+  "Events & Celebrations":["#4d1739","#9d3c70","#d77aa4","#ffe1c8"],
+  "Social Media & Digital Marketing":["#21145b","#5036b6","#9279f0","#e5ddff"],
+  "Technology & IT":["#071d37","#174a7b","#258eb0","#bdeeff"],
+  "Fitness & Beauty":["#51213d","#9a456d","#d887a4","#ffe0e9"],
+  "Automotive & Transport":["#101f32","#244b70","#4c82a8","#f7c75c"],
+  "Travel & Tourism":["#073c4a","#087e8b","#49b6b0","#ffe29a"],
+  "Home & Interior":["#493326","#8c684e","#c7a98a","#f6e8d4"],
+  "Agriculture & Gardening":["#183e27","#397849","#83aa4e","#e5e7a8"],
+  "Professional Services":["#20264d","#424c89","#7e89c4","#f4d46b"]
+ };
+ const p=palettes[t.cat]||["#24104f",t.primary||"#563bd1","#8061e8",t.accent||"#f4d46b"];
+ const [deep,mid,bright,light]=p;
+ const seed=Array.from(t.name||"Design").reduce((a,ch)=>a+ch.charCodeAt(0),0);
+ const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,deep);g.addColorStop(.58,mid);g.addColorStop(1,bright);
+ c.fillStyle=g;c.fillRect(0,0,W,H);
+ // Soft dimensional light fields.
+ let glow=c.createRadialGradient(W*.78,H*.18,0,W*.78,H*.18,W*.72);
+ glow.addColorStop(0,light+"66");glow.addColorStop(1,light+"00");c.fillStyle=glow;c.fillRect(0,0,W,H);
+ // Large cropped circles and diagonal editorial panels.
+ c.save();c.globalAlpha=.17;c.fillStyle=light;c.beginPath();c.arc(W*(.92-(seed%9)*.012),H*.19,W*.43,0,Math.PI*2);c.fill();
+ c.globalAlpha=.12;c.fillStyle="#ffffff";c.beginPath();c.arc(W*.08,H*.82,W*.38,0,Math.PI*2);c.fill();c.restore();
+ c.save();c.globalAlpha=.17;c.fillStyle=deep;c.beginPath();c.moveTo(W*.56,0);c.lineTo(W,0);c.lineTo(W,H*.72);c.closePath();c.fill();
+ c.globalAlpha=.12;c.fillStyle=light;c.beginPath();c.moveTo(0,H*.72);c.lineTo(W*.42,H);c.lineTo(0,H);c.closePath();c.fill();c.restore();
+ // Fine grid texture.
+ c.save();c.globalAlpha=.13;c.strokeStyle=light;c.lineWidth=Math.max(1,W*.0012);
+ const step=W*.055;for(let x=step;x<W;x+=step){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}
+ for(let y=step;y<H;y+=step){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}c.restore();
+ // A clean framed focal area leaves strong contrast for editable poster copy.
+ const inset=W*.055,top=H*.075,fw=W-inset*2,fh=H*.85;
+ c.save();c.fillStyle="#07132324";c.strokeStyle=light+"88";c.lineWidth=Math.max(2,W*.003);
+ const radius=W*.045;c.beginPath();c.roundRect(inset,top,fw,fh,radius);c.fill();c.stroke();c.restore();
+ // Category-specific visual marks, drawn as restrained graphic-design accents.
+ c.save();c.translate(W*.5,H*.18);c.strokeStyle=light;c.fillStyle=light;c.lineWidth=Math.max(3,W*.009);c.globalAlpha=.9;
+ const r=W*.055;
+ if(t.cat==="Pharmacy & Medical"){
+  c.fillRect(-r*.22,-r,r*.44,2*r);c.fillRect(-r,-r*.22,2*r,r*.44);
+ }else if(t.cat==="Food & Restaurant"){
+  c.beginPath();c.arc(0,0,r*.72,0,Math.PI*2);c.stroke();c.beginPath();c.arc(0,0,r*.42,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(-r*1.3,-r*1.1);c.lineTo(-r*1.3,r*1.1);c.moveTo(r*1.3,-r*1.1);c.lineTo(r*1.3,r*1.1);c.stroke();
+ }else if(t.cat==="Clothing & Fashion"){
+  c.beginPath();c.moveTo(-r,-r*.8);c.lineTo(-r*.35,-r*1.2);c.lineTo(0,-r*.8);c.lineTo(r*.35,-r*1.2);c.lineTo(r,-r*.8);c.lineTo(r*1.35,-r*.1);c.lineTo(r*.85,r*.25);c.lineTo(r*.55,0);c.lineTo(r*.55,r*1.1);c.lineTo(-r*.55,r*1.1);c.lineTo(-r*.55,0);c.lineTo(-r*.85,r*.25);c.lineTo(-r*1.35,-r*.1);c.closePath();c.stroke();
+ }else if(t.cat==="Education & Academy"){
+  c.beginPath();c.moveTo(-r*1.3,-r*.5);c.lineTo(0,-r*1.2);c.lineTo(r*1.3,-r*.5);c.lineTo(0,r*.2);c.closePath();c.stroke();c.beginPath();c.moveTo(-r,.05*r);c.lineTo(-r,r*.8);c.quadraticCurveTo(0,r*1.45,r,r*.8);c.lineTo(r,.05*r);c.stroke();
+ }else if(t.cat==="Real Estate"||t.cat==="Home & Interior"){
+  c.beginPath();c.moveTo(-r*1.2,0);c.lineTo(0,-r*1.15);c.lineTo(r*1.2,0);c.lineTo(r*.9,0);c.lineTo(r*.9,r);c.lineTo(-r*.9,r);c.lineTo(-r*.9,0);c.closePath();c.stroke();c.strokeRect(-r*.25,r*.35,r*.5,r*.65);
+ }else if(t.cat==="Technology & IT"){
+  c.strokeRect(-r,-r*.72,r*2,r*1.35);c.beginPath();c.moveTo(-r*.4,r*.9);c.lineTo(r*.4,r*.9);c.moveTo(0,r*.65);c.lineTo(0,r*.9);c.stroke();
+ }else if(t.cat==="Fitness & Beauty"){
+  c.beginPath();c.moveTo(0,r*1.1);c.bezierCurveTo(-r*1.8,r*.1,-r*.7,-r*1.25,0,-r*.35);c.bezierCurveTo(r*.7,-r*1.25,r*1.8,r*.1,0,r*1.1);c.stroke();
+ }else if(t.cat==="Automotive & Transport"){
+  c.beginPath();c.roundRect(-r*1.25,-r*.45,r*2.5,r*1.1,r*.22);c.stroke();c.beginPath();c.arc(-r*.7,r*.7,r*.25,0,Math.PI*2);c.arc(r*.7,r*.7,r*.25,0,Math.PI*2);c.stroke();
+ }else if(t.cat==="Travel & Tourism"){
+  c.beginPath();c.moveTo(-r*1.2,r*.5);c.lineTo(r*1.25,-r*.7);c.lineTo(r*.45,r*1.15);c.lineTo(r*.1,r*.25);c.closePath();c.stroke();
+ }else if(t.cat==="Agriculture & Gardening"){
+  c.beginPath();c.ellipse(-r*.25,0,r*.45,r*.95,-.65,0,Math.PI*2);c.ellipse(r*.25,0,r*.45,r*.95,.65,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(0,-r*.7);c.lineTo(0,r*1.1);c.stroke();
+ }else{
+  c.beginPath();c.arc(0,0,r*.85,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(-r*.48,0);c.lineTo(r*.48,0);c.moveTo(0,-r*.48);c.lineTo(0,r*.48);c.stroke();
+ }
+ c.restore();
+ // Small premium corner details.
+ c.save();c.strokeStyle=light;c.globalAlpha=.8;c.lineWidth=Math.max(2,W*.003);
+ c.beginPath();c.moveTo(inset,H*.055);c.lineTo(inset+W*.12,H*.055);c.moveTo(W-inset,H*.945);c.lineTo(W-inset-W*.12,H*.945);c.stroke();
+ c.fillStyle=light;c.globalAlpha=.85;for(let i=0;i<3;i++){c.beginPath();c.arc(W*.86+i*W*.035,H*.085,W*.006,0,Math.PI*2);c.fill()}c.restore();
 }
 function drawPoster(showSelection=true){
  const size=sizes[$("posterSize").value]||sizes.portrait;canvas.width=size[0];canvas.height=size[1];
