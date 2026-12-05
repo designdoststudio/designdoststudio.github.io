@@ -478,12 +478,8 @@ function renderGallery(){
    const preview=document.createElement("canvas");preview.width=480;preview.height=600;
    const previewCtx=preview.getContext("2d");
    drawTemplate(previewCtx,480,600,t,null);
-   // Load each template's own stock photo into its gallery preview.
-   getImage(t.photo).then(img=>{
-    if(!preview.isConnected)return;
-    drawTemplate(previewCtx,480,600,t,img);
-   }).catch(()=>{});
-   const number=document.createElement("span");number.className="template-number";number.textContent="DESIGN "+String((i%5)+1).padStart(2,"0");
+   // Each template uses its own generated graphic background; no repeated stock photo.
+   const number=document.createElement("span");number.className="template-number";number.textContent="DESIGN "+String(i+1).padStart(3,"0");
    imageBox.append(preview,number);
    const info=document.createElement("div");info.className="template-info";
    const title=document.createElement("strong");title.textContent=t.name;
@@ -494,6 +490,49 @@ function renderGallery(){
   block.append(heading,grid);gallery.appendChild(block);
  });
 }
+function newLayer(type,name,props={}){
+ return {id:nextLayerId++,type,name,x:props.x??15,y:props.y??15,w:props.w??70,h:props.h??12,text:props.text||"",color:props.color||"#222222",fontSize:props.fontSize||48,align:props.align||"left",image:props.image||null,visible:true};
+}
+function drawLayer(l){
+ if(!l||!l.visible)return;
+ const x=canvas.width*l.x/100,y=canvas.height*l.y/100,w=canvas.width*l.w/100,h=canvas.height*l.h/100;
+ ctx.save();
+ if(l.type==="text"){
+  const font=(l.fontSize||48)*(canvas.width/1080);
+  drawText(ctx,l.text||"",x,y,w,(font>=1?"900 "+font+"px "+($("fontSelect").value||"Inter")+",Arial,sans-serif":"900 40px Arial"),l.color||"#222222",l.align||"left");
+ }else if(l.type==="shape"){
+  ctx.fillStyle=l.color||"#563bd1";ctx.beginPath();ctx.arc(x+w/2,y+h/2,Math.min(w,h)/2,0,Math.PI*2);ctx.fill();
+ }else if(l.type==="image"&&l.image){
+  ctx.save();ctx.beginPath();ctx.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);ctx.clip();drawCover(ctx,l.image,x,y,w,h);ctx.restore();
+ }
+ ctx.restore();
+}
+function addDefaultLayers(){
+ const t=templates[selectedIndex];
+ layers=[];selectedLayerId=null;
+ const brand=newLayer("text","Business Name",{x:7,y:6,w:86,h:5,text:$("brandName").value||t.tag,color:t.accent,fontSize:30,align:"center"});
+ const title=newLayer("text","Main Heading",{x:7,y:25,w:86,h:19,text:$("mainTitle").value||t.title,color:"#ffffff",fontSize:68,align:"center"});
+ const desc=newLayer("text","Description",{x:10,y:52,w:80,h:10,text:$("description").value,color:"#ffffff",fontSize:30,align:"center"});
+ const offer=newLayer("text","Offer Text",{x:10,y:70,w:80,h:9,text:$("offer").value||t.offer,color:t.accent,fontSize:62,align:"center"});
+ const contact=newLayer("text","Contact Details",{x:10,y:88,w:80,h:5,text:$("contact").value,color:"#ffffff",fontSize:27,align:"center"});
+ layers=[brand,title,desc,offer,contact];selectedLayerId=null;updateLayerList();selectLayer(null);
+}
+function openEditor(index){
+ if(!templates[index])return;
+ selectedIndex=index;builtImage=null;uploadedPhoto=null;logoImage=null;
+ const t=templates[index];
+ $("templateSelect").value=String(index);$("brandName").value=t.tag||"YOUR BRAND NAME";
+ $("mainTitle").value=t.title||"SPECIAL OFFER";$("description").value=t.sub||"";
+ $("offer").value=t.offer||"";$("contact").value="0300 0000000";
+ $("primaryColor").value=t.primary||"#563bd1";$("accentColor").value=t.accent||"#f4d46b";
+ $("posterSize").value="portrait";$("language").value="en";$("fontSelect").value="Inter";
+ ["photoUpload","logoUpload","layerImageUpload"].forEach(id=>$(id).value="");
+ undoStack=[];redoStack=[];addDefaultLayers();updateHistoryButtons();
+ $("editorSection").classList.add("show");
+ drawPoster();$("editorSection").scrollIntoView({behavior:"smooth",block:"start"});
+ setStatus("Template ready. Select any text layer to edit, or add your own photo.");
+}
+
 function drawCover(c,img,x,y,w,h){
  if(!img)return;
  const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale;
@@ -512,33 +551,50 @@ function drawText(c,text,x,y,max,font,color,align="left"){
 function drawTemplate(c,W,H,t,photo){
  const scale=W/480,idx=Math.max(0,templates.indexOf(t)),seed=(idx+1)*7919;
  const rand=n=>{const x=Math.sin(seed+n*127.1)*43758.5453;return x-Math.floor(x)};
- const a=t.accent||"#e8e2ff",light="#fff";
- const text=(s,x,y,max,size,color,align="left",weight=900)=>drawText(c,s*1||s,x*scale,y*scale,max*scale,weight+" "+(size*scale)+"px Inter,Arial,sans-serif",color,align);
- const circle=(x,y,r,col,width=0)=>{c.beginPath();c.arc(x*scale,y*scale,r*scale,0,Math.PI*2);if(width){c.lineWidth=width*scale;c.strokeStyle=col;c.stroke()}else{c.fillStyle=col;c.fill()}};
- const line=(x,y,x2,y2,col,w=2)=>{c.beginPath();c.moveTo(x*scale,y*scale);c.lineTo(x2*scale,y2*scale);c.strokeStyle=col;c.lineWidth=w*scale;c.stroke()};
- const polygon=(pts,col)=>{c.beginPath();c.moveTo(pts[0][0]*scale,pts[0][1]*scale);pts.slice(1).forEach(v=>c.lineTo(v[0]*scale,v[1]*scale));c.closePath();c.fillStyle=col;c.fill()};
- c.clearRect(0,0,W,H);c.fillStyle="#fff";c.fillRect(0,0,W,H);c.save();
- if(photo){const kind=Math.floor(rand(1)*4);c.beginPath();
-  if(kind===0)c.arc((240+(rand(2)-.5)*90)*scale,(260+(rand(3)-.5)*100)*scale,Math.min(W,H)*(.29+rand(4)*.08),0,Math.PI*2);
-  else if(kind===1){c.moveTo(0,0);c.lineTo(W*.76,0);c.lineTo(W*.56,H);c.lineTo(0,H);c.closePath()}
-  else if(kind===2){c.moveTo(W*.22,0);c.lineTo(W,0);c.lineTo(W,H);c.lineTo(W*.42,H);c.closePath()}
-  else{c.moveTo(0,0);c.lineTo(W,0);c.lineTo(W,H*.68);c.lineTo(0,H);c.closePath()}
-  c.clip();drawCover(c,photo,0,0,W,H);c.restore();c.save()}
- const shade=c.createLinearGradient(0,0,W,H);shade.addColorStop(0,"rgba(12,10,28,.70)");shade.addColorStop(.52,"rgba(12,10,28,.18)");shade.addColorStop(1,"rgba(12,10,28,.72)");c.fillStyle=shade;c.fillRect(0,0,W,H);
- const side=rand(5)>.5?"left":"right",align=side==="left"?"left":"right",x=side==="left"?26:454;
- const top=72+Math.floor(rand(6)*115),titleY=top+Math.floor(rand(7)*65),cx=50+rand(8)*380,cy=65+rand(9)*470,motif=Math.floor(rand(10)*6);
- if(motif===0){circle(cx,cy,32+rand(11)*50,a,3);circle(cx,cy,8+rand(12)*15,light)}
- if(motif===1){line(25,cy,455,cy,a,2);circle(cx,cy,12,a)}
- if(motif===2){polygon([[cx,cy-45],[cx+42,cy],[cx,cy+45],[cx-42,cy]],a);circle(cx,cy,13,light)}
- if(motif===3){for(let k=0;k<5;k++)circle(35+k*22,cy,3+rand(13+k)*5,a)}
- if(motif===4){line(cx-55,cy-45,cx+55,cy+45,a,5);line(cx+55,cy-45,cx-55,cy+45,a,5)}
- if(motif===5){circle(cx,cy,62,a,2);circle(cx,cy,48,light,1)}
- const max=408;text((t.tag||"").toUpperCase(),x,top,max,13,a,align,800);line(side==="left"?26:320,top+18,side==="left"?160:454,top+18,a,3);
- text(t.title||"MAKE IT MEMORABLE",x,titleY,max,25+Math.floor(rand(14)*18),light,align,900);
- const subY=Math.min(390,titleY+82);text(t.sub||"",x,subY,max,16,light,align,500);
- const offerY=Math.min(505,subY+85);text(t.offer||"DISCOVER MORE",x,offerY,max,27,a,align,900);
- const footerY=550+Math.floor(rand(15)*24);line(26,footerY-24,454,footerY-24,"rgba(255,255,255,.7)",1);text("YOUR BRAND • YOUR MESSAGE",240,footerY,420,12,light,"center",700);
- for(let j=0;j<3+Math.floor(rand(16)*5);j++)circle(24+rand(20+j)*432,24+rand(40+j)*552,1.5+rand(60+j)*3,a);
+ const mix=(hex,alpha)=>{const n=parseInt((hex||"#563bd1").slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+alpha+")"};
+ const p=t.primary||"#35206f",a=t.accent||"#f4d46b";
+ const X=v=>v*scale;
+ c.clearRect(0,0,W,H);
+ const g=c.createLinearGradient(rand(1)*W,rand(2)*H,rand(3)*W,rand(4)*H);
+ g.addColorStop(0,p);g.addColorStop(.55,mix(p,.88));g.addColorStop(1,"#17142c");
+ c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.save();
+ // Unique, non-rectangular graphic composition for every template.
+ for(let k=0;k<7;k++){
+  const x=rand(10+k)*480,y=rand(20+k)*600,r=28+rand(30+k)*150;
+  c.beginPath();c.arc(X(x),X(y),X(r),0,Math.PI*2);
+  c.fillStyle=mix(k%2?a:"#ffffff",.055+rand(40+k)*.10);c.fill();
+ }
+ const motif=Math.floor(rand(80)*8),cx=80+rand(81)*320,cy=90+rand(82)*420;
+ c.lineWidth=X(2+rand(83)*5);c.strokeStyle=mix(a,.8);
+ if(motif===0){for(let k=0;k<5;k++){c.beginPath();c.arc(X(cx),X(cy),X(35+k*17),0,Math.PI*2);c.stroke()}}
+ else if(motif===1){for(let k=0;k<8;k++){c.beginPath();c.moveTo(X(cx-120+k*32),X(cy-110));c.lineTo(X(cx-30+k*32),X(cy+110));c.stroke()}}
+ else if(motif===2){c.beginPath();c.moveTo(X(cx),X(cy-100));c.lineTo(X(cx+85),X(cy));c.lineTo(X(cx),X(cy+100));c.lineTo(X(cx-85),X(cy));c.closePath();c.stroke()}
+ else if(motif===3){for(let k=0;k<14;k++){c.beginPath();c.arc(X(cx+(k%4)*18),X(cy+Math.floor(k/4)*18),X(3+rand(90+k)*8),0,Math.PI*2);c.fillStyle=a;c.fill()}}
+ else if(motif===4){c.beginPath();c.moveTo(X(0),X(cy));c.bezierCurveTo(X(140),X(cy-150),X(300),X(cy+150),X(480),X(cy-20));c.stroke()}
+ else if(motif===5){for(let k=0;k<6;k++){c.beginPath();c.moveTo(X(cx-100+k*35),X(cy-100));c.lineTo(X(cx-100+k*35),X(cy+100));c.stroke()}}
+ else if(motif===6){c.beginPath();c.arc(X(cx),X(cy),X(95),Math.PI*.15,Math.PI*1.65);c.stroke();c.beginPath();c.arc(X(cx),X(cy),X(65),Math.PI*.65,Math.PI*2.15);c.stroke()}
+ else{for(let k=0;k<4;k++){c.beginPath();c.moveTo(X(cx-130),X(cy-75+k*50));c.quadraticCurveTo(X(cx),X(cy-150+k*70),X(cx+130),X(cy-75+k*50));c.stroke()}}
+ // Uploaded user photo is the only photographic background; clipped to a changing organic shape.
+ if(photo){
+  c.save();c.beginPath();
+  const shape=Math.floor(rand(100)*3);
+  if(shape===0)c.ellipse(X(240),X(265),X(155),X(185),rand(101),0,Math.PI*2);
+  else if(shape===1){c.moveTo(X(270),0);c.lineTo(W,0);c.lineTo(W,H*.72);c.lineTo(X(210),H*.62);c.closePath()}
+  else{c.moveTo(0,H*.12);c.quadraticCurveTo(W*.6,-H*.08,W,H*.2);c.lineTo(W,H*.72);c.quadraticCurveTo(W*.4,H*.55,0,H*.92);c.closePath()}
+  c.clip();drawCover(c,photo,0,0,W,H);c.restore();
+  c.fillStyle="rgba(13,10,30,.35)";c.fillRect(0,0,W,H);
+ }
+ const side=rand(110)>.5?"left":"right",align=side==="left"?"left":"right",x=side==="left"?30:450;
+ const top=70+Math.floor(rand(111)*90),titleY=top+55+Math.floor(rand(112)*55),max=410;
+ c.textBaseline="top";
+ drawText(c,(t.tag||"").toUpperCase(),X(x),X(top),X(max),"800 "+X(13)+"px Inter,Arial,sans-serif",a,align);
+ c.fillStyle=a;c.fillRect(X(side==="left"?30:330),X(top+22),X(90+rand(113)*70),X(3));
+ drawText(c,t.title||"MAKE IT MEMORABLE",X(x),X(titleY),X(max),"900 "+X(27+Math.floor(rand(114)*14))+"px Inter,Arial,sans-serif","#ffffff",align);
+ drawText(c,t.sub||"",X(x),X(Math.min(405,titleY+100)),X(max),"500 "+X(15)+"px Inter,Arial,sans-serif","#f5f1ff",align);
+ drawText(c,t.offer||"DISCOVER MORE",X(x),X(Math.min(515,titleY+190)),X(max),"900 "+X(28)+"px Inter,Arial,sans-serif",a,align);
+ c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=X(1);c.beginPath();c.moveTo(X(28),X(555));c.lineTo(X(452),X(555));c.stroke();
+ drawText(c,"YOUR BRAND • YOUR MESSAGE",X(240),X(570),X(420),"700 "+X(11)+"px Inter,Arial,sans-serif","#ffffff","center");
  c.restore();
 }
 function drawPoster(showSelection=true){
@@ -597,7 +653,7 @@ function resetDesign(){
  $("offer").value=t.offer;$("contact").value="0300 0000000";$("posterSize").value="portrait";$("language").value="en";$("fontSelect").value="Inter";
  ["photoUpload","logoUpload","layerImageUpload"].forEach(id=>$(id).value="");
  $("primaryColor").value=t.primary;$("accentColor").value=t.accent;uploadedPhoto=null;logoImage=null;
- getImage(t.photo).then(img=>{builtImage=img;addDefaultLayers();drawPoster()}).catch(()=>{builtImage=null;addDefaultLayers();drawPoster()});
+ builtImage=null;addDefaultLayers();drawPoster();
  setStatus("Design has been reset.");
 }
 function restoreHistory(from,to){
